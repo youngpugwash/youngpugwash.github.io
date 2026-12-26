@@ -1,0 +1,486 @@
+/* Young Pugwash Europe. Draft for EuSYP discussion.
+   One night by the sea: dusk, night, light inside, sunrise. Change the colours here, the whole site follows. */
+:root {
+  color-scheme: only light;   /* "only": the browser must not change our colours by itself */
+  --ink: #17163F;        /* text */
+  --house: #17163F;      /* headings and their lines: the houses */
+  --row1: #221E54; --row2: #221F55; --row3: #17163F;                          /* the three rows of the name */
+  --lamp: #FFC75A;       /* the light in the windows, and buttons */
+  --night: #14143C;
+  --moon: #A5A0F0;       /* headings at night: dim walls, so that the windows shine */
+  --cream: #FFF4DC;      /* text at night */
+  --dusk: #1D4192 2rem, #3F72BE calc(7% + 3.2rem), #7AA1E0 31%, #AAAEE3 50%, #DAB9DA 64%, #F8BEB0 78%, #FFA982 91%, #FF9670;            /* sky at the top of the page */
+  --sun: #FFF0C2; --sun2: #FFCB8A;                                            /* the light behind the house */
+  --h1: #E3958E; --h2: #A86F95; --land: #2A2354; --tree: #231D4A; --lwall: #54437A; --lshade: #453768; --lroof: #1C1844;   /* hills and the lodge in the evening */
+  --north: #14143C, #16315C 24%, #2B7C94 50%, #66B3A6 72%, #C9E09F 90%, #FFE596;          /* sky of the next event */
+  --shine: #C9CF95; --firth: #4C8791; --deep: #1F4468;                        /* water below it: at the shore, under the letters, further out */
+  --city: #0B1430;
+  --morning1: #BFDDF0; --morning15: #D8D2EF; --morning2: #F8D6CF; --morning3: #FFCF9B;   /* sunrise */
+  --m1: #F6BE9E; --m2: #E3A29A; --cloud: .5;                                  /* hills and clouds in the morning */
+  --foot: #FFC892, #A9ABCF 2.2rem, #4A70B2 6.8rem, #23498A 14rem, #1A3A72 23rem;             /* the sea in the morning */
+  --sea1: #F0B9A4; --sea2: #7E89BA; --sea3: #27407D;                          /* water below the dusk */
+  --n1: #14143C; --n2: #27306B; --n3: #7C5D8C; --n4: #F2A98B;                 /* night sky above the lodge */
+  --dawn: #FFD9A0, #FFB98E 2.6rem, #F596A0 5.4rem, #C27FBB 8.6rem, #7E69BC 12.4rem, #454291 17.5rem, #22245A 25rem;    /* first light above the street in Pisa, from below */
+  --arno: #C9828F, #BDA3D6 24%, #BFDDF0;                         /* the river: the day begins in the water */
+  --wall1: #41377C; --wall2: #221F55; --wall3: #322C6A; --roof: #2A1B45; --quay: #1B1842; --off: #4B4688;   /* the houses there */
+  --side: 20px;
+}
+/* one colour of light for each subject */
+.nuclear { --c: #FFC75A; } .ai { --c: #FF9F7A; } .biology { --c: #9FE3D0; } .chemistry { --c: #DDEB8A; } .cyber { --c: #BFD8FF; } .quantum { --c: #D8C7FF; } .space { --c: #FFE9B8; } .climate { --c: #FFB3C8; } .other { --c: #FFF4DC; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: only dark;
+    --ink: #EFEBFF; --house: #A5A0F0; --night: #0D0D29; --row1: #100E36; --row2: #100E30; --row3: #0D0D29;
+    --dusk: #141C56, #374BAA calc(3% + 3rem), #586DC4 24%, #7B7ACA 43%, #A27FB8 59%, #C98098 75%, #DF8A7C 89%, #EC8A66; --sun: #F9C98A; --sun2: #E88F66; --h1: #A8627C; --h2: #6E4676; --land: #1A1640; --tree: #151236; --lwall: #35295A; --lshade: #2B2150; --lroof: #100E2C;
+    --m1: #C08488; --m2: #A47199; --cloud: .1; --foot: #C98A72, #8A7CAA 2.2rem, #6069A4 4.8rem, #2F3F7E 8.4rem, #16224F 14rem, #0D0D29 22rem;
+    --north: #0D0D29, #11294C 24%, #2C7A92 50%, #539C93 72%, #9DB77F 90%, #DDB76A; --shine: #A79A5E; --firth: #4D8890; --deep: #17334F; --city: #080F22;
+    --sea1: #C98678; --sea2: #5E5F9E; --sea3: #1F2255;
+    --n1: #0D0D29;
+    --morning1: #17163A; --morning15: #3B3566; --morning2: #5A4675; --morning3: #E39B7C;
+    --dawn: #C97F72, #A9627C 3.4rem, #7A5291 7.5rem, #4E4485 12rem, #312F72 17rem, #22245A 24rem; --arno: #6B4660, #3B3566 30%, #17163A;
+    --wall1: #211E52; --wall2: #11102F; --wall3: #191741; --roof: #0B0A22; --quay: #0A0920; --off: #35316B;
+  }
+}
+
+/* One light: when a visitor has chosen a subject, all other subjects get --on: 0. A new subject needs a line here. */
+:root { --on: 1; }
+:root:has(.lights :checked):not(:has(#nuclear:checked)) .nuclear,
+:root:has(.lights :checked):not(:has(#ai:checked)) .ai,
+:root:has(.lights :checked):not(:has(#biology:checked)) .biology,
+:root:has(.lights :checked):not(:has(#chemistry:checked)) .chemistry,
+:root:has(.lights :checked):not(:has(#cyber:checked)) .cyber,
+:root:has(.lights :checked):not(:has(#quantum:checked)) .quantum,
+:root:has(.lights :checked):not(:has(#space:checked)) .space,
+:root:has(.lights :checked):not(:has(#climate:checked)) .climate,
+:root:has(.lights :checked) .other { --on: 0; }
+
+/* The heading typeface: Sofia Sans Condensed with windows. They are lit, off, or open. */
+@font-face { font-family: Lights; src: url("fonts/lights-latin.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
+@font-face { font-family: Lights; src: url("fonts/lights-latin-ext.woff2") format("woff2"); font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-024F, U+1E00-1EFF; }
+@font-face { font-family: Lights; src: url("fonts/lights-greek.woff2") format("woff2"); font-display: swap; unicode-range: U+0370-03FF; }
+@font-face { font-family: Lights; src: url("fonts/lights-cyrillic.woff2") format("woff2"); font-display: swap; unicode-range: U+0400-045F, U+0490-0491; }
+@font-palette-values --off { font-family: Lights; base-palette: 1; }
+@font-palette-values --open { font-family: Lights; base-palette: 3; }
+@font-face { font-family: Sofia; src: url("fonts/sofia-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
+@font-face { font-family: Sofia; src: url("fonts/sofia-latin-ext.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-024F, U+1E00-1EFF; }
+@font-face { font-family: Sofia; src: url("fonts/sofia-greek.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0370-03FF; }
+@font-face { font-family: Sofia; src: url("fonts/sofia-cyrillic.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0400-045F, U+0490-0491; }
+
+@property --x { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --y { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 400 1.1875rem/1.5 Sofia, system-ui, sans-serif; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h2, h3, dt, .place, .date, .still, .since b { font-family: Lights, "Arial Narrow", system-ui, sans-serif; font-weight: 400; line-height: .92; letter-spacing: -.006em; text-wrap: balance; }
+h2, h3, dt, .since b { color: var(--house); }
+.eight h3, .events h2, .events h3 { font-feature-settings: "ss01"; }   /* small headings: the same letters without windows */
+h2 { font-size: min(clamp(3.75rem, 1.6rem + 9.4vw, 9.5rem), 20vw); }
+p { text-wrap: pretty; }
+h1, h2, h3, dt, li { overflow-wrap: break-word; }
+:lang(de) :is(h2, h3, .street p, label, .train p, .doors p, .shelf p) { hyphens: auto; }   /* long German words */
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 2px; }
+a:hover { text-decoration-thickness: 4px; }
+strong { font-weight: 700; }
+:focus-visible { outline: 3px solid var(--ring, currentColor); outline-offset: 4px; }
+section, footer { margin-top: -1px; padding: clamp(4.5rem, 9vw, 8.5rem) var(--side); }   /* one pixel over each other: no fine lines between the scenes on scaled screens */
+.todo { padding: .1em .4em; background: #FF9E7D; color: #17163F; font-size: .85em; font-weight: 700; white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 0; z-index: 9; padding: .8rem 1.2rem; background: var(--night); color: var(--cream); }
+.skip:focus { left: 0; outline-offset: -7px; }
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.go { --ring: var(--cream); display: inline-block; padding: 1rem 1.6rem; background: var(--lamp); color: #17163F; font-weight: 700; line-height: 1.25; text-decoration: none; }
+.go:hover { background: var(--cream); }
+.lead { max-width: 31em; margin-top: 1.4rem; font-size: clamp(1.3rem, 1rem + 1vw, 1.75rem); line-height: 1.42; }
+
+/* Dusk: the name is a village by the sea. The water starts under the name and grows with its text. */
+.dusk { --name: min(100vw - 2 * var(--side), 92svh); display: flex; flex-direction: column; min-height: 100svh; overflow: clip; color: var(--cream); }
+.sky { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; }
+.dusk .sky { --sx: 88%; isolation: isolate; background: radial-gradient(46rem min(24rem, 45svh) at var(--sx) 100%, var(--sun), color-mix(in srgb, var(--sun2) 62%, #0000) 34%, #0000 72%), radial-gradient(120% 60% at 0 0, #161C5E66, #0000 70%), linear-gradient(var(--dusk)); }
+.sky > * { position: relative; z-index: 1; }
+.dusk .heaven, .dusk .moon, .dusk .hills, .dusk .shore { position: absolute; z-index: 0; pointer-events: none; }
+.heaven { inset: 0; width: 100%; height: 100%; }
+.stars { fill: #FFF4DC; } .c1 { fill: #8C8BCB; opacity: .5; } .c2 { fill: #E2A6BE; opacity: .62; } .c3 { fill: #FFE1B4; opacity: .8; }
+@media (max-height: 41rem) { .dusk .stars { display: none; } }   /* low screens: no stars behind the menu */
+.moon { right: 9%; top: 15%; width: 2.1rem; fill: #FFF4DC; }
+.hills { right: 0; bottom: 0; width: max(100%, 56rem); height: auto; }
+.h1 { fill: var(--h1); } .h2 { fill: var(--h2); }
+.shore { --k: 13.5rem; left: max(100vw - var(--k), var(--side) + .775 * var(--name) + .9rem - .544 * var(--k)); bottom: calc(var(--k) * -.0605); width: var(--k); height: auto; }
+.shore .g { fill: var(--land); } .shore .t { fill: var(--tree); } .shore .a { fill: var(--lroof); } .shore .b { fill: var(--lwall); } .shore .c { fill: var(--lshade); } .shore .w { fill: #FFD680; }
+.draft { padding: 5px var(--side); background: var(--night); color: var(--cream); font-size: .9375rem; }
+nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.8rem, 4.2vw, 1.6rem); padding: 12px var(--side); }
+nav a { padding: 6px 0; font-weight: 600; text-decoration: none; }
+nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.dusk h1 { position: relative; z-index: 2; width: var(--name); margin: auto var(--side) 0; padding-top: clamp(.5rem, 100svh - 36rem, 3.5rem); }
+.dusk h1 svg { display: block; overflow: visible; }
+.village { position: relative; z-index: 1; width: 100%; }
+.dusk .ripples, .dusk .mirror { position: absolute; left: 0; top: 100%; width: 100%; }
+.mirror { --row2: var(--mir); --row3: var(--mir); --mir: #1B1A4C; opacity: .6; -webkit-mask: linear-gradient(#000 10%, #0000 88%); mask: linear-gradient(#000 10%, #0000 88%); }
+.village .l, .ripples .l { opacity: var(--on); }
+.touch { fill: #0000; cursor: pointer; }
+.over .l:not(.now) { opacity: calc(.3 * var(--on)); }   /* mouse over a letter: a first look at what happens */
+.over .now { opacity: 1; }
+.row1 { fill: var(--row1); } .row2 { fill: var(--row2); } .row3 { fill: var(--row3); }
+.far { position: absolute; bottom: 0; width: var(--lodge); height: auto; }
+.wall { fill: #F3E4E4; } .roof { fill: #17163F; }
+.hello { padding: calc(var(--name) * .192 + 1.2rem) var(--side) 3.2rem; background: linear-gradient(var(--sea1), var(--sea2) calc(var(--name) * .1), var(--sea3) calc(var(--name) * .24 + 1rem), var(--night)); }
+.hello { position: relative; }
+.hello > * { position: relative; z-index: 2; }
+.hello .glints { position: absolute; z-index: 1; right: -4rem; top: .5rem; width: 20rem; height: auto; fill: #FFE0A6; -webkit-mask: linear-gradient(#000 35%, #0000 78%); mask: linear-gradient(#000 35%, #0000 78%); }
+.keep { display: grid; }   /* the longest version of a text keeps the space */
+.keep > *, .keep::after { grid-area: 1 / 1; min-width: 0; }
+.keep::after { content: attr(data-all); visibility: hidden; }
+.hello .keep { align-items: end; }
+.in { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.6rem; }
+.ask { font-size: 1.1875rem; font-weight: 600; }
+.hello p:not(.in) { max-width: 21em; margin-bottom: 1.2rem; font-size: 1.3125rem; font-weight: 500; line-height: 1.35; }
+
+/* Night: eight lit windows */
+.awake, .groups { position: relative; isolation: isolate; overflow: clip; background: var(--night); color: var(--cream); }
+.awake { padding-top: clamp(3.5rem, 7vw, 6rem); }
+.awake::before, .groups::before { content: ""; position: absolute; z-index: -3; inset: 0; background: repeating-linear-gradient(#0000 0 1.45rem, #1D1C52 1.45rem calc(1.45rem + 1px), #0A0A29 calc(1.45rem + 1px) calc(1.45rem + 3px), #0000 calc(1.45rem + 3px) 1.6rem); -webkit-mask: linear-gradient(#0000, #000 16rem calc(100% - 16rem), #0000); mask: linear-gradient(#0000, #000 16rem calc(100% - 16rem), #0000); }   /* the boards of a wooden house */
+.awake h2, .night h2 { color: var(--moon); }
+.eight { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.6rem 1.1rem; margin-top: 1.8rem; }
+.eight img { display: block; width: 100%; height: auto; filter: grayscale(calc(1 - var(--on))); opacity: calc(.27 + .73 * var(--on)); }
+.eight li, .all { position: relative; }
+.eight input, .all input { position: absolute; top: 0; left: 0; width: 1.5rem; height: 1.5rem; margin: 0; opacity: 0; }
+.eight label { display: block; cursor: pointer; }
+.eight input + label::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 0; width: 185%; aspect-ratio: 1; transform: translate(-50%, -22%); background: radial-gradient(closest-side, var(--c) 28%, #0000); opacity: calc(.33 * var(--on)); pointer-events: none; }   /* light on the wall */
+.eight input:focus-visible + label { outline: 3px solid var(--cream); outline-offset: 5px; }
+.follow { visibility: hidden; position: absolute; left: 0; top: calc(100% + .35rem); font-weight: 700; }   /* in the space between the windows, so that nothing moves */
+.eight li:has(:checked) .follow { visibility: visible; }
+.all { width: max-content; margin-top: 2rem; }
+.all label { display: block; padding: .55rem 1.1rem; border: 2px solid var(--moon); color: var(--cream); font-weight: 600; cursor: pointer; }
+.all :checked + label { background: var(--moon); color: #14143C; }
+.all :focus-visible + label { outline: 3px solid var(--cream); outline-offset: 4px; }
+.eight h3 { color: inherit; margin-top: 1.1rem; font-size: 1.75rem; line-height: .98; }
+.eight p { margin-top: .5rem; line-height: 1.35; }
+.note { margin-top: 2.6rem; }
+.note a, .more a { display: inline-block; padding: 2px 0; font-weight: 700; }
+@media (max-width: 19rem) { .eight { grid-template-columns: 1fr; } .street { grid-template-columns: 1fr 1fr !important; } }          /* phones with very large text */
+@media (min-width: 40rem) { .eight { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 42rem) { .panes { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .panes .start { grid-column: 1 / -1; } }
+
+/* Names of places stand on a line like houses. The line is the bottom border of the next element. */
+.panes h3, .ways h3 { position: relative; z-index: 1; line-height: .8; margin-bottom: -.1em; }
+
+/* The groups: one large window at night. Every group is a pane, and somebody is in. */
+.groups h2 { color: var(--moon); }
+.panes { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: clamp(2.6rem, 5vw, 4.5rem); background: #10102F; box-shadow: 0 0 0 10px #10102F, 0 14px 0 10px #3F3B7E; }
+.panes::before { content: ""; position: absolute; z-index: -1; inset: -16rem -60%; background: radial-gradient(closest-side, #FF8F5C 45%, #0000); opacity: .36; pointer-events: none; }   /* light on the wall */
+.panes li { --lx: 50%; position: relative; display: flex; flex-direction: column; scroll-margin-top: 1.5rem; padding: 1.7rem 1.3rem 0; background: radial-gradient(130% 120% at var(--lx) 6%, #FFEFC8, #FFD680 30%, #FFC45C 62%, #F0994A); color: #17163F; }
+.panes li:nth-child(3n + 2) { --lx: 26%; } .panes li:nth-child(3n) { --lx: 80%; }
+.panes li { container-type: inline-size; }
+.panes h3 { color: #17163F; font-size: min(21cqi, 6rem); }
+.panes h3 + p { padding-top: 1.35rem; border-top: 4px solid; }
+.room { display: block; width: 100%; max-width: 30rem; height: auto; margin: auto auto 0; padding-top: 1.4rem; }
+.panes .todo { background: #17163F; color: #FFF4DC; }
+.links { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin-top: .6rem; }
+.links a { font-weight: 700; }
+/* the last pane is dark. Somebody types a country and the light goes on. */
+.panes .start { background: radial-gradient(130% 90% at var(--lx) 80%, #FFF3D6, #FFDB8E 26%, #FFC45C 60%, #EE9446), #25225B; background-size: 100% 100%; }
+.panes .start:has(input:placeholder-shown) { background-size: 0 0, auto; background-repeat: no-repeat, repeat; color: var(--cream); }
+.start:has(input:placeholder-shown) h3 { color: var(--moon); }
+.start .shade { fill: #FFFBEF; }
+.start:has(input:placeholder-shown) .shade { fill: currentColor; }
+.start .dark, .start:has(input:placeholder-shown) .lit { visibility: hidden; }
+.start:has(input:placeholder-shown) .dark { visibility: visible; }
+.start:has(input:placeholder-shown) .room { color: #17163F; }
+.start input { display: block; width: calc(100% + .1em); margin: -.2em 0 -.2em -.05em; padding: 0 .05em; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; font-size: min(1em, 200vw / var(--n, 12)); line-height: 1.2; letter-spacing: inherit; }
+.start input::placeholder { color: inherit; opacity: 1; }
+.start input:placeholder-shown { font-palette: --off; }
+
+/* Next event: the city is a village under its own sky */
+.events { overflow: clip; padding: 0; background: var(--night); color: var(--cream); }
+.events h2, .events h3 { color: inherit; }
+.events h2 { position: absolute; z-index: 2; padding: clamp(2.2rem, 5vw, 4rem) var(--side) 0; font-size: clamp(2.4rem, 1.6rem + 2.4vw, 4rem); }
+.events article { --size: calc((100vw - 2 * var(--side)) / max(var(--letters), 6) / .45); }
+.events article { position: relative; isolation: isolate; }
+.place { position: relative; padding: clamp(18rem, 24vw, 24rem) var(--side) 0; color: var(--city); font-size: var(--size); line-height: .8; margin-bottom: -.1em; white-space: nowrap; }
+.place::before, .place::after { content: ""; position: absolute; z-index: -4; inset: 0 0 calc(.1em - 1px); background: linear-gradient(var(--north)); }
+.place::after { z-index: -2; background: url("images/hills.svg") bottom / max(100%, 40rem) auto no-repeat; }
+.events article::before { content: ""; position: absolute; z-index: -3; left: 0; top: 0; width: 100%; height: clamp(19rem, 32vw, 36rem); background: url("images/aurora.svg") 52% 0 / max(100%, 50rem) auto no-repeat; }
+.mirrored { position: relative; z-index: -1; overflow: clip; padding: 5.6rem var(--side) 5rem; background: linear-gradient(var(--shine), var(--firth) calc(.11 * var(--size)) calc(.27 * var(--size)), var(--deep) calc(.6 * var(--size)), var(--night) max(78%, .9 * var(--size))); }   /* light as far down as a "g" reaches */
+/* the light on the water: the word again, upside down and cut into stripes. "screen" adds light: black adds none, so only the windows shine. */
+.mirrored::before { content: attr(data-place); content: attr(data-place) / ""; position: absolute; z-index: -1; left: var(--side); top: -.7em; font: 400 var(--size)/.8 Lights; letter-spacing: -.006em; white-space: nowrap; color: #000; transform-origin: 0 .7em; transform: scaleY(-.8); mix-blend-mode: screen; opacity: .9;
+  -webkit-mask: repeating-linear-gradient(#000 0 .011em, #0000 0 .036em); mask: repeating-linear-gradient(#000 0 .011em, #0000 0 .036em); }
+/* and the dark letters, moved a little by the waves */
+.mirrored::after { content: attr(data-place); content: attr(data-place) / ""; position: absolute; z-index: -2; left: var(--side); top: -.7em; font: 400 var(--size)/.8 Lights; font-feature-settings: "ss01"; letter-spacing: -.006em; white-space: nowrap; color: var(--city); transform-origin: 0 .7em; transform: scaleY(-.7); opacity: .36; filter: url(#wave); -webkit-mask: linear-gradient(#0000 25%, #000 92%); mask: linear-gradient(#0000 25%, #000 92%); }
+.date { font-size: clamp(3rem, 14vw, 9rem); font-palette: --open; }
+.events h3 { margin-top: 1.6rem; font-size: clamp(2rem, 1.4rem + 1.8vw, 3.2rem); }
+.mirrored p.more { margin: 1.1rem 0 0; }
+.over .go { display: none; }   /* after the last day of an event */
+.mirrored p:not(.date, .more) { max-width: 30em; margin: .8rem 0 1.6rem; font-size: 1.25rem; line-height: 1.42; }
+
+/* Why Europe?: a map without borders. The list below it explains the colours of the windows. */
+.cities { position: relative; isolation: isolate; overflow: clip; padding-top: clamp(1rem, 3vw, 3rem); padding-bottom: clamp(4rem, 6vw, 5.5rem); background: var(--night); color: var(--cream); }
+.cities h2 { color: var(--moon); }
+.map { --x: 50%; --y: 50%; --rx: 25%; --ry: 19%; position: relative; width: 100vw; margin: 1.6rem calc(-1 * var(--side)) 0; -webkit-mask: linear-gradient(#0000, #000 9% 80%, #0000); mask: linear-gradient(#0000, #000 9% 80%, #0000); }
+.map img { display: block; width: 100%; height: auto; }
+/* one light: the map gets dark, only the city of this subject stays bright */
+.spot { position: absolute; inset: 0; opacity: 0; background: url("images/europe-tall.svg") 0 0 / 100% 100%; -webkit-mask: radial-gradient(var(--rx) var(--ry) at var(--x) var(--y), #000 70%, #0000); mask: radial-gradient(var(--rx) var(--ry) at var(--x) var(--y), #000 70%, #0000); }
+:root:has(.lights :checked) .map img { opacity: .3; }
+:root:has(.lights :checked) .spot { opacity: 1; }
+:root:has(:is(#nuclear, #space):checked) .map { --x: 73%; --y: 59.5%; }
+:root:has(:is(#ai, #biology, #quantum):checked) .map { --x: 21%; --y: 64%; }
+:root:has(:is(#chemistry, #cyber):checked) .map { --x: 33.5%; --y: 27%; }
+:root:has(#climate:checked) .map { --x: 51%; --y: 45%; }
+.where { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 1.1rem; }
+.where h3 { color: var(--moon); font-size: 2.3rem; }
+.where p { opacity: calc(.5 + .5 * var(--on)); position: relative; margin-top: .9rem; padding-left: 1.75rem; font-size: 1.0625rem; line-height: 1.35; }
+.where b { display: block; font-size: 1.125rem; }
+.where p::before, .street i { content: ""; background: linear-gradient(var(--bar), var(--bar)) 50% / var(--b) 100% no-repeat, linear-gradient(var(--bar), var(--bar)) 50% / 100% var(--b) no-repeat, var(--c); }
+.where p::before { --bar: var(--night); --b: 2px; position: absolute; left: 0; top: .1em; width: 1.05rem; height: 1.25rem; }
+@media (max-width: 21rem) { .where { grid-template-columns: 1fr; } }          /* very small phones, very large text */
+
+/* What you can do: the last hour of the night */
+.do { overflow: clip; padding-bottom: 0; background: linear-gradient(#1B1F4D, #22245A 30rem); color: var(--cream); }
+.do h2, .do h3 { color: var(--moon); }
+.ways { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem 3rem; margin-top: clamp(2.6rem, 5vw, 4.5rem); }
+.ways img { display: block; width: min(100%, 25rem); height: auto; margin-bottom: calc(-.7 * min(18vw, 6.4rem)); }   /* people look over the letters */
+.ways h3 { font-size: min(18vw, 6.4rem); }
+.ways h3 + p { padding-top: 1.55rem; border-top: 4px solid var(--moon); }
+.do a { font-weight: 700; }
+.photo { display: block; width: 100%; height: auto; margin-top: 4rem; }
+.dawn { margin: clamp(4.5rem, 9vw, 8rem) calc(-1 * var(--side)) 0; padding: 0 var(--side); background: linear-gradient(to top, var(--dawn)) 0 0 / 100% calc(100% - 7.2rem) no-repeat; }
+.pisa h3 { font-size: clamp(2.6rem, 1.6rem + 3.4vw, 5rem); }
+.pisa p { max-width: 30em; margin-top: .9rem; font-size: 1.25rem; line-height: 1.42; }
+
+/* The talks as a street by the river: one house for each subject, one lit window for each talk */
+.street { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1rem calc(-1 * var(--side)) 0; }
+.street li { container-type: inline-size; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 2.6rem; }   /* windows and words are never wider than their house */
+.street p { flex: none; min-height: 7.2rem; padding: .7rem .5rem 1.1rem .7rem; background: var(--quay); font-size: 1rem; font-size: min(1.0625rem, 15cqi); line-height: 1.15; }
+.street b { display: block; margin-bottom: .1rem; font: 400 2.9rem/.95 Lights, "Arial Narrow", system-ui, sans-serif; color: var(--moon); }
+.street div { --w: min(23cqi, 2.5rem); --bar: var(--wall1); --b: 3px; position: relative; display: grid; grid-template-columns: repeat(2, var(--w)); justify-content: center; gap: calc(var(--w) * .5) calc(var(--w) * .58); padding: .9rem 0 1.5rem; background: var(--bar); }
+.street li:nth-child(3n + 2) div { --bar: var(--wall2); }
+.street li:nth-child(3n) div { --bar: var(--wall3); }
+.street i { aspect-ratio: 9 / 11; background-color: color-mix(in srgb, var(--c) calc(var(--on) * 100%), var(--off)); box-shadow: 0 0 calc(var(--w) * .55) color-mix(in srgb, var(--c) calc(var(--on) * 55%), #0000); }
+.street .off { --c: var(--off); box-shadow: none; }
+.street li:has(.off) b, :root:has(.lights :checked) .street b { font-palette: --off; }
+.street div::before { content: ""; position: absolute; left: -4px; right: -4px; bottom: calc(100% - 1px); height: 1.05rem; background: var(--roof); clip-path: polygon(0 100%, 0 calc(100% - 4px), 50% 0, 100% calc(100% - 4px), 100% 100%); }   /* roof */
+.street li:nth-child(even) div::before { height: 7px; clip-path: none; }
+/* light on the water, only below the last row of houses */
+.street li:not(:has(.off))::after { position: absolute; top: 100%; left: 14%; right: 14%; height: 4.6rem; background: repeating-linear-gradient(#0000 0 6px, var(--c) 0 9px); opacity: calc(.8 * var(--on)); -webkit-mask: linear-gradient(#000, #0000), linear-gradient(90deg, #0000, #000 38% 62%, #0000); -webkit-mask-composite: source-in; mask: linear-gradient(#000, #0000) intersect, linear-gradient(90deg, #0000, #000 38% 62%, #0000); }
+.street li:nth-last-child(-n + 3):not(:has(.off))::after { content: ""; }
+.river { margin: 0 calc(-1 * var(--side)); padding: 6.4rem var(--side) 3.4rem; background: linear-gradient(var(--arno)); color: var(--ink); font-size: 1rem; }
+.river p { max-width: 36em; }
+
+/* What is Pugwash?: the lodge at night. The drawing is as wide as --w and as high as 23% of --w. */
+.night { --w: clamp(54rem, 100vw, 106rem); --sea: #1B1F4D; position: relative; overflow: clip; padding-bottom: calc(var(--w) * .185 + 7.4rem); background: linear-gradient(var(--sea), var(--sea)) bottom / 100% 5rem no-repeat, var(--n1); color: var(--cream); view-timeline: --evening; }
+.night h2, .night .lead, .caption { position: relative; z-index: 2; }
+.far-stars { position: absolute; z-index: 1; pointer-events: none; left: 0; top: 0; width: 100%; height: 30rem; -webkit-mask: linear-gradient(#000 3rem, #0000 4.4rem); mask: linear-gradient(#000 3rem, #0000 4.4rem); }   /* no stars behind the text */
+@media (min-width: 42rem) and (max-width: 59.99rem) { .night { padding-bottom: calc(var(--w) * .185 + 11rem); } }
+.caption { position: absolute !important; left: var(--side); right: var(--side); bottom: 1.1rem; font-size: 1rem; line-height: 1.4; }
+.scene { position: absolute; right: max(0px, (100vw - 106rem) / 2); bottom: 4.6rem; width: var(--w); height: auto; overflow: visible; }
+.scene .wall { fill: #A7A3C4; } .scene .shade { fill: #827FA8; } .scene .roof { fill: #2B1B45; } .scene .ridge { fill: #433060; } .scene .brick { fill: #6E2B45; }
+.scene .post { fill: #D3CCE0; } .scene .door { fill: #3A254E; } .scene .chair, .scene .bars { fill: #2B1B45; }
+.scene .far { position: static; fill: #6D4F7C; } .scene .tree, .scene .land { fill: #191536; }
+.scene .lit, .scene .glow { fill: #FFC75A; } .scene .glow { opacity: .8; }
+.n1 { stop-color: var(--n1); } .n2 { stop-color: var(--n2); } .n3 { stop-color: var(--n3); } .n4 { stop-color: var(--n4); }
+.s1 { stop-color: #C98C8A; } .s2 { stop-color: #5A4A7C; } .s3 { stop-color: var(--sea); }
+
+/* Morning: who is who */
+.who { position: relative; background: linear-gradient(var(--morning1) 25%, var(--morning15) 68%, var(--morning2)); }
+.who > * { position: relative; }
+.day { position: absolute !important; left: 0; top: 0; width: 100%; height: 7.5rem; fill: #fff; opacity: var(--cloud); }
+/* four doorbells at one open door. The names are lit from behind, like the name plates of a house. */
+.porch { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.4rem 4rem; align-items: end; margin-top: clamp(2.2rem, 4vw, 3.4rem); border-bottom: 5px solid var(--house); }
+.bells { --screw: radial-gradient(circle, #A5A0F0 .2rem, #0000 .24rem); display: grid; gap: .7rem; padding: 1.15rem; background: var(--screw) .1rem .1rem / 1rem 1rem no-repeat, var(--screw) calc(100% - .1rem) .1rem / 1rem 1rem no-repeat, var(--screw) .1rem calc(100% - .1rem) / 1rem 1rem no-repeat, var(--screw) calc(100% - .1rem) calc(100% - .1rem) / 1rem 1rem no-repeat, #17163F; box-shadow: 0 0 0 3px #3F3B7E, .7rem .9rem 0 3px #17163F2b; }
+.bells li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .7rem; align-items: center; }
+.bells div { height: 100%; padding: .95rem .9rem .8rem; background: radial-gradient(120% 170% at 24% 0, #FFF8E6, #FFE9B4 55%, #FFDB8C); color: #17163F; }
+.bells .us div { background: radial-gradient(120% 170% at 24% 0, #FFEFC8, #FFD680 40%, #FFC45C 80%); }
+.bells h3 { color: #17163F; font-size: min(7.7vw, 2.6rem); line-height: .95; }
+.bells a { text-decoration: none; }
+.bells a::before { content: ""; position: absolute; z-index: 1; inset: 0; }     /* the whole row is the doorbell */
+.bells a:hover, .bells a:focus-visible { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em; }
+.bells a:focus-visible { outline: 0; } .bells li:has(:focus-visible) { outline: 3px solid var(--cream); outline-offset: 3px; }
+.bells p { margin-top: .35rem; font-size: 1.0625rem; line-height: 1.32; }
+.bells li::after { content: ""; width: 3.1rem; height: 3.1rem; border: 4px solid #A5A0F0; border-radius: 50%; background: url("images/bell.svg") 50% / 64% no-repeat, #FFC75A; box-shadow: 0 0 0 4px #17163F, 0 0 0 5px #3F3B7E; }
+.bells li:hover::after, .bells li:has(:focus-visible)::after { background-color: #FFF4DC; box-shadow: 0 0 0 4px #17163F, 0 0 1.4rem .3rem #FFC75A; }
+.entry { display: block; width: 100%; max-width: 40rem; height: auto; margin: 0 auto -2px; }
+@media (prefers-color-scheme: dark) { .entry { background: radial-gradient(52% 62% at 53% 66%, #FFC06A57, #FFC06A00); } }   /* at night the open door lights the wall */
+.since { display: grid; gap: 1.6rem 1.8rem; margin-top: clamp(4rem, 8vw, 7rem); }
+.since b { display: block; margin-bottom: .35rem; font-size: 3.4rem; }
+
+/* The chosen light, always in view below the first screen, with a way back to all lights */
+.yours { position: sticky; z-index: 5; bottom: 14px; display: flex; align-items: center; gap: .9rem; width: fit-content; max-width: calc(100vw - 24px); height: 3.4rem; margin: 0 12px -3.4rem auto; padding: .35rem .35rem .35rem 1rem; background: var(--cream); color: #17163F; font-size: 1.0625rem; white-space: nowrap; box-shadow: 0 2px 18px #0006; }
+.yours:empty { display: none; }
+.yours b { --on: 1 !important; display: flex; align-items: center; gap: .55rem; }
+.yours b::before { content: ""; width: 1.05rem; height: 1.25rem; background: linear-gradient(#17163F, #17163F) 50% / 2px 100% no-repeat, linear-gradient(#17163F, #17163F) 50% / 100% 2px no-repeat, var(--c); box-shadow: 0 0 0 3px #17163F; }
+.yours button { padding: .6rem .9rem; border: 0; border-radius: 0; background: #17163F; color: #FFF4DC; font: inherit; font-weight: 600; cursor: pointer; }
+:root:has(.yours b) { scroll-padding-bottom: 5rem; }
+
+/* Sunrise */
+footer { --disc: 41vw; display: flex; flex-direction: column; min-height: 46rem; padding: 0; overflow: clip; color: var(--cream); }
+footer .sky { isolation: isolate; background: radial-gradient(38rem 26rem at calc(100% - 4vw - var(--disc)) 100%, #FFF3C8, color-mix(in srgb, #FFDF9E 60%, #0000) 42%, #0000 74%), linear-gradient(var(--morning2), var(--morning3)); }
+footer .hills { position: absolute; z-index: 0; --h1: var(--m1); --h2: var(--m2); }
+.still { position: relative; z-index: 1; isolation: isolate; margin: auto 0 -.1em; padding: 0 var(--side); color: #17163F; font-size: min(29vw, 12rem); line-height: .8; }
+footer .sky::before { content: ""; position: absolute; z-index: -1; right: 4vw; bottom: 0; width: calc(2 * var(--disc)); height: var(--disc); border-radius: var(--disc) var(--disc) 0 0; background: linear-gradient(#FFF8DC, #FFE79C); }
+.foot { position: relative; display: grid; gap: .8rem; padding: 8.5rem var(--side) 2rem; background: linear-gradient(var(--foot)); font-size: 1.0625rem; line-height: 1.42; }
+.foot::before { content: ""; position: absolute; right: calc(4vw + var(--disc) * .4); top: 0; width: calc(var(--disc) * 1.2); height: 6.4rem; background: repeating-linear-gradient(#0000 0 9px, #FFE59A 0 12px); -webkit-mask: linear-gradient(90deg, #0000, #000 45% 55%, #0000), linear-gradient(#000, #0000); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #0000, #000 45% 55%, #0000) intersect, linear-gradient(#000, #0000); }
+
+@media (min-width: 60rem) {
+  :root { --side: max(48px, (100vw - 1560px) / 2); }
+  .dusk { --name: min(54vw, 82svh, 80rem); }
+  .dusk .sky { --sx: 78%; background: radial-gradient(52vw min(30rem, 50svh) at var(--sx) 100%, var(--sun), color-mix(in srgb, var(--sun2) 62%, #0000) 34%, #0000 72%), radial-gradient(60% 50% at 0 0, #161C5E40, #0000 75%), linear-gradient(var(--dusk)); }
+  .moon { right: 34%; top: 17%; width: 3rem; }
+  .shore { --k: 47vw; }
+  .hello .glints { right: 5vw; top: 1.6rem; width: 33vw; }
+  nav { justify-content: flex-end; gap: 0 2.2rem; padding-top: 22px; }
+  .dusk h1 { padding-top: 0; }
+  .hello { background: linear-gradient(var(--sea1), var(--sea2) 2.6rem, var(--sea3) 7rem, var(--night)); min-height: max(15.5rem, 31svh); padding: 3.6rem var(--side) 3.4rem calc(var(--side) + var(--name) + 4vw); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; }
+  .hello p:not(.in) { font-size: clamp(1.625rem, 1.75vw, 2.4rem); max-width: 17em; margin-bottom: 1.5rem; }
+  @media (max-height: 50rem) {   /* low laptop screens: name and button stay on the first screen */
+    .dusk { --name: min(54vw, 74svh); }
+    nav { padding-top: 8px; }
+    .c1 { display: none; }   /* no clouds behind the menu */
+    .hello { min-height: 0; padding-top: 2.4rem; padding-bottom: 1.7rem; background: linear-gradient(var(--sea1), var(--sea2) 1rem, var(--sea3) 3rem, var(--night)); }
+    .hello p:not(.in) { font-size: 1.4rem; margin-bottom: 1rem; }
+  }
+  .eight { gap: 4rem 2.6rem; }
+  .eight h3 { font-size: 2.35rem; }
+  .panes { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px; box-shadow: 0 0 0 14px #10102F, 0 18px 0 14px #3F3B7E; }
+  .panes::before { inset: -20rem -26%; }
+  .panes li { padding: 2.2rem 1.9rem 0; }
+  .panes h3 { font-size: 16.4cqi; }
+  .start h3 { margin-bottom: .75rem; font-size: min(9cqi, 7.4rem); }
+  .panes h3 + p { padding-top: 1.5rem; }
+  .mirrored { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; padding: 9.5rem var(--side) 6.5rem; }
+  .events h3 { margin-top: 0; }
+  .why { min-height: 47vw; padding-bottom: 2.6rem; }
+  .why h2 { max-width: 4em; }
+  .why .lead { max-width: min(15.5em, 27vw); }
+  .map { --rx: 13%; --ry: 18%; position: absolute; z-index: -1; top: 0; left: 0; width: 100%; margin: 0; }
+  .spot { background-image: url("images/europe-wide.svg"); }
+  :root:has(:is(#nuclear, #space):checked) .map { --x: 81%; --y: 52.5%; }
+  :root:has(:is(#ai, #biology, #quantum):checked) .map { --x: 50.5%; --y: 61%; }
+  :root:has(:is(#chemistry, #cyber):checked) .map { --x: 57.5%; --y: 26%; }
+  :root:has(#climate:checked) .map { --x: 67%; --y: 45%; }
+  .where { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.6rem; }
+  .where h3 { font-size: 2.6rem; }
+  .ways { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ways h3 { font-size: min(8.6vw, 9.4rem); }
+  .ways img { margin-bottom: calc(-.7 * min(8.6vw, 9.4rem)); }
+  .ways h3 + p { padding-top: 2.2rem; }
+  .street { grid-template-columns: repeat(9, minmax(0, 1fr)); margin: .6rem 0 0; }
+  .street::before { content: ""; position: absolute; z-index: -1; left: calc(-1 * var(--side)); right: calc(-1 * var(--side)); bottom: 0; height: 7.2rem; background: var(--quay); }   /* the quay goes on to both sides */
+  .street li { padding-top: 1.4rem; }
+  .street div { padding: 1.1rem 0 2rem; }
+  .street li:not(:has(.off))::after { content: ""; }
+  .river { padding-top: 7rem; }
+  .panes .start { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; }
+  .start h3 { grid-column: 1 / -1; }
+  .start .room { grid-area: 2 / 2 / 5; align-self: end; margin: 0 0 0 auto; }
+  .panes .start { --lx: 77%; }
+  .far-stars { height: 40rem; -webkit-mask: linear-gradient(90deg, #0000 73%, #000 80%), linear-gradient(#000 3rem, #0000 5rem); mask: linear-gradient(90deg, #0000 73%, #000 80%), linear-gradient(#000 3rem, #0000 5rem); }
+  .night { min-height: calc(var(--w) * .53); padding-bottom: calc(var(--w) * .064 + 4rem); background: var(--n1); }
+  .night .lead { max-width: min(21em, 43vw); }
+  .scene { bottom: 0; }
+  .yours { bottom: 24px; margin-right: var(--side); }
+  .day { top: 2rem; height: 26rem; }
+  .porch { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 3rem; }
+  .bells { gap: .9rem; margin-bottom: 3.4rem; padding: 1.5rem; }
+  .bells li { gap: 1.3rem; }
+  .bells div { padding: 1.25rem 1.5rem 1.05rem; }
+  .bells h3 { font-size: min(3.72vw, 4.05rem); }
+  .bells li::after { width: 4.4rem; height: 4.4rem; margin-right: .3rem; }
+  .since { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .since b { font-size: clamp(3.4rem, 5.4vw, 5.6rem); }
+  footer { --disc: 19vw; min-height: 50rem; }
+  .still { font-size: calc((100vw - 2 * var(--side)) / 5.05); }
+  footer .sky::before { right: calc(var(--side) + 1vw); }
+  .foot { grid-template-columns: 5fr 3fr 6fr; gap: 3rem; padding: 12.5rem var(--side) 3rem; }
+  .foot::before { right: calc(var(--side) + 1vw + var(--disc) * .4); height: 9rem; }
+}
+
+/* The lights go on, one after the other. People who switch off animations see them lit at once. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .eight img, .where p, .village .l, .ripples .l, .street i, .map img, .spot { transition: opacity .5s, filter .5s, background-color .5s; }
+  .map { transition: --x .9s, --y .9s; }
+  .l { animation: on .5s ease-out both; animation-delay: calc(.5s + var(--i) * .26s); }
+  .l.r { animation-name: shine; }
+  .ripples .l { animation: shine .5s ease-out both, sway calc(5s + var(--i) * .7s) ease-in-out infinite alternate; animation-delay: calc(.5s + var(--i) * .26s), calc(var(--i) * -1.3s); }
+  @keyframes sway { from { transform: translateX(-3px); } to { transform: translateX(4px); } }
+  .glints { animation: glimmer 7s ease-in-out infinite alternate; }
+  @keyframes glimmer { from { opacity: .75; transform: translateX(-.4rem); } to { opacity: 1; transform: translateX(.4rem); } }
+  .events article::before { animation: curtain 16s ease-in-out infinite alternate; }
+  @keyframes curtain { from { opacity: .82; transform: scale(1.04) translateX(-1.4%); } to { opacity: 1; transform: scale(1.04) translateX(1.4%); } }
+  @supports (animation-timeline: scroll()) {   /* night falls while the page moves up */
+    .dusk .sky::after { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(#2B2F86, #6A4F9C 70%, #7A5596); mix-blend-mode: multiply; opacity: 0; pointer-events: none; animation: nightfall linear both; animation-timeline: scroll(root); animation-range: 0 85svh; }
+    @keyframes nightfall { to { opacity: 1; } }
+  }
+  @keyframes on { from { fill: #1E1B4B; } }
+  @keyframes shine { from { opacity: 0; } }
+  @supports (animation-timeline: view()) {
+    .eight img, .map img { animation: wake linear both; animation-timeline: view(); animation-range: entry 35% entry 85%; }
+    .map img { animation-range: entry 10% entry 60%; }
+    .street i:not(.off) { animation: lit linear both; animation-timeline: view(); animation-range: cover 12% cover 17%; }
+    @keyframes lit { from { background-color: var(--off); } }
+    @keyframes wake { from { filter: brightness(.22) saturate(.35); } }
+    footer .sky::before { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    @keyframes rise { from { transform: translateY(80%); clip-path: inset(0 0 80%); } to { transform: none; clip-path: inset(0); } }   /* the part below the horizon stays hidden */
+  }
+  @supports (animation-timeline: --evening) {
+    .scene .lit path, .scene .glow { animation: lamp linear both; animation-timeline: --evening; animation-range: entry calc(64% + var(--n, 22) * 1.5%) entry calc(67% + var(--n, 22) * 1.5%); }
+    @media (min-width: 60rem) { .scene .lit path, .scene .glow { animation-range: cover calc(36% + var(--n, 22) * .48%) cover calc(37.5% + var(--n, 22) * .48%); } }
+    @keyframes lamp { from { fill: #4A3A66; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* On paper: dark text, no large areas of ink */
+@media print {
+  :root { color-scheme: only light; --ink: #17163F; --house: #17163F; --roomtext: #17163F; --cream: #17163F; --moon: #17163F; --row1: #3F3573; --row2: #2B285F; --row3: #17163F; --side: 0px; }
+  body { background: none; font-size: 11pt; }
+  .dusk, .sky, .hello, .dusk .sky, footer .sky, .foot, .awake, .cities, .why, .groups, .events, .place, .mirrored, .do, .river, .night, .who { min-height: 0; background: none; color: #17163F; }
+  nav, .skip, .in, .all, .follow, .yours, .dusk .ripples, .dusk .mirror, .heaven, .moon, .hills, .shore, .glints, .day, .far-stars, .room, .map, .where p::before, .street div, .scene, .caption, .still, .foot::before, .mirrored::before, .mirrored::after, .panes::before, .awake::before, .groups::before, .place::before, .place::after, .events article::before, footer .sky::before, .eight input + label::before, .panes .lit, .hello .go { display: none; }
+  .keep::after { content: none; }
+  section, footer, .hello, .mirrored, .foot, .night, .river, .where p { padding: 0; }
+  section { margin-top: 1.05cm; }
+  .dusk h1 { width: 9cm; margin: .6cm 0 0; padding: 0; }
+  .hello { padding-top: 1.1cm; }
+  .hello p:not(.in), .lead { max-width: none; margin-top: .3cm; font-size: 13pt; }
+  h2 { font-size: 25pt; }
+  .eight { grid-template-columns: repeat(4, 1fr); gap: .7cm .5cm; margin-top: .6cm; }
+  .eight h3 { font-size: 13pt; }
+  .groups ul, .ways { gap: .7cm 1cm; margin-top: .6cm; grid-template-columns: 1fr 1fr; }
+  .groups h3, .ways h3 { font-size: 24pt; line-height: 1; margin-bottom: -.2em; }
+  .groups h3 + p, .ways h3 + p { padding-top: .35cm; }
+  .events h2 { position: static; padding: 0; font-size: 28pt; }
+  .place { padding: .5cm 0 0; font-size: 60pt; }
+  .mirrored { display: block; padding-top: .7cm; }
+  .date { font-size: 28pt; }
+  .events h3 { font-size: 16pt; }
+  .go { padding: 0; background: none; text-decoration: underline; }
+  .since { gap: .5cm .6cm; margin-top: .6cm; }
+  .since { grid-template-columns: repeat(5, 1fr); }
+  .since b { font-size: 20pt; }
+  footer { min-height: 0; margin-top: .8cm; }
+  .ways { grid-template-columns: repeat(3, 1fr); }
+  .where { grid-template-columns: repeat(4, 1fr); gap: .5cm; margin-top: .6cm; }
+  .where h3, .pisa h3 { font-size: 16pt; }
+  .where p, .where b, .pisa p, .river { font-size: 10pt; }
+  .pisa { margin-top: .8cm; }
+  .street { grid-template-columns: repeat(9, 1fr); margin-top: .4cm; }
+  .street p, .street li:nth-child(even) p { padding: 0 .1cm 0 0; font-size: 9pt; }
+  .street b { font-size: 16pt; }
+  .river { margin: .3cm 0 0; border: 0; }
+  .foot { display: block; }
+  .groups .links a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; overflow-wrap: anywhere; }
+  li, article, dl div, .hello, h2 { break-inside: avoid; }
+  h2, h3, dt, .lead, .pisa { break-after: avoid; }
+  .groups ul, .ways { gap: .45cm 1cm; }
+  .panes { background: none; box-shadow: none; }
+  .ways img, .entry { display: none; }
+  .porch { display: block; margin-top: .4cm; border: 0; }
+  .bells { display: block; padding: 0; background: none; box-shadow: none; }
+  .bells li { display: block; } .bells div { padding: 0; background: none !important; } .bells li::after { display: none; }
+  .bells h3 { font-size: 14pt; } .bells p { margin: 0 0 .2cm; }
+  .panes li, .panes .start { padding: 0; background: none !important; color: #17163F; }
+  .panes .todo { background: none; color: #17163F; }
+  .dawn { margin: .7cm 0 0; padding: 0; background: none; }
+  .street li { padding: 0; }
+  .street p { min-height: 0; background: none; }
+  .street { margin-top: .4cm !important; }
+  .river { padding-top: .3cm; }
+}
