@@ -23,7 +23,7 @@ DTEND;VALUE=DATE:20270326
 SUMMARY:SYP UK’s 10th annual conference
 LOCATION:Glasgow and online
 DESCRIPTION:University of Glasgow\, Advanced Research Centre
-URL:https://youngpugwash.github.io/events.html#glasgow
+URL:https://youngpugwash.org/events.html#glasgow
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -34,7 +34,7 @@ DTEND;VALUE=DATE:20270609
 SUMMARY:Carnegie nuclear policy conference
 LOCATION:Washington
 DESCRIPTION:Organised by the Carnegie Endowment for International Peace
-URL:https://youngpugwash.github.io/events.html#washington
+URL:https://youngpugwash.org/events.html#washington
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -45,7 +45,7 @@ DTEND;VALUE=DATE:20270623
 SUMMARY:Geneva AI Summit
 LOCATION:Geneva
 DESCRIPTION:Host: Switzerland
-URL:https://youngpugwash.github.io/events.html#geneva
+URL:https://youngpugwash.org/events.html#geneva
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -57,7 +57,7 @@ SUMMARY:70 years since the first Pugwash meeting
 LOCATION:Everywhere
 DESCRIPTION:On 7 July 1957\, 22 scientists met in the village of Pugwash.
   Every group can hold a meeting and discuss a case.
-URL:https://youngpugwash.github.io/events.html#seventy
+URL:https://youngpugwash.org/events.html#seventy
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
