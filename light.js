@@ -103,8 +103,15 @@
       country.style.setProperty('--n', Math.max(12, country.value.length)); follow();
       // is there a group already? Then show the way to its window
       const typed = words(country.value), group = all('[data-near]').find(li => li.dataset.near.split(',').some(w => typed.includes(words(w)))), near = $('.start .near');
-      $('.start').classList.toggle('known', !!group);
-      if (!group) near.textContent = '';
+      const world = !group && $('.start').dataset.world.split(',').some(w => typed.includes(words(w)));
+      $('.start').classList.toggle('known', !!group || world);
+      if (world) {
+        if (near.dataset.group !== 'world' || !near.textContent) {
+          const b = document.createElement('strong'), a = document.createElement('a');
+          b.textContent = 'There is already a light. '; a.href = 'https://isyp.org/national-groups/'; a.textContent = 'Find it on the list of ISYP';
+          near.dataset.group = 'world'; near.replaceChildren(b, a);
+        }
+      } else if (!group) near.textContent = '';
       else if (near.dataset.group !== group.id || !near.textContent) {
         const b = document.createElement('strong'), a = document.createElement('a');
         b.textContent = 'There is already a light. '; a.href = '#' + group.id; a.textContent = 'Go to ' + group.querySelector('h3').textContent;

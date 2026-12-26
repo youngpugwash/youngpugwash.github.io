@@ -369,6 +369,19 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 :root:has(.yours b) { scroll-padding-bottom: 5rem; }
 @media (max-width: 22rem) { .yours { gap: .5rem; padding-left: .7rem; font-size: .9375rem; } .yours button { padding: .6rem; } }
 
+/* The morning post: three letters with a stamp */
+.post { overflow: clip; background: var(--morning2); }
+.post h2, .post .lead { position: relative; }
+.letters { display: grid; gap: 1.8rem; margin: clamp(2.4rem, 5vw, 4rem) 0 0; padding: 0; list-style: none; }
+.letters li { position: relative; display: flex; flex-direction: column; padding: 1.8rem 1.5rem 1.6rem; background: #FFF8E8; color: #17163F; box-shadow: 0 1px 0 #17163F22, .5rem .7rem 0 #17163F1F; }
+.letters li:nth-child(odd) { transform: rotate(-.7deg); } .letters li:nth-child(even) { transform: rotate(.6deg); }
+.letters h3 { max-width: calc(100% - 7.6rem); margin-bottom: .5rem; color: #17163F; font-size: clamp(2.7rem, 1.9rem + 2vw, 3.8rem); }
+.letters img { position: absolute; right: 1.3rem; top: 1.3rem; box-sizing: border-box; width: 6.2rem; height: auto; padding: .3rem; background: #FFF; background-clip: border-box; border: 4px dotted #FFF8E8; transform: rotate(3deg); filter: drop-shadow(0 1px 2px #17163F66); }
+.letters li::after { content: ""; position: absolute; right: 5.4rem; top: 4.6rem; width: 3.6rem; height: 3.6rem; border-radius: 50%; border: 2px solid #17163F; outline: 2px solid #17163F; outline-offset: 5px; opacity: .3; pointer-events: none; }
+@media (max-width: 59.99rem) { .letters img { width: 5rem; right: 1rem; top: 1rem; } .letters li::after { right: 4.6rem; top: 3rem; width: 2.8rem; height: 2.8rem; } .letters h3 { min-height: 5.4rem; } }
+.letters .links { margin-top: auto; padding-top: 1.2rem; }
+.letters a { --ring: #17163F; font-weight: 600; } .letters a + a { margin-left: 1.3rem; }
+
 /* The menu comes back when a visitor scrolls up */
 .bar { position: fixed; z-index: 40; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 0 .4rem; padding: 0 max(var(--side), env(safe-area-inset-left)); background: #14143C; color: #FFF4DC; box-shadow: 0 5px 0 #4F4992, 0 1rem 2rem #0B0B2666; transform: translateY(-130%); visibility: hidden; transition: transform .28s ease-out, visibility 0s .28s; }
 .bar.on { transform: none; visibility: visible; transition: transform .28s ease-out; }
@@ -456,6 +469,7 @@ footer .sky::before { content: ""; position: absolute; z-index: -1; right: 4vw; 
   .bells div { padding: 1.25rem 1.5rem 1.05rem; }
   .bells h3 { font-size: min(3.72vw, 4.05rem); }
   .bells li::after { width: 4.4rem; height: 4.4rem; margin-right: .3rem; }
+  .letters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem; } .letters li { padding: 2.2rem 2rem 1.9rem; }
   .since { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .since b { font-size: clamp(3.4rem, 5.4vw, 5.6rem); }
   footer { --disc: 19vw; min-height: 50rem; }
@@ -504,7 +518,7 @@ footer .sky::before { content: ""; position: absolute; z-index: -1; right: 4vw; 
 @media print {
   :root { color-scheme: only light; --ink: #17163F; --house: #17163F; --roomtext: #17163F; --cream: #17163F; --moon: #17163F; --row1: #3F3573; --row2: #2B285F; --row3: #17163F; --side: 0px; }
   body { background: none; font-size: 11pt; }
-  .dusk, .sky, .hello, .dusk .sky, footer .sky, .foot, .awake, .cities, .why, .groups, .events, .place, .mirrored, .do, .river, .night, .who { min-height: 0; background: none; color: #17163F; }
+  .dusk, .sky, .hello, .dusk .sky, footer .sky, .foot, .awake, .cities, .why, .groups, .events, .place, .mirrored, .do, .river, .night, .who, .post { min-height: 0; background: none; color: #17163F; }
   nav, .bar, .wake, .two, .skip, .in, .tonight, .all, .follow, .yours, .dusk .ripples, .dusk .mirror, .heaven, .moon, .hills, .shore, .glints, .day, .far-stars, .room, .map, .where p::before, .street div, .scene, .caption, .still, .foot::before, .mirrored::before, .mirrored::after, .panes::before, .awake::before, .groups::before, .place::before, .place::after, .events article::before, footer .sky::before, .eight input + label::before, .panes .lit, .hello .go { display: none; }
   .keep::after { content: none; }
   section, footer, .hello, .mirrored, .foot, .night, .river, .where p { padding: 0; }
@@ -537,7 +551,7 @@ footer .sky::before { content: ""; position: absolute; z-index: -1; right: 4vw; 
   .street p, .street li:nth-child(even) p { padding: 0 .1cm 0 0; font-size: 9pt; }
   .street b { font-size: 16pt; }
   .river { margin: .3cm 0 0; border: 0; }
-  .foot { display: block; }
+  .foot { display: block; } .letters { grid-template-columns: repeat(3, 1fr); gap: .8cm; margin-top: .4cm; } .letters li { padding: 0; background: none; box-shadow: none; transform: none; } .letters img, .letters li::after { display: none; } .letters h3 { min-height: 0; max-width: none; font-size: 20pt; }
   .groups .links a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; overflow-wrap: anywhere; }
   li, article, dl div, .hello, h2 { break-inside: avoid; }
   h2, h3, dt, .lead, .pisa { break-after: avoid; }

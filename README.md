@@ -65,6 +65,10 @@ The first page shows one story, a different one every day. On the date of a stor
 
 For a meeting or a lecture, print `nights.html` or `older.html`. The print has all answers and no pictures. Each story has its own address, for example `eusyp.github.io/nights.html#ai`.
 
+## The morning post
+
+Near the end of `index.html`, three letters speak to teachers, experts and funders. Search for `THE MORNING POST` to change them. If a visitor types a country that has a group on isyp.org, the page leads there. The list is after `data-world=`.
+
 ## One light, one address
 
 Visitors choose a light. Then the first page and the links show this subject. Each subject has its own address. Use it in posts and in emails to teachers or funders:
