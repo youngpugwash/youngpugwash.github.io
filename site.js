@@ -38,10 +38,10 @@
     addEventListener('keydown', e => { if (e.key === 'Escape' && tongue.open) { tongue.open = false; tongue.querySelector('summary').focus(); } });
   }
   // a visitor whose browser speaks another language sees one link to it
-  const hello = { ar: 'هذه الصفحة بالعربية', de: 'Diese Seite auf Deutsch', es: 'Esta página en español', fr: 'Cette page en français', he: 'הדף הזה בעברית', hi: 'यह पेज हिन्दी में', it: 'Questa pagina in italiano', ja: 'このページを日本語で読む', ko: '이 페이지를 한국어로 보기', nl: 'Deze pagina in het Nederlands', pl: 'Ta strona po polsku', pt: 'Esta página em português', ru: 'Эта страница по-русски', ur: 'یہ صفحہ اردو میں', zh: '本页中文版' };
+  const hello = { ar: 'هذه الصفحة بالعربية', de: 'Diese Seite auf Deutsch', es: 'Esta página en español', fa: 'این صفحه به فارسی', fr: 'Cette page en français', he: 'הדף הזה בעברית', hi: 'यह पेज हिन्दी में', hr: 'Ova stranica na hrvatskom', it: 'Questa pagina in italiano', ja: 'このページを日本語で読む', ko: '이 페이지를 한국어로 보기', nl: 'Deze pagina in het Nederlands', pl: 'Ta strona po polsku', pt: 'Esta página em português', ru: 'Эта страница по-русски', tr: 'Bu sayfa Türkçe', uk: 'Ця сторінка українською', ur: 'یہ صفحہ اردو میں', zh: '本页中文版' };
   const mine = (navigator.languages || [navigator.language || '']).map(l => l.slice(0, 2).toLowerCase()).map(l => l === 'iw' ? 'he' : l).find(l => l === 'en' || hello[l]), line = $('.sea .acts');
   if (line && mine && mine !== 'en' && document.documentElement.lang === 'en') {
-    const a = make('a', hello[mine], 'mother'); a.href = mine + '.html'; a.lang = a.hreflang = mine; if (/^(ar|he|ur)$/.test(mine)) a.dir = 'rtl'; line.append(a);
+    const a = make('a', hello[mine], 'mother'); a.href = mine + '.html'; a.lang = a.hreflang = mine; if (/^(ar|fa|he|ur)$/.test(mine)) a.dir = 'rtl'; line.append(a);
   }
 
   // tonight's story: a different one every day. On the date of a story, the page shows this story.

@@ -21,7 +21,7 @@ Did something go wrong? Click "History" above the file. Every old version is the
 | a group, or add a group | `groups.html`, then the map and the list in `index.html` |
 | an event | `events.html`, and `index.html` for our own dates |
 | a book, a film, a podcast, a game | `library.html` |
-| a story | `nights.html` (new) and `older.html` |
+| a case | `nights.html` (recent) and `older.html` |
 | the history | `history.html` |
 | the rules, the questions, the files | `about.html` |
 | a language | for example `de.html` |
@@ -50,7 +50,7 @@ An event has `data-until="2027-03-25"`. After this day it disappears by itself. 
 
 ## Languages
 
-There are 16 languages: the six of the United Nations, the official languages of all countries with nuclear weapons, and the languages of the first groups. The 15 short versions do not have dates of events, so they stay correct for a long time. Is a sentence wrong? Change it in the file of the language.
+There are 20 languages. They include the six of the United Nations, the official languages of all countries with nuclear weapons, and an official language of every place that has a group. The 19 short versions do not have dates of events, so they stay correct for a long time. Is a sentence wrong? Change it in the file of the language.
 
 ## Two people should have the keys
 
@@ -62,6 +62,6 @@ At least two members should be owners of this GitHub organisation. If one person
 - The two lamps on the first page send the letter P in Morse code: short, long, long, short.
 - The website uses no cookies, no trackers and no files from other servers.
 - It follows the rules for people with disabilities (WCAG 2.2, level AA). Please keep the texts in `alt="..."`.
-- Files that begin with `head-` are typefaces for headings in seven scripts. They have only the signs of our headings. When you change a heading there, a typeface of the visitor's device fills the gaps.
+- Files that begin with `head-` are typefaces for headings in eight languages. They have only the signs of our headings. When you change a heading there, a typeface of the visitor's device fills the gaps.
 
 Idea and website: [Joel Naoki Christoph](https://www.linkedin.com/in/joelchristoph). Typefaces: Literata, Sofia Sans and Noto (SIL Open Font License). Towns on the map: GeoNames (CC BY 4.0).

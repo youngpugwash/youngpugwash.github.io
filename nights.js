@@ -1,5 +1,5 @@
-/* The two pages with stories. The visitor chooses one of two answers, then the light goes on.
-   Without this file every story opens with "Turn on the light".
+/* The two pages with cases. The visitor chooses one of two answers and then sees what happened.
+   Without this file every case opens with "See what happened".
    The answers stay in this browser tab. Only the link for a friend has them, after the "#". */
 (function () {
   const $ = (s, e) => (e || document).querySelector(s), all = (s, e) => [...(e || document).querySelectorAll(s)];
@@ -27,7 +27,7 @@
       two.append(b); return b;
     });
     s.box.before(two); s.tale.classList.add('asks');
-    // "Turn off the light" takes the answer back
+    // "Hide what happened" takes the answer back
     s.box.addEventListener('toggle', () => { if (!s.box.open && s.mine > -1) { s.mine = -1; show(); } });
   });
 
@@ -50,7 +50,7 @@
       if (s.mine > -1 && s.friend > -1) { const who = [s.mine === i && 'You', s.friend === i && (s.mine === i ? 'your friend' : 'Your friend')].filter(Boolean).join(' and '); if (who) b.append(make('small', who)); }
     }));
     end.hidden = !done.length;
-    $('.count').textContent = 'You have answered ' + (done.length < n ? word(done.length) + ' of ' + word(n) : 'all ' + word(n)) + ' questions. ' + (done.length === 1 ? 'Your answer was ' + (same ? 'the same as' : 'different from what happened') + (same ? ' in the story.' : '.') : same === 0 ? 'No answer was the same as in the story.' : (word(same)[0].toUpperCase() + word(same).slice(1)) + (same === 1 ? ' answer was' : ' answers were') + ' the same as in the story.');
+    $('.count').textContent = 'You have decided ' + (done.length < n ? word(done.length) + ' of ' + word(n) : 'all ' + word(n)) + ' cases. ' + (done.length === 1 ? 'Your decision was ' + (same ? 'the same as the one taken at the time.' : 'different from the one taken at the time.') : same === 0 ? 'None of your decisions was taken at the time.' : (word(same)[0].toUpperCase() + word(same).slice(1)) + (same === 1 ? ' decision matches' : ' decisions match') + ' what people did at the time.');
     $('.mine').replaceChildren(...stories.map(s => {
       const li = make('li', '', s.id), a = make('a'); a.href = '#' + s.id;
       a.append(make('b', s.hour), make('span', s.mine < 0 ? 'Not yet' : 'You: ' + low(s.words[s.mine])));
@@ -59,16 +59,16 @@
     }));
     if (other.length) {
       const p = $('.friend');
-      if (!apart.length) p.textContent = 'You and your friend agree' + (other.length < n ? ' so far. ' : ' about everything. ') + 'Ask somebody else too.';
+      if (!apart.length) p.textContent = 'You and your friend agree' + (other.length < n ? ' so far. ' : ' on everything. ') + 'Ask somebody else too.';
       else {
-        p.replaceChildren('You and your friend disagree about ' + (apart.length === 1 ? 'one story: ' : word(apart.length) + ' stories: '));
+        p.replaceChildren('You and your friend disagree on ' + (apart.length === 1 ? 'one case: ' : word(apart.length) + ' cases: '));
         apart.forEach((s, i) => { const a = make('a', s.hour); a.href = '#' + s.id; p.append(i ? (i === apart.length - 1 ? ' and ' : ', ') : '', a); });
-        p.append('. Talk about ' + (apart.length === 1 ? 'it.' : 'them.'));
+        p.append('. Compare your reasons.');
       }
       $('.decisions .go').textContent = back ? 'Ask another friend' : 'Send your answers back';
     }
     const next = stories.find(s => s.mine < 0), link = $('.next');
-    link.hidden = !next; if (next) { link.href = '#' + next.id; link.textContent = 'Next question: ' + next.hour + ', ' + next.place; }
+    link.hidden = !next; if (next) { link.href = '#' + next.id; link.textContent = 'Next case: ' + next.hour + ', ' + next.place; }
     try { history.replaceState(Object.assign({}, history.state, { answers: code('mine') }), ''); } catch (e) {}
   }
 
