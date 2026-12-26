@@ -1,0 +1,53 @@
+/* The short versions in other languages. The design comes from style.css; here are only the typefaces and the direction of each script.
+   The files "lights-ar", "lights-ja", "lights-ko" and "lights-zh" hold only the signs of our headings. A new sign appears in the typeface of the phone or computer. */
+@font-face { font-family: "Lights ar"; src: url("fonts/lights-ar.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lights ja"; src: url("fonts/lights-ja.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lights ko"; src: url("fonts/lights-ko.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lights zh"; src: url("fonts/lights-zh.woff2") format("woff2"); font-display: swap; }
+@font-palette-values --off { font-family: "Lights ar"; base-palette: 1; } @font-palette-values --open { font-family: "Lights ar"; base-palette: 3; }
+@font-palette-values --off { font-family: "Lights ja"; base-palette: 1; } @font-palette-values --open { font-family: "Lights ja"; base-palette: 3; }
+@font-palette-values --off { font-family: "Lights ko"; base-palette: 1; } @font-palette-values --open { font-family: "Lights ko"; base-palette: 3; }
+@font-palette-values --off { font-family: "Lights zh"; base-palette: 1; } @font-palette-values --open { font-family: "Lights zh"; base-palette: 3; }
+
+/* Twenty places as one large window */
+.lands { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.6rem), 1fr)); gap: 6px; max-width: 74rem; margin-top: 2.2rem; padding: 6px; background: #0F0E2E; box-shadow: 0 7px 0 #4F4992, 0 0 5rem #FFC75A3D; }
+.lands a { display: grid; align-content: center; box-sizing: border-box; height: 100%; min-height: 3.6rem; padding: .5rem 1rem; background: radial-gradient(130% 160% at 30% 0, #FFEFC8, #FFD680 50%, #FFC45C); color: #17163F; font-weight: 700; line-height: 1.2; text-decoration: none; overflow-wrap: anywhere; }
+.lands a:hover { background: #FFF4DC; text-decoration: underline; text-decoration-thickness: 2px; } .lands a:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; position: relative; z-index: 1; }
+@media (min-width: 60rem) { .lands { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* long words: "--em" is the width of the longest word in a heading. The heading becomes smaller when the word does not fit. */
+.mine :is(h2, h3, h4, .arms b, .arms span, .lands a, .good, summary) { overflow-wrap: break-word; hyphens: manual; }
+.mine h2 { font-size: min(clamp(3.75rem, 1.6rem + 9.4vw, 9.5rem), 20vw, calc((100vw - 2 * var(--side)) / var(--em, 1))); }
+.mine .still { font-size: min(29vw, 12rem, calc((100vw - 2 * var(--side)) / var(--em, 1))); }
+.mine :is(.ways, .letters) li { container-type: inline-size; }
+.mine .ways h3 { font-size: min(18vw, 6.4rem, calc(100cqi / var(--em, 1))); }
+.mine .letters h3 { font-size: min(clamp(2.7rem, 1.9rem + 2vw, 3.8rem), calc((100cqi - 7.6rem) / var(--em, 1))); min-height: 5.4rem; }
+@media (min-width: 60rem) { .mine .letters h3 { min-height: 6.4rem; } .mine .ways h3 { font-size: min(6.7vw, 7.6rem, calc(100cqi / var(--em, 1))); } }
+@media (min-width: 75rem) { .mine .way h2 { font-size: min(9.5rem, calc(25rem / var(--em, 1))); } }
+
+/* Chinese, Japanese, Korean and Arabic */
+.mine:lang(ar) { --own: "Lights ar"; font-family: Sofia, "SF Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif; }
+.mine:lang(ja) { --own: "Lights ja"; font-family: Sofia, "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", Meiryo, system-ui, sans-serif; line-break: strict; word-break: auto-phrase; }
+.mine:lang(ko) { --own: "Lights ko"; font-family: Sofia, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif; word-break: keep-all; }
+.mine:lang(zh) { --own: "Lights zh"; font-family: Sofia, "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; line-break: strict; }
+.mine:is(:lang(ar), :lang(ja), :lang(ko), :lang(zh)) :is(h1, h2, h3, h4, .arms b, .still) { font-family: Lights, var(--own), "Arial Narrow", system-ui, sans-serif; letter-spacing: 0; }
+.mine:is(:lang(ja), :lang(ko), :lang(zh)) h2 { line-height: 1.12; text-wrap: balance; } .mine:is(:lang(ja), :lang(ko), :lang(zh)) :is(h3, h4, .arms b) { line-height: 1.2; }
+.mine:is(:lang(ja), :lang(ko), :lang(zh)) :is(p, summary) { line-height: 1.7; } .mine:is(:lang(ja), :lang(ko), :lang(zh)) .lead { line-height: 1.65; }
+.mine:is(:lang(ja), :lang(ko), :lang(zh)) :is(.arms b, .eight h3, .rules h3, .first h4) { font-size: 1.45rem; }
+.mine:lang(ar) h2 { line-height: 1.35; } .mine:lang(ar) :is(h3, h4, .arms b) { line-height: 1.45; } .mine:lang(ar) :is(p, summary) { line-height: 1.75; }
+
+/* Arabic runs from right to left */
+[dir="rtl"] .skip:not(:focus) { left: auto; right: -999px; }
+[dir="rtl"] .way, [dir="rtl"] .hello p { text-align: right; }
+[dir="rtl"] :is(ul, ol) { padding-left: 0; padding-right: 0; }
+nav[dir="rtl"] { justify-content: flex-start; }
+[dir="rtl"] .world { margin-left: 0; margin-right: 50%; transform: translateX(50%); }
+[dir="rtl"] .scene { transform: scaleX(-1); }   /* the lodge stands on the left */
+.mine:lang(ar) :is(h2, h3, h4, .arms b) { overflow-wrap: normal; }
+.mine:lang(ar) .letters h3 { line-height: 1.45; } .mine:lang(ar) .ways h3 { line-height: 1.1; }
+@media (max-width: 41.99rem) { [dir="rtl"] .arms::before { left: auto; right: 1.7rem; } [dir="rtl"] .arms a { padding: .8rem 1.15rem .95rem calc(var(--p) + 1rem); clip-path: polygon(var(--p) 0, 100% 0, 100% 100%, var(--p) 100%, 0 50%); } [dir="rtl"] .arms a:hover { transform: translateX(-8px); } }
+.mine:lang(ar) .eight h3 { font-size: min(1.75rem, 7.2vw); }
+.mine:is(:lang(ja), :lang(zh), :lang(ko)) :is(p, h4, label, summary, a) { overflow-wrap: anywhere; } .mine .all label { white-space: normal; }
+.mine .since li { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 41.99rem) { .mine :is(.arms, .since) { grid-template-columns: minmax(0, 1fr); } .mine .arms :is(b, span) { overflow-wrap: anywhere; } }
+@media (max-width: 59.99rem) { .mine .first ol { grid-template-columns: minmax(0, 1fr); } }

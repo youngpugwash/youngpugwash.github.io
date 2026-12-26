@@ -32,4 +32,29 @@
   .moment:nth-of-type(even) .in-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } .moment:nth-of-type(even) h2 { grid-column: 2; } .moment:nth-of-type(even) :is(.glass, .pane-pic) { grid-column: 1; } .moment:nth-of-type(even) .tell { grid-column: 2; }
   .m2 .in-row { min-height: 0; } .m2 { padding-bottom: 25vw; } .moment.m2 .in-row { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } .moment.m2 :is(h2, .tell) { grid-column: 1; }
 }
-@media print { .history nav, .glass, .pane-pic, .moment .scene, .history .go { display: none !important; } .history, .history * { background: none !important; color: #000 !important; } .moment, .next-one { padding: .4cm 0; break-inside: avoid; } .moment time { font-size: 30pt; } }
+
+/* 23 talks in Pisa as a street: one lit window for each talk */
+.talks { margin: 3.4rem 0 0; } .talks h3 { font-size: clamp(2.1rem, 1.5rem + 2.2vw, 3.4rem); line-height: .98; } .talks > p { max-width: 34em; margin: .7rem 0 0; font-size: 1.25rem; line-height: 1.5; }
+.street p { color: #FFF4DC; }
+.moment:has(.street) { --wall1: #41377C; --wall2: #221F55; --wall3: #322C6A; --roof: #2A1B45; --quay: #1B1842; --off: #4B4688; --moon: #A79FF2; padding-bottom: 0; }
+.street { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1rem calc(-1 * var(--side)) 0; }
+.street li { container-type: inline-size; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 2.6rem; }   /* windows and words are never wider than their house */
+.street p { flex: none; min-height: 7.2rem; padding: .7rem .5rem 1.1rem .7rem; background: var(--quay); font-size: 1rem; font-size: min(1.0625rem, 15cqi); line-height: 1.15; }
+.street b { display: block; margin-bottom: .1rem; font: 400 2.9rem/.95 Lights, "Arial Narrow", system-ui, sans-serif; color: var(--moon); }
+.street div { --w: min(23cqi, 2.5rem); --bar: var(--wall1); --b: 3px; position: relative; display: grid; grid-template-columns: repeat(2, var(--w)); justify-content: center; gap: calc(var(--w) * .5) calc(var(--w) * .58); padding: .9rem 0 1.5rem; background: var(--bar); }
+.street li:nth-child(3n + 2) div { --bar: var(--wall2); }
+.street li:nth-child(3n) div { --bar: var(--wall3); }
+.street i { aspect-ratio: 9 / 11; background-color: color-mix(in srgb, var(--c) calc(var(--on) * 100%), var(--off)); box-shadow: 0 0 calc(var(--w) * .55) color-mix(in srgb, var(--c) calc(var(--on) * 55%), #0000); }
+.street .off { --c: var(--off); box-shadow: none; }
+.street li:has(.off) b, :root:has(.lights :checked) .street b { font-palette: --off; }
+.street div::before { content: ""; position: absolute; left: -4px; right: -4px; bottom: calc(100% - 1px); height: 1.05rem; background: var(--roof); clip-path: polygon(0 100%, 0 calc(100% - 4px), 50% 0, 100% calc(100% - 4px), 100% 100%); }   /* roof */
+.street li:nth-child(even) div::before { height: 7px; clip-path: none; }
+/* light on the water, only below the last row of houses */
+.street li:not(:has(.off))::after { position: absolute; top: 100%; left: 14%; right: 14%; height: 4.6rem; background: repeating-linear-gradient(#0000 0 6px, var(--c) 0 9px); opacity: calc(.8 * var(--on)); -webkit-mask: linear-gradient(#000, #0000), linear-gradient(90deg, #0000, #000 38% 62%, #0000); -webkit-mask-composite: source-in; mask: linear-gradient(#000, #0000) intersect, linear-gradient(90deg, #0000, #000 38% 62%, #0000); }
+.street li:nth-last-child(-n + 3):not(:has(.off))::after { content: ""; }
+@media (min-width: 60rem) {
+  .street { grid-template-columns: repeat(9, minmax(0, 1fr)); margin: 1.6rem 0 0; }
+  .street::before { content: ""; position: absolute; z-index: -1; left: calc(-1 * var(--side)); right: calc(-1 * var(--side)); bottom: 0; height: 7.2rem; background: var(--quay); }
+  .street li { padding-top: 1.4rem; } .street div { padding: 1.1rem 0 2rem; }
+}
+@media print { .street div { display: none; } .street b { color: #000 !important; } .history nav, .glass, .pane-pic, .moment .scene, .history .go { display: none !important; } .history, .history * { background: none !important; color: #000 !important; } .moment, .next-one { padding: .4cm 0; break-inside: avoid; } .moment time { font-size: 30pt; } }

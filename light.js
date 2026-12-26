@@ -2,8 +2,9 @@
    Without this file the pages still work. It does not store or send any data. */
 (function () {
   const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
-  const lights = all('input[name="light"]'), what = $('#what'), chosen = $('#chosen'), talks = $('#talks'), read = $('#about-what'), yours = $('.yours'), country = $('#country'), ask = $('.ask'), asks = $('.ask span');
-  const texts = [what, chosen, talks, read].filter(Boolean), first = texts.map(e => e.textContent), mails = all('a[href^="mailto:"]').map(a => [a, a.href]), home = !!what;
+  const lights = all('input[name="light"]'), what = $('#what'), chosen = $('#chosen'), read = $('#about-what'), yours = $('.yours'), country = $('#country'), ask = $('.ask'), asks = $('.ask span');
+  const texts = [what, chosen, read].filter(Boolean), first = texts.map(e => e.textContent), mails = all('a[href^="mailto:"]').map(a => [a, a.href]), home = !!what, front = !!$('.hello');
+  const allOn = ($('label[for="all"]') || {}).textContent || 'All lights on';   // in the language of the page
   const big = t => t[0].toUpperCase() + t.slice(1), now = new Date();
   let question = asks && asks.textContent;
 
@@ -18,10 +19,10 @@
   const menu = $('nav');
   if (menu && 'inert' in menu) {
     const bar = document.createElement('div'), top = document.createElement('a'), icon = new Image();
-    icon.src = 'images/icon.svg'; icon.alt = home ? 'To the top' : 'Young Pugwash'; icon.width = icon.height = 30;
-    top.className = 'top-link'; top.href = home ? '#' : 'index.html'; top.append(icon);
+    icon.src = 'images/icon.svg'; icon.alt = 'Young Pugwash'; icon.width = icon.height = 30;
+    top.className = 'top-link'; top.href = front ? '#' : 'index.html'; top.append(icon);
     bar.className = 'bar'; bar.setAttribute('role', 'navigation'); bar.setAttribute('aria-label', 'Menu, again'); bar.inert = true;
-    bar.append(top, ...[...menu.querySelectorAll('a:not(.home)')].map(a => a.cloneNode(true)));
+    bar.append(top, ...[...menu.querySelectorAll(':scope > a:not(.home)')].map(a => a.cloneNode(true)));
     document.body.append(bar);
     let last = scrollY;
     addEventListener('scroll', () => {
@@ -29,6 +30,19 @@
       if (on === bar.inert) { bar.inert = !on; bar.classList.toggle('on', on); }
       if (Math.abs(y - last) > 3) last = y;
     }, { passive: true });
+  }
+
+  // the languages: close the window with Escape or with a click somewhere else
+  const tongue = $('.tongue');
+  if (tongue) {
+    addEventListener('click', e => { if (!tongue.contains(e.target)) tongue.open = false; });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && tongue.open) { tongue.open = false; tongue.querySelector('summary').focus(); } });
+  }
+  // a visitor whose browser speaks another language sees one quiet link to it
+  const hello = { ar: 'هذه الصفحة بالعربية', de: 'Diese Seite auf Deutsch', es: 'Esta página en español', fr: 'Cette page en français', it: 'Questa pagina in italiano', ja: 'このページを日本語で読む', ko: '이 페이지를 한국어로 보기', nl: 'Deze pagina in het Nederlands', pl: 'Ta strona po polsku', pt: 'Esta página em português', ru: 'Эта страница по-русски', zh: '本页中文版' };
+  const mine = (navigator.languages || [navigator.language || '']).map(l => l.slice(0, 2).toLowerCase()).find(l => l === 'en' || hello[l]), line = $('.hello .in');
+  if (line && mine && mine !== 'en' && document.documentElement.lang === 'en') {
+    const a = document.createElement('a'); a.href = mine + '.html'; a.lang = a.hreflang = mine; a.className = 'mother'; a.textContent = hello[mine]; if (mine === 'ar') a.dir = 'rtl'; line.append(a);
   }
 
   // tonight's story: a different one every day. On the date of a story, the page shows this story.
@@ -54,18 +68,16 @@
     texts.forEach((e, i) => { e.textContent = first[i]; });
     yours.textContent = '';
     show(on ? cards.find(c => c.matches('.new.' + light.id)) || cards.find(c => c.matches('.' + light.id)) : today, on ? 'A true story about ' + say : 'Tonight’s story');
-    if (asks) { asks.textContent = on ? 'All lights on' : question; if (on) ask.setAttribute('role', 'button'); else ask.removeAttribute('role'); }
+    if (asks) { asks.textContent = on ? allOn : question; if (on) ask.setAttribute('role', 'button'); else ask.removeAttribute('role'); }
     if (on) {
       if (home) {
-        const n = +($('.street .' + light.id + ' b') || {}).textContent;
         what.textContent = say + (many ? ' mean' : ' means');
         read.textContent = say;
         chosen.textContent = 'You chose ' + say + '. Write to the group near you. Your email is ready.';
-        talks.textContent = n === 0 ? big(say) + ' is still dark. Yours can be the first talk.' : n === 1 ? 'One talk was about ' + say + '.' : n + ' talks were about ' + say + '.';
       }
       const name = document.createElement('b'), back = document.createElement('button');
       name.className = light.id; name.textContent = big(say);
-      back.type = 'button'; back.textContent = 'All lights on'; back.onclick = () => choose('all', true);
+      back.type = 'button'; back.textContent = allOn; back.onclick = () => choose('all', true);
       yours.append(name, back);
     }
     // the ready-made email says what keeps the visitor awake, and where
@@ -76,7 +88,7 @@
       a.href = h;
     });
     // the light goes with the visitor from one page to the other
-    all('a[href^="index.html"], a[href^="links.html"]').forEach(a => { const [p, hash] = a.getAttribute('href').split('#'); a.setAttribute('href', p.split('?')[0] + (on ? '?' + light.id : '') + (hash ? '#' + hash : '')); });
+    all('a[href^="index.html"], a[href^="library.html"], .tongue a').forEach(a => { const [p, hash] = a.getAttribute('href').split('#'); a.setAttribute('href', p.split('?')[0] + (on ? '?' + light.id : '') + (hash ? '#' + hash : '')); });
     // an address for each subject, for example ?space
     try { history.replaceState(null, '', (on ? '?' + light.id : location.pathname) + location.hash); } catch (e) {}
   }
