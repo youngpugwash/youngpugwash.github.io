@@ -1,0 +1,116 @@
+/* Young Pugwash. Small helpers for all pages.
+   Without this file the pages still work. It does not store or send any data. */
+(function () {
+  const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
+  const now = new Date(), wish = location.search.slice(1).split('&')[0], make = (tag, text, name) => { const e = document.createElement(tag); if (text) e.textContent = text; if (name) e.className = name; return e; };
+  document.documentElement.classList.add('js');
+
+  // addresses from the first version of the website still work
+  if ($('.home:not(.short)')) {
+    const moved = { talk: 'about.html#rules', who: 'about.html#who', do: 'groups.html#do', post: '#start', teacher: '#start', expert: '#start', official: '#start', journalist: '#start', funder: '#start', organiser: '#start', way: '#start', cities: 'events.html#world', 'start-a-group': 'groups.html#start' }, old = location.hash.slice(1);
+    if (moved[old]) { location.replace(moved[old]); if (moved[old][0] !== '#') return; }
+    else if (old && !document.getElementById(old) && /^(brussels|canada|croatia|france|germany|india|iran|israel|italy|japan|kazakhstan|netherlands|nigeria|pakistan|russia|safrica|spain|uganda|uk|usa)$/.test(old)) { location.replace('groups.html#' + old); return; }
+  }
+
+  // events that are over disappear
+  all('[data-until]').forEach(e => { if (now > new Date(e.dataset.until + 'T23:59:59')) e.remove(); });
+
+  // the menu comes back when a visitor scrolls up
+  const menu = $('.bar nav'), brand = $('.brand');
+  if (menu && 'inert' in menu) {
+    const bar = make('div', '', 'again'), home = make('a', '', 'home');
+    home.href = brand.getAttribute('href'); home.setAttribute('aria-label', 'Young Pugwash'); home.innerHTML = brand.innerHTML;
+    bar.setAttribute('role', 'navigation'); bar.setAttribute('aria-label', 'Menu, again'); bar.inert = true;
+    bar.append(home, ...[...menu.children].map(a => a.cloneNode(true)));
+    document.body.append(bar);
+    let last = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY, on = y > innerHeight && (y < last - 3 || (y < last + 3 && !bar.inert));
+      if (on === bar.inert) { bar.inert = !on; bar.classList.toggle('on', on); }
+      if (Math.abs(y - last) > 3) last = y;
+    }, { passive: true });
+  }
+
+  // the languages: close the window with Escape or with a click somewhere else
+  const tongue = $('.tongue');
+  if (tongue) {
+    addEventListener('click', e => { if (!tongue.contains(e.target)) tongue.open = false; });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && tongue.open) { tongue.open = false; tongue.querySelector('summary').focus(); } });
+  }
+  // a visitor whose browser speaks another language sees one link to it
+  const hello = { ar: 'هذه الصفحة بالعربية', de: 'Diese Seite auf Deutsch', es: 'Esta página en español', fr: 'Cette page en français', he: 'הדף הזה בעברית', hi: 'यह पेज हिन्दी में', it: 'Questa pagina in italiano', ja: 'このページを日本語で読む', ko: '이 페이지를 한국어로 보기', nl: 'Deze pagina in het Nederlands', pl: 'Ta strona po polsku', pt: 'Esta página em português', ru: 'Эта страница по-русски', ur: 'یہ صفحہ اردو میں', zh: '本页中文版' };
+  const mine = (navigator.languages || [navigator.language || '']).map(l => l.slice(0, 2).toLowerCase()).map(l => l === 'iw' ? 'he' : l).find(l => l === 'en' || hello[l]), line = $('.sea .acts');
+  if (line && mine && mine !== 'en' && document.documentElement.lang === 'en') {
+    const a = make('a', hello[mine], 'mother'); a.href = mine + '.html'; a.lang = a.hreflang = mine; if (/^(ar|he|ur)$/.test(mine)) a.dir = 'rtl'; line.append(a);
+  }
+
+  // tonight's story: a different one every day. On the date of a story, the page shows this story.
+  const cards = all('.tonight .card'), two = n => String(n).padStart(2, '0'), date = two(now.getMonth() + 1) + '-' + two(now.getDate());
+  if (cards.length) {
+    const today = cards.find(c => c.dataset.day === date) || cards[Math.floor((now - now.getTimezoneOffset() * 6e4) / 864e5) % cards.length];
+    cards.forEach(c => { c.hidden = c !== today; }); today.prepend($('#tonight'));
+  }
+
+  // what time is it there now?
+  const clock = zone => { try { return new Date().toLocaleTimeString('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+  all('.dial').forEach(d => { d.append(document.createElement('i')); d.nextElementSibling.append(document.createElement('time')); });
+  function tick() {
+    all('.now[data-zone]').forEach(e => { const s = clock(e.dataset.zone); e.textContent = s ? ' It is ' + s + ' there now.' : ''; });
+    all('.dial').forEach(d => {
+      const s = clock(d.dataset.zone); if (!s) return;
+      const [h, m] = s.split(':').map(Number);
+      d.style.setProperty('--h', (h % 12 * 30 + m / 2) + 'deg'); d.style.setProperty('--m', m * 6 + 'deg');
+      d.classList.toggle('lamp-on', h < 6 || h > 19); d.classList.toggle('low-sun', h === 6 || h === 7 || h === 18 || h === 19);
+      d.nextElementSibling.lastChild.textContent = s;
+    });
+  }
+  if ($('.dial, .now[data-zone]')) { tick(); setInterval(tick, 15000); }
+
+  // eight subjects: each one has its own address, for example ?space
+  const lights = all('input[name="light"]'), board = $('.board'), shelf = $('.library');
+  function pick(id) { const l = lights.find(x => x.id === id); if (l) { l.checked = true; follow(); } return l; }
+  function follow() {
+    const l = lights.find(x => x.checked), on = l && l.id !== 'all';
+    if (shelf) { if (on) shelf.dataset.light = l.id; else delete shelf.dataset.light; }
+    try { history.replaceState(history.state, '', (on ? '?' + l.id : location.pathname) + location.hash); } catch (e) {}
+  }
+  lights.forEach(l => l.addEventListener('change', follow));
+  if (board) board.addEventListener('click', e => { if (e.target.matches('.back')) setTimeout(() => $('#all').focus({ preventScroll: true })); });
+  if (/^[a-z]+$/.test(wish) && lights.length) { const l = pick(wish); if (l && board && !location.hash) board.scrollIntoView({ behavior: 'instant', block: 'center' }); }
+
+  // on the page of the groups: the email already says what keeps the visitor awake, and where
+  const say = { nuclear: 'nuclear weapons', ai: 'AI', biology: 'biology', chemistry: 'chemistry', cyber: 'cyber security', quantum: 'quantum technology', space: 'space', climate: 'climate change' }[wish];
+  const country = $('#country'), mails = all('a[href^="mailto:"]').map(a => [a, a.getAttribute('href')]), chosen = $('#chosen');
+  function letters() {
+    mails.forEach(([a, h]) => {
+      if (say) h = h.replace('awake%3A%20', 'awake%3A%20' + encodeURIComponent(say));
+      if (country && country.value.trim()) h = h.replace('city%3A%20', 'city%3A%20' + encodeURIComponent(country.value.trim()));
+      a.setAttribute('href', h);
+    });
+  }
+  if (say && chosen) chosen.textContent = 'You chose ' + say + '. Your email to a group already says so.';
+  if (say) letters();
+  if (country) {
+    const words = s => ' ' + s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}]+/gu, ' ').trim() + ' ';
+    const tell = $('.find .tell'), start = all('a[href^="mailto:"]').find(a => /start%20a%20group/.test(a.href)), places = all('.places [data-near]'), text = country.dataset;
+    country.addEventListener('input', () => {
+      letters();
+      const typed = words(country.value), hit = typed !== ' niger ' && places.find(a => a.dataset.near.split(',').some(w => typed.includes(words(w)) || (typed.length > 5 && words(w).startsWith(typed.trimEnd()))));
+      all('.world a').forEach(x => x.classList.toggle('here-is', !!hit && x.hash === hit.hash));
+      if (typed.trim().length < (/[\u0400-\uffff]/.test(typed) ? 2 : 3)) { tell.replaceChildren(); return; }
+      const b = make('strong', hit ? (text.yes || 'There is a group. ') : (text.no || 'There is no group yet. You can start the first one. ')), a = make('a', hit ? (text.go || 'Go to ') + hit.textContent : (text.write || 'Write to ISYP'));
+      a.href = hit ? hit.getAttribute('href') : start ? start.getAttribute('href') : 'groups.html#start';
+      if (tell.textContent !== b.textContent + a.textContent) tell.replaceChildren(b, a); else if (!hit) tell.lastChild.href = a.href;
+    });
+  }
+
+  // arrive at the right place, even if the letters load late
+  let moved = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(e => addEventListener(e, () => { moved = true; }, { once: true, passive: true }));
+  if (location.hash.length > 1 && document.fonts) document.fonts.ready.then(() => {
+    let place = null; try { place = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    if (place && !moved) place.scrollIntoView({ behavior: 'instant' });
+  });
+  // paper shows everything
+  addEventListener('beforeprint', () => all('details:not(.tongue)').forEach(d => { d.removeAttribute('name'); d.open = true; }));
+})();

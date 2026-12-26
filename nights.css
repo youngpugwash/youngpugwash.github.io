@@ -1,159 +1,116 @@
 /* The two pages with stories: nights.html and older.html. They use the colours and typefaces of style.css.
    Each story is one landscape: sky, picture, ground. The light shows what the people could not see. */
-.nights { background: #1B2766; color: var(--cream); }
-.nights h1, .nights h2, .nights h3 { color: var(--cream); }
-.nights h1 { font-family: Lights, "Arial Narrow", system-ui, sans-serif; font-weight: 400; line-height: .86; letter-spacing: -.006em; }
-.home { flex-basis: 100%; font: 400 1.5rem/1 Lights, "Arial Narrow", system-ui, sans-serif; color: #C9C5FF; }
-.nights nav { align-items: baseline; }
-.nights nav [aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
-.top { background: linear-gradient(#10153F, #1B2766); }
-.intro { padding: 1.4rem var(--side) 3.4rem; }
-.nights h1 { margin: 0; font-size: min(25vw, 9rem); color: #C9C5FF; }
-
+.intro .hours { margin-top: 2.6rem; }
 /* The hours: eight windows */
-.hours { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(7.6rem, 34%)), 1fr)); gap: 6px; max-width: 74rem; margin-top: 2rem; padding: 6px; background: #0B0E30; box-shadow: 0 7px 0 #4F4992; }
-.hours a { --ring: var(--cream); display: block; height: 100%; padding: .7rem .8rem .75rem; background: #2A3175; color: #E4E1FF; text-decoration: none; transition: background-color .5s, color .3s; }
-.hours b { display: block; font: 400 1.9rem/1 Lights, "Arial Narrow", system-ui, sans-serif; font-feature-settings: "ss01"; }
-.hours span { display: block; margin-top: .25rem; font-size: 1rem; line-height: 1.2; }
-.hours a:hover { background: #3A4391; }
-.hours a:hover span { text-decoration: underline; text-decoration-thickness: 2px; }
-body:has(#climate [open]) .hours:not(.ago) .climate a, body:has(#chemistry [open]) .hours:not(.ago) .chemistry a, body:has(#cyber [open]) .hours:not(.ago) .cyber a, body:has(#nuclear [open]) .hours:not(.ago) .nuclear a,
-body:has(#space [open]) .hours:not(.ago) .space a, body:has(#ai [open]) .hours:not(.ago) .ai a, body:has(#quantum [open]) .hours:not(.ago) .quantum a, body:has(#biology [open]) .hours:not(.ago) .biology a { background: var(--c); color: #17163F; }
+.hours { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; padding: 1px; background: #5470CB; }
+.hours a { display: block; height: 100%; padding: .8rem .9rem .95rem; background: var(--flag); color: #FFF; text-decoration: none; transition: background-color .3s, color .3s; }
+.hours b { display: block; font: 500 1.9rem/1.05 var(--serif); letter-spacing: -.03em; }
+.hours span { display: block; margin-top: .25rem; font-size: 1rem; line-height: 1.25; }
+.hours a:hover { background: #18317D; } .hours a:focus-visible { outline: 3px solid #FFF; outline-offset: -6px; }
+@media (min-width: 36rem) { .hours { grid-template-columns: repeat(4, minmax(0, 1fr)); } } @media (min-width: 62rem) { .hours { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+body:has(#climate [open]) .hours:not(.ago, .mine) .climate a, body:has(#chemistry [open]) .hours:not(.ago, .mine) .chemistry a, body:has(#cyber [open]) .hours:not(.ago, .mine) .cyber a, body:has(#nuclear [open]) .hours:not(.ago, .mine) .nuclear a,
+body:has(#space [open]) .hours:not(.ago, .mine) .space a, body:has(#ai [open]) .hours:not(.ago, .mine) .ai a, body:has(#quantum [open]) .hours:not(.ago, .mine) .quantum a, body:has(#biology [open]) .hours:not(.ago, .mine) .biology a, .mine .on a { background: var(--lamp); color: #0B1230; }
 
-@media (min-width: 36rem) { .hours { grid-template-columns: repeat(auto-fit, minmax(max(7rem, 21%), 1fr)); } }   /* two, four or eight in a row: no empty window */
-
-/* One story. The colours of each landscape are in style.css, see "tale". */
+/* One story */
 html:has(.nights):focus-within { scroll-behavior: auto; }   /* no flight over the other stories */
-.tale { --pic: 16.5rem; scroll-margin-top: 0; }
-.air { position: relative; isolation: isolate; overflow: clip; padding: clamp(3.4rem, 8vw, 6rem) var(--side) 0; background: linear-gradient(to top, var(--l) 4.6rem, var(--m) calc(var(--pic) * .96), var(--t) calc(var(--pic) + 26rem)); }
-.tale h2 { line-height: .8; }
-.tale h2 time { display: block; margin-left: -.02em; font-size: min(37vw, 15rem); line-height: .8; font-palette: --off; }
-.tale h2 span { display: block; margin-top: 1.5rem; font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.6rem); line-height: .95; font-feature-settings: "ss01"; }
-.tale:has([open]) h2 time { font-palette: normal; }
-.when { margin-top: .4rem; font-weight: 600; }
-.known { max-width: 29em; margin-top: 1.1rem; font-size: clamp(1.1875rem, 1.05rem + .5vw, 1.45rem); line-height: 1.45; }
-.pic { display: block; width: calc(100% + 2 * var(--side)); height: var(--pic); margin: .6rem calc(-1 * var(--side)) -1px; }
-.ground { position: relative; margin-top: -1px; padding: 1.6rem var(--side) clamp(4rem, 8vw, 6.5rem); background: linear-gradient(var(--g) 30%, var(--g2)); }
-.ground h3 { max-width: 15em; font-size: clamp(2.7rem, 1.7rem + 4vw, 5.2rem); font-feature-settings: "ss01"; }
-.old.quantum .ground { background: linear-gradient(var(--g) min(46%, 22rem), var(--g2)); }
-:is(.old.biology, .new.cyber, .new.climate, .new.chemistry, .new.biology) .air, :is(.old.biology, .new.cyber, .new.climate, .new.chemistry, .new.biology) .air :is(h2, h2 span) { color: #17163F; }   /* by day the text is dark */
-.new .ground { background: linear-gradient(var(--g) min(56%, 24rem), var(--g2)); }
-
-/* two windows for the answer. Then the switch is only there to turn the light off. */
-.ground .two { margin-top: 1.7rem; }
+.tale { --pic: 15.5rem; }
+.air { position: relative; isolation: isolate; overflow: clip; padding: clamp(3.4rem, 8vw, 6.5rem) var(--side) 0; background: linear-gradient(to top, var(--l) 4.6rem, var(--m) calc(var(--pic) * .96), var(--t) calc(var(--pic) + 26rem)); color: #FFF; }
+.tale h2 { line-height: 1; }
+.tale h2 time { display: block; margin-inline-start: -.03em; font-size: clamp(5.4rem, 3.2rem + 10vw, 13rem); line-height: .86; letter-spacing: -.045em; }
+.tale h2 span { display: block; margin-top: 1.3rem; font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem); letter-spacing: -.018em; line-height: 1.12; }
+.when { margin-top: .5rem; font-weight: 600; }
+.known { max-width: 34rem; margin-top: 1.1rem; font-size: clamp(1.1875rem, 1.05rem + .5vw, 1.4rem); line-height: 1.5; }
+.pic { display: block; width: calc(100% + 2 * var(--side)); height: var(--pic); margin: .8rem calc(-1 * var(--side)) -1px; }
+.ground { position: relative; margin-top: -1px; padding: 2rem var(--side) clamp(4rem, 8vw, 6.5rem); background: var(--g); color: #FFF; }
+.ground h3 { max-width: 16em; font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.75rem); font-weight: 500; line-height: 1.08; letter-spacing: -.022em; }
+.day-light { color: #0B1230; }
+:is(.old.biology, .new.cyber, .new.climate, .new.chemistry, .new.biology) .air { color: #0B1230; }   /* by day the text is dark */
+.ground .two { margin-top: 1.6rem; }
 .asks details:not([open]) { display: none; }
-
 /* the switch and the lit window */
-summary { --ring: var(--cream); display: inline-block; margin-top: 1.6rem; padding: 1rem 1.6rem; background: var(--lamp); color: #17163F; font-weight: 700; line-height: 1.25; cursor: pointer; list-style: none; }
-summary::-webkit-details-marker { display: none; }
-summary:hover { background: var(--cream); }
-[open] > summary { background: none; padding: .5rem 0; margin-top: 1.2rem; color: var(--cream); font-weight: 600; text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 2px; }
-summary span + span, [open] > summary span:first-child { display: none; }
-[open] > summary span + span { display: inline; }
-.pane { max-width: 74rem; margin-top: 1.2rem; padding: 1.6rem 1.3rem 1.7rem; border: 9px solid #0B0B26; background: radial-gradient(130% 130% at 22% 0, color-mix(in srgb, var(--c) 40%, #FFF), var(--c) 62%, color-mix(in srgb, var(--c) 86%, #B4553A)); color: #17163F; box-shadow: 0 7px 0 #4F4992, 0 0 5rem color-mix(in srgb, var(--c) 38%, #0000); }
-.short { font: 400 clamp(2.3rem, 1.5rem + 3vw, 4.2rem)/.94 Lights, "Arial Narrow", system-ui, sans-serif; font-feature-settings: "ss01"; text-wrap: balance; }
-.pane div { max-width: 34em; }
-.pane div p { margin-top: .9rem; }
-.src { font-size: 1.0625rem; overflow-wrap: anywhere; }
+.tale summary { display: inline-block; margin-top: 1.6rem; padding: .95rem 1.6rem 1rem; background: var(--lamp); color: #0B1230; font-weight: 700; line-height: 1.25; cursor: pointer; list-style: none; }
+.tale summary::-webkit-details-marker { display: none; }
+.tale summary:hover { background: var(--lamp2); }
+.tale [open] > summary { padding: .5rem 0; margin-top: 1.2rem; background: none; color: #FFF; font-weight: 600; text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 2px; }
+.tale summary span + span, .tale [open] > summary span:first-child { display: none; }
+.tale [open] > summary span + span { display: inline; }
+.pane { max-width: 74rem; margin-top: 1.2rem; padding: 1.7rem 1.4rem 1.8rem; background: var(--lamp); color: #0B1230; }
+.short { font: 500 clamp(1.9rem, 1.4rem + 2vw, 3.1rem)/1.1 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
+.pane div { max-width: 38rem; } .pane div p { margin-top: .9rem; } .pane .src { color: #0B1230; }
 
 /* the drawing */
 .pic path, .pic rect, .pic circle, .pic ellipse { transition: fill .7s, opacity .9s; }
-.a { fill: var(--a); } .b { fill: var(--b); } .d { fill: var(--d); } .d2 { fill: color-mix(in srgb, var(--d), #9FB0E8 34%); }
+.a { fill: var(--a); } .b { fill: var(--b); } .d { fill: var(--d); } .d2 { fill: color-mix(in srgb, var(--d), #7E97D3 34%); }
 .pic .sa, .pic .sb, .pic .sd, .pic .sd2 { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .sa { stroke: var(--a); } .sb { stroke: var(--b); } .sd { stroke: var(--d); }
-.sea { fill: var(--sea); } .snow { fill: var(--snow); }
-.st { stroke: #FFF4DC; stroke-width: 2.6; stroke-linecap: round; opacity: .75; }
-.sh, .shine { stroke: #FFF4DC; stroke-width: 3; stroke-linecap: round; opacity: .28; }
-.w { fill: color-mix(in srgb, var(--d), #8C93D8 24%); } .o { fill: color-mix(in srgb, var(--d), #8C93D8 13%); }
+.pic .sea { fill: var(--sea); padding: 0; background: none; } .snow { fill: var(--snow); }
+.st { stroke: #FFF; stroke-width: 2.6; stroke-linecap: round; opacity: .75; }
+.sh, .pic .shine { stroke: #FFF; stroke-width: 3; stroke-linecap: round; opacity: .28; }
+.pic .shine { position: static; transform: none; clip-path: none; }
+.pic .w { fill: color-mix(in srgb, var(--d), #7E97D3 24%); } .o { fill: color-mix(in srgb, var(--d), #7E97D3 13%); }
 .hid { opacity: 0; transition: opacity 1s .15s; }
-.tale:has([open]) .w { fill: var(--c); }
+.tale:has([open]) .w { fill: var(--lamp); }
 .tale:has([open]) .hid { opacity: 1; }
 .q1 { transition-delay: .12s !important; } .q2 { transition-delay: .3s !important; } .q3 { transition-delay: .5s !important; } .q4 { transition-delay: .75s !important; } .q5 { transition-delay: 1s !important; }
-.c { fill: var(--c); } .k { fill: #17163F; }
-.sun { fill: #FFF1CC; } .ray { fill: #FFE9B8; opacity: .2; }
-.sat { fill: #C9CDF4; } .ssat, .ssun { stroke: #C9CDF4; fill: none; }
-.space .sat { fill: #8E97D6; } .space .ssat { stroke: #8E97D6; } .space.tale:has([open]) .sat { fill: var(--c); } .space.tale:has([open]) .ssat { stroke: var(--c); }
-.orb { fill: none; stroke: #8E97D6; stroke-width: 1.5; stroke-dasharray: 2 9; opacity: .7; }
-.sig { fill: none; stroke: var(--c); stroke-width: 3.5; stroke-linecap: round; }
-.blip { fill: #FF9F7A; } .ring { fill: none; stroke: #FF9F7A; stroke-width: 2.5; opacity: .6; } .ring + .ring { opacity: .3; }
+.c { fill: var(--lamp); } .k { fill: #0B1230; }
+.sun { fill: #FFEFC9; } .ray { fill: #FFE6B0; opacity: .2; }
+.sat { fill: #C3D0F2; } .ssat, .ssun { stroke: #C3D0F2; fill: none; }
+.space .sat { fill: #7E97D3; } .space .ssat { stroke: #7E97D3; } .space.tale:has([open]) .sat { fill: var(--lamp); } .space.tale:has([open]) .ssat { stroke: var(--lamp); }
+.orb { fill: none; stroke: #7E97D3; stroke-width: 1.5; stroke-dasharray: 2 9; opacity: .7; }
+.sig { fill: none; stroke: var(--lamp); stroke-width: 3.5; stroke-linecap: round; }
+.blip { fill: var(--lamp); } .ring { fill: none; stroke: var(--lamp); stroke-width: 2.5; opacity: .6; } .ring + .ring { opacity: .3; }
 .dot { transition: opacity .6s; } .tale:has([open]) .dot { opacity: 0; }
-.plane { fill: #F3E9F2; } .glass { fill: #7C6A9C; } .red { fill: #FF7A6B; } .beam { fill: #FFF4DC; opacity: .22; }
-.disc { fill: #FFF0C2; }
-.old.quantum .shine { stroke: #FFE7B0; opacity: .85; }
-.grass { fill: #4E7F63; } .house { fill: #E9DDE6; } .old.quantum .w { fill: #4A2038; } .bird { fill: none; stroke: #17163F; stroke-width: 3; stroke-linecap: round; }
-.biology .w { fill: #6E6A9C; } .biology.tale:has([open]) .w { fill: #FFF1CC; }
-.old.climate .w { fill: #3A3470; }
-.new.climate .w { fill: #2B2A5E; } .wm { fill: #FFC75A; } .tale:has([open]) .wm { fill: #8E99C4; }
+.plane { fill: #EEF2FC; } .glass { fill: #4A66B4; } .red { fill: var(--lamp); } .beam { fill: #FFF; opacity: .22; }
+.disc { fill: #FFEFC9; }
+.old.quantum .pic .shine { stroke: #FFE6B0; opacity: .85; }
+.grass { fill: #33509F; } .pic .house { fill: #DDE5F7; } .old.quantum .pic .w { fill: #101A47; } .bird { fill: none; stroke: #0B1230; stroke-width: 3; stroke-linecap: round; }
+.biology .pic .w { fill: #4A66B4; } .biology.tale:has([open]) .pic .w { fill: var(--lamp); }
+.old.climate .pic .w { fill: #22388A; } .old:is(.quantum, .climate).tale:has([open]) .pic .w { fill: var(--lamp); }
+.new.climate .pic .w { fill: #1A2B69; } .wm { fill: var(--lamp); } .tale:has([open]) .wm { fill: #7E97D3; }
+/* the colours of the sixteen landscapes: top, middle and light of the sky, two hills, dark things, ground, sea, snow */
+.tale.old.climate { --t: #152256; --m: #2E4794; --l: #ADBEE7; --a: #637EC3; --b: #273F8A; --d: #0F1843; --g: #0F1843; }
+.tale.old.chemistry { --t: #0D1539; --m: #182862; --l: #435FAD; --a: #21367B; --b: #16255C; --d: #0B1333; --g: #0B1333; --sea: #152257; }
+.tale.old.cyber { --t: #0C1437; --m: #152359; --l: #3A55A2; --a: #203377; --b: #111C4B; --d: #0D153A; --g: #0D153A; --snow: #8DA4D9; }
+.tale.old.nuclear { --t: #0A112E; --m: #0F1842; --l: #1F3376; --a: #132052; --b: #0F1842; --d: #09102A; --g: #09102A; }
+.tale.old.space { --t: #0A112E; --m: #0F1842; --l: #203579; --a: #131F50; --b: #0F1841; --d: #0B1232; --g: #0B1232; }
+.tale.old.ai { --t: #0B1333; --m: #142053; --l: #405BA8; --a: #22377D; --b: #17255D; --d: #0D1538; --g: #0D1538; }
+.tale.old.quantum { --t: #0E163D; --m: #263C85; --l: #C2D0EF; --a: #16245A; --b: #213579; --d: #152359; --g: #192966; --sea: #324C99; }
+.tale.old.biology { --t: #9FB2E1; --m: #D2DCF4; --l: #DDE5F7; --a: #9CB0E0; --b: #94A9DC; --d: #142054; --g: #142054; --sea: #8CA3D9; }
+.tale.new.ai { --t: #152256; --m: #192965; --l: #3D57A5; --a: #16245A; --b: #101A46; --d: #0A112E; --g: #0A112E; }
+.tale.new.cyber { --t: #B6C6EB; --m: #D5DEF4; --l: #E6ECF9; --a: #B7C7EB; --b: #4661AF; --d: #16245A; --g: #16245A; }
+.tale.new.space { --t: #080E26; --m: #080E26; --l: #0B1230; --a: #192A66; --b: #111C4C; --d: #080E26; --g: #080E26; }
+.tale.new.climate { --t: #9AAEDF; --m: #C9D5F1; --l: #EFF3FB; --a: #CDD8F2; --b: #7790CF; --d: #213579; --g: #213579; }
+.tale.new.chemistry { --t: #D3DDF4; --m: #E4EAF9; --l: #F4F7FC; --a: #C5D2EF; --b: #6D87C9; --d: #192A66; --g: #192A66; }
+.tale.new.biology { --t: #D4DEF4; --m: #E7EDF9; --l: #F5F7FD; --a: #BFCDED; --b: #607AC1; --d: #182761; --g: #182761; }
+.tale.new.quantum { --t: #273F89; --m: #35509D; --l: #C9D5F1; --a: #425DAB; --b: #213579; --d: #131F52; --g: #131F52; }
+.tale.new.nuclear { --t: #131F50; --m: #253B83; --l: #93A8DC; --a: #314B98; --b: #1A2A68; --d: #0F1943; --g: #0F1943; }
 
-/* the morning */
-.old.biology .ground { padding-bottom: 15rem; background: linear-gradient(to top, #FFD9B0, #F2A79A 4rem, #A9719A 8rem, #54407E 12rem, var(--g) 16rem); }
-.end { position: relative; padding-top: 2rem; background: linear-gradient(#FFD9B0, #FFE9CB); color: #17163F; }
-.end h2 { font-size: min(clamp(3.4rem, 1.6rem + 7vw, 8rem), 17vw); color: #17163F; }
-.end .go { --ring: #17163F; margin-top: 1.8rem; background: #17163F; color: var(--cream); }
-.end .go:hover { background: #3B3586; }
-.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 1.8rem; margin-top: 1.8rem; }
-.acts .go { margin-top: 0; }
-.acts button { border: 0; border-radius: 0; font: inherit; font-weight: 700; line-height: 1.25; cursor: pointer; }
-.acts [hidden] { display: none; }
-
-/* your decisions: the same eight windows, now with the answers */
+/* the end of the page */
+.end + .end.paper { padding-top: var(--gap); }
+.acts button { font: 700 1.125rem/1.25 var(--sans); } .acts [hidden] { display: none; }
 .decisions[hidden] { display: none; }
-.decisions .friend { margin-top: 2.4rem; }
-.mine .on a { background: var(--c); color: #17163F; }
-.mine .apart a { box-shadow: inset 0 0 0 4px #FFF4DC, inset 0 0 0 7px #17163F; }
-.mine li:not(.on) a { color: #B9B5EC; }
-.copied { margin-top: 1rem; font-weight: 600; } .copied input { width: min(100%, 34rem); padding: .6rem .7rem; border: 0; background: #FFF4DC; color: #17163F; font: inherit; font-weight: 400; }
-.turn { max-width: 34em; margin-top: 1.4rem; padding: .9rem 1.1rem; background: var(--lamp); color: #17163F; font-weight: 600; } .turn a { --ring: #17163F; }
-.end img { display: block; width: min(24rem, 88%); height: auto; margin: 2.6rem 0 calc(-1 * clamp(4.5rem, 9vw, 8.5rem) - 2px); }
-.nights footer { min-height: 0; padding: 0; }
-.nights .foot { --foot: #6F86BE, #4A70B2 1.5rem, #23498A 8rem, #1A3A72 16rem; padding-top: 3.4rem; }
-.nights .foot::before { content: none; }
+.decisions .hours { margin-top: 1.8rem; } .decisions .friend { margin-top: 2.2rem; }
+.mine .apart a { box-shadow: inset 0 0 0 4px #0B1230; }
+.copied { margin-top: 1rem; font-weight: 600; } .copied input { width: min(100%, 34rem); padding: .6rem .7rem; border: 1px solid; background: #FFF; color: #0B1230; font: inherit; font-weight: 400; }
+.turn { max-width: 38rem; margin-top: 1.4rem; padding: .9rem 1.1rem; background: var(--lamp); color: #0B1230; font-weight: 600; }
+.end .hours.ago { margin-top: 2rem; }
 
-/* the end of the new stories: it is night again, and the older nights begin */
-.older .decisions { background: #FFD9B0; }
-body:not(.older) .end { padding-top: 3.4rem; background: #14133B; color: var(--cream); }
-body:not(.older) .end h2 { color: #C9C5FF; }
-.hours.ago { box-shadow: 0 7px 0 #4F4992; }
-.hours.ago a:hover { background: var(--c); color: #17163F; }
-body:not(.older) .end .go { --ring: var(--cream); background: var(--lamp); color: #17163F; }
-body:not(.older) .end .go:hover { background: var(--cream); }
-body:not(.older) .aloud { padding-top: 1rem; background: linear-gradient(#14133B, #2B2A66 38%, #4C4F92 62%, #6F86BE); }
-
-@media (min-width: 60rem) {
-  .nights nav .home { flex-basis: auto; margin-right: auto; }
-  .intro { padding-top: 2.4rem; padding-bottom: 5rem; }
-  .nights h1 { font-size: min((100vw - 2 * var(--side)) / 7.35, 16rem); }
-  .older h1 { font-size: min((100vw - 2 * var(--side)) / 7.1, 16rem); }
-  .hours { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-  .hours b { font-size: min(2.6rem, 3.3vw); }
-  .hours a { padding: 1rem .9rem 1.1rem; }
+@media (min-width: 62rem) {
   .tale { --pic: calc(100vw * .35); }
   .air { min-height: calc(var(--pic) + 17rem); padding-bottom: calc(var(--pic) * .44); background: linear-gradient(to top, var(--l) calc(var(--pic) * .1), var(--m) calc(var(--pic) * .72), var(--t) calc(var(--pic) + 14rem)); }
   :is(.old.climate, .old.quantum, .new:not(.ai, .space)) .air { padding-bottom: calc(var(--pic) * .56); background: linear-gradient(to top, var(--l) calc(var(--pic) * .1), var(--m) calc(var(--pic) * .56), var(--t) calc(var(--pic) + 14rem)); }   /* a bright horizon: more space below the text */
   .new.biology .air { padding-bottom: calc(var(--pic) * .64); }
   .air > :not(.pic) { position: relative; z-index: 1; }
-  .known { max-width: 25em; }
   .pic { position: absolute; left: 0; bottom: 0; width: 100%; margin: 0 0 -1px; }
-  .ground { padding-top: 2.2rem; }
-  .ground h3 { max-width: 18em; }
-  .pane { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; max-width: none; margin-top: 2.2rem; padding: 2.8rem 2.8rem 3rem; border-width: 14px; }
+  .ground { padding-top: 2.6rem; }
+  .pane { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 3rem; max-width: none; margin-top: 2rem; padding: 2.8rem 3rem 3.1rem; }
   .pane div p:first-child { margin-top: 0; }
-  .old.biology .ground { padding-bottom: 19rem; }
-  .aloud { display: grid; grid-template-columns: minmax(0, 1fr) 28rem; gap: 1rem 4rem; }
-  .end h2 { grid-column: 1 / -1; }
-  .end img { width: 100%; align-self: end; margin-top: -4rem; }
 }
-@media (prefers-reduced-motion: reduce) { .pic *, .hours a, .hid { transition: none !important; } }
-@media print {      /* four pages: a handout for a lecture or a meeting */
-  .nights, .top, .air, .ground, .end, .nights .foot { background: none !important; color: #17163F; }
-  .nights :is(h1, h2, h3, h2 span, .home) { color: #17163F !important; }
-  .nights nav, .hours, .before, .decisions, .two, .turn, .pic, summary, .acts, .end img { display: none !important; }
-  .nights h1 { font-size: 36pt; } .intro { padding: 0 0 .2cm; }
-  .tale { break-inside: avoid; padding-top: .75cm; }
-  .tale h2 time { display: inline; font-size: 28pt; } .tale h2 span { display: inline; margin-left: .2cm; font-size: 17pt; }
-  .air { min-height: 0; padding: 0; } .when { margin-top: 0; }
-  .known, .when, .pane div p, .end .lead, .nights .foot p { max-width: none; font-size: 10.5pt; line-height: 1.4; } .known { margin-top: .15cm; }
-  .ground { display: block; padding: .3cm 0 0; } .ground h3 { max-width: none; font-size: 15pt; }
-  .pane { display: block; margin: .1cm 0 0; padding: 0; border: 0; background: none; box-shadow: none; } .short { font-size: 13pt; } .pane div { max-width: none; } .pane div p { margin-top: .15cm; }
-  .end { display: block; padding: .75cm 0 0; } .end h2 { font-size: 22pt; } .nights .foot { display: block; padding: .3cm 0 0; }
+@media print {      /* a handout for a lecture or a meeting */
+  .hours, .decisions, .two, .turn, .pic, .tale summary { display: none !important; }
+  .tale { break-inside: avoid; padding-top: .7cm; } .air, .ground { min-height: 0; padding: 0; background: none !important; color: #0B1230 !important; }
+  .tale h2 time { display: inline; font-size: 24pt; } .tale h2 span { display: inline; margin-left: .2cm; font-size: 15pt; } .when { margin-top: 0; }
+  .known, .when, .pane div p { max-width: none; font-size: 10.5pt; line-height: 1.4; } .known { margin-top: .15cm; }
+  .ground { padding-top: .25cm; } .ground h3 { max-width: none; font-size: 14pt; }
+  .pane { display: block; margin: .1cm 0 0; padding: 0; background: none; } .short { font-size: 12.5pt; } .pane div { max-width: none; } .pane div p { margin-top: .15cm; }
 }

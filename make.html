@@ -2,273 +2,145 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Your town by the sea | Young Pugwash</title>
+  <title>Make a logo or a poster | Young Pugwash</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Type a place and it becomes a village by the sea with lit windows. Save the picture as a post, a banner or a logo for your group.">
-  <meta name="robots" content="noindex">
-  <meta property="og:title" content="Your town by the sea">
-  <meta property="og:description" content="Type a place and it becomes a village by the sea with lit windows.">
+  <meta name="description" content="Type the name of your group and save a logo. Or make a poster for your next evening. It works in your browser and stores nothing.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#090F28">
+  <link rel="canonical" href="https://youngpugwash.github.io/make.html">
+  <meta property="og:site_name" content="Young Pugwash">
+  <meta property="og:title" content="Make a logo or a poster">
+  <meta property="og:description" content="Type the name of your group and save a logo. Or make a poster for your next evening. It works in your browser and stores nothing.">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="https://youngpugwash.github.io/make.html">
   <meta property="og:image" content="https://youngpugwash.github.io/images/share.png">
-  <meta name="theme-color" content="#14143C">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/icon.svg" type="image/svg+xml">
-  <style>
-    /* For volunteers: type a place and it becomes a village. The picture is drawn in this browser. Nothing is sent anywhere. */
-    @font-face { font-family: Lights; src: url("fonts/lights-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
-    @font-face { font-family: Lights; src: url("fonts/lights-latin-ext.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-024F, U+1E00-1EFF; }
-    @font-face { font-family: Lights; src: url("fonts/lights-greek.woff2") format("woff2"); unicode-range: U+0370-03FF; }
-    @font-face { font-family: Lights; src: url("fonts/lights-cyrillic.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491; }
-    @font-face { font-family: Cut; src: url("fonts/lights-cut-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
-    @font-face { font-family: Cut; src: url("fonts/lights-cut-latin-ext.woff2") format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-024F, U+1E00-1EFF; }
-    @font-face { font-family: Cut; src: url("fonts/lights-cut-greek.woff2") format("woff2"); unicode-range: U+0370-03FF; }
-    @font-face { font-family: Cut; src: url("fonts/lights-cut-cyrillic.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491; }
-    @font-face { font-family: Sofia; src: url("fonts/sofia-latin.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
-    @font-face { font-family: Sofia; src: url("fonts/sofia-latin-ext.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+0100-0130, U+0132-0151, U+0154-024F, U+1E00-1EFF; }
-    @font-face { font-family: Sofia; src: url("fonts/sofia-greek.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+0370-03FF; }
-    @font-face { font-family: Sofia; src: url("fonts/sofia-cyrillic.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+0400-045F, U+0490-0491; }
-    @font-palette-values --off { font-family: Lights; base-palette: 1; }
-    :root { color-scheme: only dark; }
-    *, ::before, ::after { box-sizing: border-box; }
-    body { margin: 0; background: #14143C; color: #FFF4DC; font: 400 1.125rem/1.45 Sofia, system-ui, sans-serif; }
-    nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 clamp(.8rem, 4.2vw, 2.2rem); max-width: 1240px; margin: 0 auto; padding: 18px 20px 0; } nav a { padding: 6px 0; font-weight: 600; text-decoration: none; } nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; } nav .home { flex-basis: 100%; color: #A5A0F0; font: 400 1.5rem/1 Lights, "Arial Narrow", sans-serif; } @media (min-width: 56rem) { nav .home { flex-basis: auto; margin-right: auto; } }
-    a { color: inherit; }
-    h1 { margin: 0 0 .35em; color: #A5A0F0; font: 400 clamp(3.4rem, 9vw, 6.4rem)/.92 Lights, "Arial Narrow", sans-serif; letter-spacing: -.006em; }
-    p { margin: 0; }
-    main { display: grid; gap: 2rem; max-width: 1240px; margin: 0 auto; padding: 1.4rem 20px 4rem; }
-    figure { display: grid; justify-content: center; margin: 0; } figure > * { grid-area: 1 / 1; }
-    canvas, #copy { display: block; width: auto; max-width: 100%; height: auto; max-height: 56svh; background: #0D0D29; outline: 1px solid #5A56A8; }
-    form { display: grid; gap: 1.5rem; align-content: start; }
-    label, legend { display: block; padding: 0; font-weight: 600; }
-    input:not([type]), textarea { display: block; width: 100%; margin-top: .3rem; padding: .6rem .75rem; border: 2px solid #A5A0F0; border-radius: 0; background: #0D0D29; color: #FFF4DC; font: inherit; }
-    #word { font: 400 3rem/1.15 Lights, "Arial Narrow", sans-serif; }
-    textarea { min-height: 4.6em; resize: vertical; }
-    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-    .pick { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .45rem; }
-    .pick label { position: relative; font-weight: 400; cursor: pointer; }
-    .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-    .pick span { display: block; padding: .5rem .9rem; border: 2px solid #A5A0F0; }
-    .pick :checked + span { background: #A5A0F0; color: #14143C; font-weight: 600; }
-    .sky .pick { display: grid; grid-template-columns: repeat(2, 1fr); }
-    .sky span { padding: .5rem .5rem .4rem; }
-    .sky span::before { content: ""; display: block; height: 3.4rem; margin: 0 0 .35rem; background: var(--g); }
-    @media (min-width: 30rem) { .sky .pick { grid-template-columns: repeat(4, 1fr); } }
-    [hidden] { display: none !important; }
-    .check { display: flex; align-items: center; gap: .6rem; font-weight: 400; }
-    .check input { width: 1.35rem; height: 1.35rem; margin: 0; accent-color: #FFC75A; }
-    .out { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; }
-    button { padding: 1rem 1.6rem; border: 0; border-radius: 0; background: #FFC75A; color: #17163F; font: inherit; font-weight: 700; cursor: pointer; }
-    button.second { padding: .6rem 0; background: none; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; }
-    :focus-visible, .pick :focus-visible + span { outline: 3px solid #FFF4DC; outline-offset: 3px; }
-    #said:empty { display: none; }
-    small { font-size: 1rem; }
-    @media (min-width: 56rem) {
-      main { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 4rem; padding-top: 3rem; }
-      figure { position: sticky; top: 3rem; order: 2; align-self: start; }
-      canvas, #copy { max-height: calc(100vh - 6rem); }
-    }
-    @media (max-width: 55.99rem) { figure { position: sticky; top: 0; z-index: 2; margin: 0 -20px; padding: 10px 20px; background: #14143C; } canvas, #copy { max-height: 33svh; } input, textarea { scroll-margin-top: 42svh; } }
-  </style>
+  <link rel="icon" href="images/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/icon-180.png">
+  <link rel="preload" href="fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/sofia-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <nav aria-label="Main">
-    <a class="home" href="index.html">Young Pugwash</a>
-    <a href="index.html#groups">Groups</a>
-    <a href="nights.html">Stories</a>
-    <a href="library.html">Library</a>
-    <a href="index.html#about">About</a>
-  </nav>
+<body class="make">
+  <a class="skip" href="#poster">Go to the tool</a>
+  <header class="head">
+    <div class="sky">
+    <div class="bar">
+      <a class="brand" href="index.html"><svg class="sign" viewBox="0 0 3 3" aria-hidden="true"><path class="f" d="M0 0h3v3H0z"/><path class="w" d="M1 1h1v1H1z"/></svg><span>Young Pugwash</span></a>
+      <nav aria-label="Main">
+        <a href="groups.html">Groups</a>
+        <a href="events.html">Events</a>
+        <a href="nights.html">Stories</a>
+        <a href="library.html">Library</a>
+        <a href="history.html">History</a>
+        <a href="about.html">About</a>
+      </nav>
+      <!-- THE LANGUAGES. One line for each language. -->
+      <details class="tongue"><summary><span class="hide">Language: </span><span class="full">English</span><span class="short" aria-hidden="true">EN</span></summary>
+        <ul>
+          <li><a href="ar.html" lang="ar" hreflang="ar" dir="rtl">العربية</a></li>
+          <li><a href="de.html" lang="de" hreflang="de">Deutsch</a></li>
+          <li><a href="index.html" lang="en" hreflang="en" aria-current="true">English</a></li>
+          <li><a href="es.html" lang="es" hreflang="es">Español</a></li>
+          <li><a href="fr.html" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="he.html" lang="he" hreflang="he" dir="rtl">עברית</a></li>
+          <li><a href="hi.html" lang="hi" hreflang="hi">हिन्दी</a></li>
+          <li><a href="it.html" lang="it" hreflang="it">Italiano</a></li>
+          <li><a href="ja.html" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="ko.html" lang="ko" hreflang="ko">한국어</a></li>
+          <li><a href="nl.html" lang="nl" hreflang="nl">Nederlands</a></li>
+          <li><a href="pl.html" lang="pl" hreflang="pl">Polski</a></li>
+          <li><a href="pt.html" lang="pt" hreflang="pt">Português</a></li>
+          <li><a href="ru.html" lang="ru" hreflang="ru">Русский</a></li>
+          <li><a href="ur.html" lang="ur" hreflang="ur" dir="rtl">اردو</a></li>
+          <li><a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></li>
+        </ul>
+      </details>
+    </div>
+    <div class="in">
+      <h1>Make a poster</h1>
+      <p class="lead">For your next evening. Below, you can also make a logo for your group. Both work in your browser. This page does not send or store what you write.</p>
+    </div>
+    </div>
+  </header>
+
   <main>
-    <figure><canvas id="picture" width="1080" height="1350" aria-hidden="true"></canvas><img id="copy" alt="Your picture" width="1080" height="1350" hidden></figure>
-    <form id="form">
-      <div>
-        <h1>Your town by the sea</h1>
-        <p>Type a place. Every closed space in a letter becomes a lit window. Save the picture as a post, a banner or a logo for your group.</p>
+    <section class="paper" id="poster" aria-labelledby="p">
+      <h2 id="p">Poster</h2>
+      <div class="tool">
+        <form autocomplete="off">
+          <p><label for="ask">Question</label><textarea id="ask" rows="2" maxlength="90">What would you do?</textarea></p>
+          <p><label for="from">Or choose a question from our stories</label><select id="from"><option value="">Choose</option>
+            <option>Do you tell a human?</option>
+            <option>Do you search for half a second?</option>
+            <option>Do you fly?</option>
+            <option>Do you go?</option>
+            <option>Do you tell the world?</option>
+            <option>Do you go on?</option>
+            <option>Do you show how it works?</option>
+            <option>Do you fire back?</option>
+            <option>Do you stop everything for one word?</option>
+            <option>Your side says “no gas”. Do you write down the truth?</option>
+            <option>Do you search for the reason or take over by hand?</option>
+            <option>Do you report an attack?</option>
+            <option>Can such a small error be a problem?</option>
+            <option>Do you trust the computer?</option>
+            <option>Do you show it to the others?</option>
+            <option>Do you raise your hand for the rules?</option>
+          </select></p>
+          <p><label for="day">Day and time</label><input id="day" maxlength="60" value="7 July, 19:00"></p>
+          <p><label for="where">Place</label><input id="where" maxlength="60" value="Your place, your town"></p>
+          <p><label for="note">One more line</label><input id="note" maxlength="80" value="Everybody can come. You do not need to know anything."></p>
+          <p><label for="group">Name of your group</label><input id="group" maxlength="40" placeholder="For example: Toronto"></p>
+          <p class="acts"><button class="go" type="button" id="save-post">Save for a phone</button> <button class="go second" type="button" id="save-a4">Save for paper (A4)</button></p>
+        </form>
+        <canvas id="post" width="1080" height="1527" role="img" aria-label="Your poster"></canvas>
       </div>
-      <label data-for="Post Square Logo">Place<input id="word" value="Your town" maxlength="28" autocomplete="off" spellcheck="false"></label>
-      <label data-for="Post Square">Date (only if you need one)<input id="date" value="" maxlength="30" autocomplete="off"></label>
-      <label data-for="Post Square">One or two sentences<textarea id="text" maxlength="170">What keeps you awake?</textarea></label>
-      <label data-for="Post Square Banner">From<input id="from" value="Young Pugwash" maxlength="40" autocomplete="off" spellcheck="false"></label>
-      <fieldset><legend>Size</legend><div class="pick" id="sizes"></div></fieldset>
-      <fieldset class="sky" data-for="Post Square Banner"><legend>Sky</legend><div class="pick" id="skies"></div></fieldset>
-      <fieldset data-for="Logo"><legend>For a background that is</legend><div class="pick" id="papers"></div></fieldset>
-      <div class="out">
-        <button type="button" id="save">Save the picture</button>
-        <button type="button" id="share" hidden>Send the picture</button>
-        <button type="button" class="second" id="describe">Copy the description</button>
-      </div>
-      <p id="said" role="status"></p>
-      <p><small>On a phone you can also hold the picture to save it.</small></p>
-      <p><small>Add the description when you post the picture. People who cannot see it hear these words. This page works in your browser. It sends nothing to anyone.</small></p>
-    </form>
+    </section>
+
+    <section class="night" id="logo" aria-labelledby="l">
+      <h2 id="l">Logo</h2>
+      <p class="lead">The sign and the name stay the same. The last line is yours. Your group can keep its own logo too.</p>
+      <p style="margin-top:1.6rem"><label for="name">Name of your country, town or university</label><input id="name" maxlength="40" autocomplete="off" placeholder="Your country"></p>
+      <ul class="logos">
+        <li class="on-white"><canvas width="1500" height="520" data-look="colour" role="img" aria-label="Logo in blue on white"></canvas><button type="button">Save in blue</button></li>
+        <li class="on-night"><canvas width="1500" height="520" data-look="night" role="img" aria-label="Logo in white on dark blue"></canvas><button type="button">Save for a dark background</button></li>
+        <li class="on-white"><canvas width="1500" height="520" data-look="black" role="img" aria-label="Logo in black"></canvas><button type="button">Save in black</button></li>
+      </ul>
+      <p class="acts"><a href="about.html#sign">What the sign means</a> <a href="files/young-pugwash-logo.zip">All logo files without a place (ZIP)</a></p>
+    </section>
   </main>
-  <script>
-  (() => {
-    const $ = id => document.getElementById(id), canvas = $('picture'), copy = $('copy'), c = canvas.getContext('2d');
-    const AMBER = '#FFC75A', NAVY = '#17163F', CREAM = '#FFF4DC', VIOLET = '#A5A0F0';
-    const SKY = {
-      Evening: { sky: [['#1A3A88', 0], ['#3769B6', .16], ['#7099DC', .34], ['#AAAEE3', .5], ['#DAB9DA', .64], ['#F8BEB0', .78], ['#FFA982', .91], ['#FF9670', 1]], sea: [['#F0B9A4', 0], ['#7E89BA', .12], ['#27407D', .38], ['#14143C', 1]], glow: ['#FFF0C2', '#FFCB8A'], hills: ['#E3958E', '#A86F95'], walls: ['#2A2560', '#221F55', NAVY], clouds: true, stars: true, say: 'in the evening' },
-      Night: { sky: [['#141A52', 0], ['#2F3C93', .27], ['#6460B4', .5], ['#A8729F', .7], ['#DF7F72', .88], ['#EE8258', 1]], sea: [['#C5817A', 0], ['#4F4E85', .13], ['#1E2358', .42], ['#0D0D29', 1]], glow: ['#FFC58A', '#F28A5E'], hills: ['#98577A', '#653F73'], walls: ['#110F33'], stars: true, say: 'at night' },
-      North: { sky: [['#18285E', 0], ['#235E90', .17], ['#429EA9', .42], ['#7CC4AE', .67], ['#D0E4A1', .89], ['#FFE596', 1]], sea: [['#C9CF95', 0], ['#4C8791', .1], ['#1F4468', .34], ['#14143C', 1]], hills: ['#86C0A6', '#4A8F92'], walls: ['#0B1430'], aurora: true, stars: true, say: 'under the northern lights' },
-      Morning: { sky: [['#7FB2E4', 0], ['#B9CBF0', .4], ['#EBD0DD', .66], ['#FFD3B0', .86], ['#FFCB94', 1]], sea: [['#FFC892', 0], ['#A9ABCF', .05], ['#4A70B2', .16], ['#2A5698', .34], ['#142B57', 1]], glow: ['#FFF8DC', '#FFE2A6'], hills: ['#F0B9A0', '#DB9E9A'], walls: [NAVY], sun: true, say: 'at sunrise' }
-    };
-    const SIZE = { Post: [1080, 1350], Square: [1080, 1080], Banner: [1584, 396], Logo: [2000, 1500] };
 
-    const pick = (box, name, list, style) => list.forEach((t, i) => {
-      const l = document.createElement('label'), r = document.createElement('input'), s = document.createElement('span');
-      r.type = 'radio'; r.name = name; r.value = t; r.checked = !i; s.textContent = t; if (style) s.style.setProperty('--g', style(t)); l.append(r, s); box.append(l);
-    });
-    pick($('skies'), 'sky', Object.keys(SKY), t => 'linear-gradient(' + SKY[t].sky.map(([a, b]) => a + ' ' + b * 78 + '%').join() + ',' + SKY[t].sea.map(([a, b]) => a + ' ' + (78 + b * 60) + '%').join() + ')');
-    pick($('sizes'), 'size', Object.keys(SIZE));
-    pick($('papers'), 'paper', ['Light', 'Dark']);
-    if (location.search === '?logo') document.querySelector('input[value="Logo"]').checked = true;
-    const chosen = n => document.querySelector('input[name="' + n + '"]:checked').value;
-
-    const font = (size, family = 'Lights', weight = 400) => { c.font = weight + ' ' + size + 'px ' + family; };
-    const wide = (t, family, weight) => { font(1000, family, weight); return c.measureText(t).width / 1000; };
-    const fill = (stops, y0, y1) => { const g = c.createLinearGradient(0, y0, 0, y1); stops.forEach(([a, b]) => g.addColorStop(b, a)); return g; };
-
-    // g and p reach into the line below: more space between the lines until no letters touch
-    const known = {};
-    function space(lines) {
-      const key = lines.join('\n'); if (known[key]) return known[key];
-      const S = 100, o = document.createElement('canvas'); o.width = Math.ceil(Math.max(...lines.map(t => wide(t))) * S) + 20; o.height = S * 2.6; const k = o.getContext('2d', { willReadFrequently: true });
-      const touch = (up, low, gap) => [[0, -5], [-4, 0], [4, 0]].some(([dx, dy]) => {
-        k.globalCompositeOperation = 'source-over'; k.clearRect(0, 0, o.width, o.height); k.font = '400 ' + S + 'px Lights'; k.fillText(up, 8, S);
-        k.globalCompositeOperation = 'source-in'; k.fillText(low, 8 + dx, S + gap * S + dy); return k.getImageData(0, 0, o.width, o.height).data.some((v, i) => i % 4 === 3 && v > 60);
-      });
-      let gap = .76; while (gap < 1.02 && lines.slice(1).some((t, i) => touch(lines[i], t, gap))) gap += .02;
-      return known[key] = gap;
-    }
-    // the largest way to set the words: on one line or on several
-    function set(words, W, H) {
-      let best;
-      for (const lines of [[words.join(' ')], words, words.length > 2 ? [words.slice(0, -1).join(' '), words.at(-1)] : words]) {
-        const gap = space(lines), size = Math.min(W / Math.max(...lines.map(t => wide(t))), H / (.72 + (lines.length - 1) * gap));
-        if (!best || size > best.size) best = { lines, size, gap };
-      }
-      return best;
-    }
-    // text on several lines
-    function wrap(t, W, size) {
-      font(size, 'Sofia', 500); const L = []; let l = '';
-      for (const w of t.trim().split(/\s+/)) { const n = l ? l + ' ' + w : w; if (c.measureText(n).width > W && l) { L.push(l); l = w; } else l = n; }
-      return l ? [...L, l] : L;
-    }
-    const HILL = [new Path2D('M0 90V66C70 52 150 50 240 60S400 74 520 62 720 34 840 42 1010 66 1110 50 1300 16 1440 26V90z'), new Path2D('M430 90C520 82 610 82 700 76S880 62 980 66 1150 58 1230 48 1370 40 1440 44V90z')];
-    const sheet = (w, h) => { const o = document.createElement('canvas'); o.width = Math.ceil(w); o.height = Math.ceil(h); return [o, o.getContext('2d', { willReadFrequently: true })]; };
-    const clear = (hex, a) => 'rgba(' + [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).join() + ',' + a + ')';
-    const chance = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;   // the same "random" numbers every time
-    // a round light: strong in the middle, nothing at the edge
-    function light(k, x, y, rx, ry, stops) { k.save(); k.translate(x, y); k.scale(rx, ry); const g = k.createRadialGradient(0, 0, 0, 0, 0, 1); stops.forEach(([a, b]) => g.addColorStop(b, a)); k.fillStyle = g; k.fillRect(-1, -1, 2, 2); k.restore(); }
-
-    // the sky above y1, the hills on the horizon and the sea below
-    function scene(S, W, y0, hz, H) {
-      const h = hz - y0; c.save(); c.beginPath(); c.rect(0, y0, W, h + 1); c.clip();
-      c.fillStyle = fill(S.sky, y0, hz); c.fillRect(0, y0, W, h + 1);
-      const r = chance(57);
-      if (S.stars) for (let i = 0; i < 42; i++) { const x = r() * W, y = y0 + r() ** 1.7 * h * .6; c.fillStyle = clear(CREAM, (.45 + .55 * r()) * (1 - (y - y0) / h / .65)); c.beginPath(); c.arc(x, y, (.8 + 1.2 * r()) * W / 1080 + .3, 0, 7); c.fill(); }
-      if (S.aurora) {   // a curtain of thin rays, drawn small and then enlarged: that makes it soft
-        const [o, k] = sheet(W / 7, h / 7), t0 = o.width / 1440 * 1.02, q = chance(8), n = 210; k.scale(t0, t0 * (h / W) * 1.35);
-        for (let i = 0; i < n; i++) {
-          const t = i / (n - 1), x = -80 + 1500 * t + 150 * Math.sin(5.2 * Math.PI * t + .6), y = 330 + 52 * Math.sin(2.1 * Math.PI * t + .4) + 18 * Math.sin(5.3 * Math.PI * t + .6), l = 300 * (.62 + .38 * Math.sin(3.1 * Math.PI * t + 1)) * (.72 + .5 * q());
-          const g = k.createLinearGradient(0, y - l, 0, y); [['#A06BE8', 0, 0], ['#6F86E8', .22, .38], ['#4FD6B8', .62, .7], ['#A5FBC4', 1, .93], ['#A5FBC4', 0, 1]].forEach(([a, b, d]) => g.addColorStop(d, clear(a, b)));
-          k.globalAlpha = .3 * (.45 + .75 * q()) * Math.min(1, 6 * t, 6 * (1 - t)); k.fillStyle = g; k.fillRect(x - 7, y - l, 14, l);
-        }
-        c.imageSmoothingQuality = 'high'; c.drawImage(o, 0, y0, W, h);
-      }
-      if (S.glow) light(c, W * .8, hz, W * .56, h * .95, [[S.glow[0], 0], [clear(S.glow[1], .62), .34], [clear(S.glow[1], 0), .74]]);
-      if (S.clouds) [[.5, .3, .3, '#8C8BCB', .5], [.66, .36, .27, '#8C8BCB', .5], [.46, .5, .26, '#E2A6BE', .62], [.62, .55, .4, '#E2A6BE', .62], [.55, .68, .3, '#FFE1B4', .8], [.7, .73, .36, '#FFE1B4', .8]].forEach(([x, y, w, col, a]) => {
-        c.save(); c.translate(x * W, y0 + y * h); c.scale(w * W / 300, W / 1080); c.fillStyle = clear(col, a); c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(54, -4, 90, -8, 138, -6.5); c.bezierCurveTo(186, -5, 240, -5.6, 300, 0); c.bezierCurveTo(240, 3, 186, 1.6, 150, 3.4); c.bezierCurveTo(114, 5, 60, 2.4, 0, 0); c.fill(); c.restore(); });
-      if (S.sun) { c.fillStyle = fill([['#FFFBE8', 0], ['#FFEFB8', 1]], hz - W * .2, hz); c.beginPath(); c.arc(W * .76, hz, W * .2, Math.PI, 0); c.fill(); }
-      const f = Math.max(W, 1000) / 1440; HILL.forEach((p, i) => { c.save(); c.translate(W - 1440 * f, hz - 90 * f); c.scale(f, f); c.fillStyle = S.hills[i]; c.fill(p); c.restore(); });
-      c.restore(); c.fillStyle = fill(S.sea, hz, H); c.fillRect(0, hz, W, H - hz);
-    }
-
-    // where are the windows? Look for their colour in a small copy of the words
-    function windows(o) {
-      const z = 4, d = o.getContext('2d').getImageData(0, 0, o.width, o.height).data, gw = Math.ceil(o.width / z), gh = Math.ceil(o.height / z), on = new Uint8Array(gw * gh), out = [];
-      for (let y = 0; y < o.height; y += 2) for (let x = 0; x < o.width; x += 2) { const i = (y * o.width + x) * 4; if (d[i + 3] > 200 && d[i] > 225 && d[i + 1] > 170 && d[i + 2] < 130) on[(y / z | 0) * gw + (x / z | 0)] = 1; }
-      const near = Math.max(2, Math.round(o.width / 330));
-      for (let i = 0; i < on.length; i++) if (on[i]) {
-        const todo = [i], b = [gw, gh, 0, 0]; on[i] = 0;
-        while (todo.length) { const n = todo.pop(), x = n % gw, y = n / gw | 0; b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x + 1); b[3] = Math.max(b[3], y + 1); for (let v = -near; v <= near; v++) for (let u = -near; u <= near; u++) { const X = x + u, Y = y + v, m = Y * gw + X; if (X >= 0 && X < gw && Y >= 0 && Y < gh && on[m]) { on[m] = 0; todo.push(m); } } }
-        if ((b[2] - b[0]) * (b[3] - b[1]) > 3) out.push(b.map(q => q * z));
-      }
-      return out;
-    }
-    // the words as houses: walls, light of the windows on them, and everything upside down on the water
-    function village(x, hz, s, walls, sea, W, H) {
-      const pad = Math.ceil(s.size * .3), top = Math.ceil(s.size * (.95 + (s.lines.length - 1) * s.gap)), [o, k] = sheet(W, top + pad), at = i => top - (s.lines.length - 1 - i) * s.size * s.gap;
-      const write = (q, colour) => { q.font = '400 ' + s.size + 'px Lights'; s.lines.forEach((t, i) => { const n = s.lines.length - 1 - i; q.fillStyle = colour || walls[Math.max(0, walls.length - 1 - n)]; q.fillText(t, x, at(i)); }); };
-      write(k); const W2 = sea ? windows(o) : [];
-      if (sea) {
-        const [m, q] = sheet(W, top + pad); write(q, '#000'); q.globalCompositeOperation = 'source-in'; q.fillStyle = walls.at(-1); q.fillRect(0, 0, W, top + pad);
-        const deep = Math.min(H - hz, s.size * .66), st = Math.max(2, W / 540); c.save();
-        for (let y = 0; y < deep; y += st) { const sy = top - (y + st) / .72, dx = s.size * .045 * (Math.sin(y * 540 / W * .55 + 1) * .55 + Math.sin(y * 540 / W * 1.27) * .45) * Math.min(1, y / 14); if (sy < 0) break; c.globalAlpha = .55 * (1 - y / deep); c.drawImage(m, 0, sy, W, st / .72, dx, hz + y, W, st + .5); }
-        c.restore();
-        // short lines of light below every window
-        const r = chance(5); W2.forEach(b => { let y = s.size * (.04 + .02 * r()), j = 0; while (y < Math.min(H - hz - 4, s.size * .56)) { const w = (b[2] - b[0]) * (.7 + .8 * r()); c.fillStyle = clear(AMBER, .95 - y / s.size); c.fillRect((b[0] + b[2]) / 2 - w / 2 + (r() - .5) * s.size * (.03 + .007 * j), hz + y, w, s.size * .012); y += s.size * (.034 + .0065 * j++); } });
-        k.globalCompositeOperation = 'source-atop'; W2.forEach(b => light(k, (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2 + s.size * .17, (b[3] - b[1]) / 2 + s.size * .19, [[clear(AMBER, .62), 0], [clear(AMBER, .2), .45], [clear(AMBER, 0), 1]])); k.globalCompositeOperation = 'source-over';
-        // the panes again, above their own light
-        k.fillStyle = AMBER; const [g, e] = sheet(W, top + pad); write(e); const px = e.getImageData(0, 0, g.width, g.height), D = px.data; for (let i = 0; i < D.length; i += 4) if (!(D[i] > 190 && D[i + 1] > 140 && D[i + 2] < 135)) D[i + 3] = 0; e.putImageData(px, 0, 0); k.drawImage(g, 0, 0);
-      }
-      c.drawImage(o, 0, hz - top);
-    }
-
-    async function draw() {
-      copy.hidden = true;
-      const word = $('word').value.trim() || 'Your town', date = $('date').value.trim(), text = $('text').value.trim(), from = $('from').value.trim(), size = chosen('size'), S = SKY[chosen('sky')], dark = chosen('paper') === 'Dark';
-      document.querySelectorAll('[data-for]').forEach(e => { e.hidden = !e.dataset.for.includes(size); });   // only the fields that this size needs
-      await Promise.all([document.fonts.load('400 100px Lights', word + from), document.fonts.load('400 100px Cut', date + '0'), document.fonts.load('500 30px Sofia', text + 'A')]).catch(() => {});
-      let [W, H] = SIZE[size]; const m = 60;
-      if (size === 'Logo') {
-        const s = { lines: ['Young', 'Pugwash', ...(word.length > 11 && word.includes(' ') ? word.split(/\s+/) : [word])], size: 0 }; s.gap = space(s.lines); s.size = W / Math.max(...s.lines.map(t => wide(t)));
-        H = Math.round(s.size * (.74 + (s.lines.length - 1) * s.gap + .2)); canvas.width = W; canvas.height = H; c.clearRect(0, 0, W, H);
-        village(0, H - s.size * .2, s, [dark ? VIOLET : NAVY], false, W, H); paper(dark ? '#14143C' : '#fff');
-        return describe();
-      }
-      canvas.width = W; canvas.height = H; paper('');
-      if (size === 'Banner') {   // the name of the page covers the left corner on LinkedIn, so the words stand on the right
-        const hz = H * .74, s = set([from || word], W * .62, hz - 70), x = W - 70 - wide(s.lines[0]) * s.size;
-        scene(S, W, 0, hz, H * 1.25); village(x, hz, s, S.walls.slice(-1), true, W, H); return describe();
-      }
-      // measure the text first: the horizon goes where the text needs it
-      let ds = 0; if (date) { ds = Math.min(112, (W - 2 * m) / wide(date, 'Cut')); }
-      const T = text ? wrap(text, W - 2 * m, 36) : [], block = (date ? ds * .95 : 0) + (T.length ? 26 + T.length * 49 : 0), top = 0, foot = from ? 156 : 60;
-      const words = word.split(/\s+/), room = 0.13, s0 = set(words, W - 2 * m, H * .46), gap = block ? s0.size * .3 + 44 : 0;
-      let hz = Math.min(H * .74, H - foot - block - gap); const s = set(words, W - 2 * m, hz - top - H * room);
-      scene(S, W, top, hz, H); village(m, hz, s, S.walls, true, W, H);
-      let y = H - foot - block; c.fillStyle = CREAM;
-      if (date) { font(ds, 'Cut'); y += ds * .74; c.fillText(date, m, y); y += ds * .21; }
-      if (T.length) { font(36, 'Sofia', 500); y += 26; for (const l of T) { y += 36; c.fillText(l, m, y); y += 13; } }
-      if (from) { const fs = Math.min(74, (W - 2 * m) / wide(from)); font(fs); c.fillStyle = S.sun ? CREAM : VIOLET; c.fillText(from, m, H - 56); }
-      describe();
-    }
-    const paper = colour => [canvas, copy].forEach(e => { e.style.background = colour; e.style.border = colour && '18px solid ' + colour; });   // the logo itself has no background
-
-    let words = '', later;
-    function describe() {
-      const w = $('word').value.trim(), size = chosen('size');
-      words = size === 'Logo' ? 'Logo: Young Pugwash ' + w + '. Lit windows in the letters.' : 'The words “' + (size === 'Banner' ? $('from').value.trim() || w : w) + '” are a village by the sea ' + SKY[chosen('sky')].say + '. Windows in the letters are lit.' + (size === 'Banner' ? '' : [$('date').value, $('text').value, $('from').value].map(t => t.trim()).filter(Boolean).map(t => ' ' + t + (/[.!?]$/.test(t) ? '' : '.')).join(''));
-      copy.alt = words; clearTimeout(later); later = setTimeout(async () => {   // a normal picture on top: hold it with a finger to save it or to send it
-        const b = await blob(); URL.revokeObjectURL(copy.src); copy.width = canvas.width; copy.height = canvas.height; copy.src = URL.createObjectURL(b); copy.onload = () => { copy.hidden = false; };
-      }, 350);
-    }
-    const blob = () => new Promise(r => canvas.toBlob(r, 'image/png'));
-    const file = () => ($('word').value.trim() || 'picture').normalize('NFD').replace(/[^\p{L}\p{N}]+/gu, '-').toLowerCase() + '-' + chosen('size').toLowerCase() + '.png';
-    const say = t => { $('said').textContent = t; };
-    async function save() {
-      const a = document.createElement('a'); a.href = URL.createObjectURL(await blob()); a.download = file(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); say('Saved: ' + file());
-    }
-    $('save').onclick = () => save().catch(() => say('The browser did not save the picture. Please try again.'));
-    $('share').onclick = async () => { try { await navigator.share({ files: [new File([await blob()], file(), { type: 'image/png' })], text: words }); } catch (e) { if (e.name !== 'AbortError') say('Hold the picture to save it or to send it.'); } };
-    try { if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [new File([''], 'a.png', { type: 'image/png' })] })) $('share').hidden = false; } catch (e) {}
-    $('describe').onclick = async () => { try { await navigator.clipboard.writeText(words); say('Copied: ' + words); } catch (e) { say(words); } };
-    let wait; $('form').addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(draw, 70); say(''); });
-    $('form').addEventListener('submit', e => e.preventDefault());
-    draw(); document.fonts.ready.then(draw);
-  })();
-  </script>
+  <footer class="foot">
+    <div class="cols">
+      <p class="who"><svg class="sign" viewBox="0 0 3 3" aria-hidden="true"><path class="f" d="M0 0h3v3H0z"/><path class="w" d="M1 1h1v1H1z"/></svg><strong>Young Pugwash</strong><span>All Student and Young Pugwash groups together, since 1979.</span></p>
+      <ul aria-label="Pages">
+        <li><a href="groups.html">Find your group</a></li>
+        <li><a href="groups.html#start">Start a group</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="nights.html">Stories</a></li>
+        <li><a href="library.html">Library</a></li>
+      </ul>
+      <ul aria-label="More pages">
+        <li><a href="history.html">History</a></li>
+        <li><a href="about.html">Who we are</a></li>
+        <li><a href="about.html#rules">Our four rules</a></li>
+        <li><a href="about.html#questions">Questions</a></li>
+        <li><a href="about.html#files">Logo and files</a></li>
+      </ul>
+      <ul aria-label="Contact">
+        <li><a href="mailto:office@isyp.org?subject=A%20message%20from%20the%20website&amp;body=Hello%2C%0D%0A%0D%0A%0D%0A%0D%0AThank%20you">office@isyp.org</a></li>
+        <li><a href="https://www.linkedin.com/company/international-student-young-pugwash/">LinkedIn</a></li>
+        <li><a href="https://isyp.us20.list-manage.com/subscribe?u=d5bfb462e36d864f430ac2cf4&amp;id=28a3168f47">Newsletter of ISYP</a></li>
+      </ul>
+    </div>
+    <div class="small">
+      <p>The poster shows Thinkers’ Lodge in Pugwash and the sky of 7 July 1957.</p>
+      <p>This website uses no cookies and no trackers. GitHub hosts it and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">stores the IP address of every visitor for security</a>. Idea and website by <a href="https://www.linkedin.com/in/joelchristoph">Joel Naoki Christoph</a>.</p>
+    </div>
+  </footer>
+  <script src="site.js" defer></script>
+  <script src="make.js" defer></script>
 </body>
 </html>

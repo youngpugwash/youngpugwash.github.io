@@ -4,33 +4,38 @@
   <meta charset="utf-8">
   <title>The night library | Young Pugwash</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The night library of Young Pugwash: texts, books, films, podcasts and games from many countries about new science, technology and our future.">
-  <meta name="robots" content="noindex">
+  <meta name="description" content="The night library of Young Pugwash: texts, books, films, podcasts and games from many countries about science, technology and our future.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#14143C">
+  <meta name="theme-color" content="#090F28">
+  <link rel="canonical" href="https://youngpugwash.github.io/library.html">
+  <meta property="og:site_name" content="Young Pugwash">
   <meta property="og:title" content="Still awake? The night library">
-  <meta property="og:description" content="Texts, books, films, podcasts and games from many countries. Collected by Young Pugwash.">
+  <meta property="og:description" content="The night library of Young Pugwash: texts, books, films, podcasts and games from many countries about science, technology and our future.">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="https://youngpugwash.github.io/library.html">
   <meta property="og:image" content="https://youngpugwash.github.io/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/icon.svg" type="image/svg+xml">
   <link rel="icon" href="images/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="images/icon-180.png">
+  <link rel="preload" href="fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/sofia-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="library.css">
 </head>
-<body class="late">
+<body class="library">
   <a class="skip" href="#read">Go to the texts</a>
-  <header class="top">
-    <nav aria-label="Main">
-      <a class="home" href="index.html">Young Pugwash</a>
-      <a href="index.html#groups">Groups</a>
-      <a class="wide" href="index.html#events">Events</a>
-      <a href="nights.html">Stories</a>
-      <a href="library.html" aria-current="page">Library</a>
-      <a class="wide" href="history.html">History</a>
-      <a href="index.html#about">About</a>
+  <header class="head">
+    <div class="sky">
+    <div class="bar">
+      <a class="brand" href="index.html"><svg class="sign" viewBox="0 0 3 3" aria-hidden="true"><path class="f" d="M0 0h3v3H0z"/><path class="w" d="M1 1h1v1H1z"/></svg><span>Young Pugwash</span></a>
+      <nav aria-label="Main">
+        <a href="groups.html">Groups</a>
+        <a href="events.html">Events</a>
+        <a href="nights.html">Stories</a>
+        <a href="library.html" aria-current="page">Library</a>
+        <a href="history.html">History</a>
+        <a href="about.html">About</a>
+      </nav>
       <!-- THE LANGUAGES. One line for each language. -->
       <details class="tongue"><summary><span class="hide">Language: </span><span class="full">English</span><span class="short" aria-hidden="true">EN</span></summary>
         <ul>
@@ -39,6 +44,8 @@
           <li><a href="index.html" lang="en" hreflang="en" aria-current="true">English</a></li>
           <li><a href="es.html" lang="es" hreflang="es">Español</a></li>
           <li><a href="fr.html" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="he.html" lang="he" hreflang="he" dir="rtl">עברית</a></li>
+          <li><a href="hi.html" lang="hi" hreflang="hi">हिन्दी</a></li>
           <li><a href="it.html" lang="it" hreflang="it">Italiano</a></li>
           <li><a href="ja.html" lang="ja" hreflang="ja">日本語</a></li>
           <li><a href="ko.html" lang="ko" hreflang="ko">한국어</a></li>
@@ -46,481 +53,560 @@
           <li><a href="pl.html" lang="pl" hreflang="pl">Polski</a></li>
           <li><a href="pt.html" lang="pt" hreflang="pt">Português</a></li>
           <li><a href="ru.html" lang="ru" hreflang="ru">Русский</a></li>
+          <li><a href="ur.html" lang="ur" hreflang="ur" dir="rtl">اردو</a></li>
           <li><a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></li>
-          <li><a class="plus" href="mailto:office@isyp.org?subject=A%20new%20language%20for%20Young%20Pugwash&amp;body=Hello%2C%0D%0A%0D%0AI%20can%20translate%20the%20page%20into%3A%20%0D%0A%0D%0AThank%20you" lang="en" aria-label="Add your language">+</a></li>
         </ul>
       </details>
-    </nav>
+    </div>
+    <div class="in">
+      <h1>Still awake?</h1>
+      <p class="lead">So are we. Welcome to our night library. The books, films and games come from many countries.</p>
+      <p class="acts"><a href="#read">Read</a> <a href="#books">Books</a> <a href="#watch">Watch</a> <a href="#listen">Listen</a> <a href="#play">Play</a> <a href="#join">Join</a> <a href="#people">People</a></p>
+    </div>
+    </div>
   </header>
 
   <main>
-    <div class="bedroom">
-      <h1>Still awake?</h1>
-      <p class="lead">So are we. Welcome to our night library. The books, films and games come from many countries.</p>
-      <!-- THE DRAWERS. Each drawer opens one part of the library. -->
-      <div class="drawers" role="navigation" aria-label="Parts of the library">
-        <ul>
-          <li><a href="#read">Read</a></li>
-          <li><a href="#books">Books</a></li>
-          <li><a href="#watch">Watch</a></li>
-          <li><a href="#listen">Listen</a></li>
-          <li><a href="#play">Play</a></li>
-          <li><a href="#go">Go</a></li>
-          <li><a href="#join">Join</a></li>
-          <li><a href="#people">People</a></li>
-        </ul>
-      </div>
-      <!-- THE LIGHTS. Each pane is a choice. The page then shows only this subject in full light. -->
-      <div class="hi" role="radiogroup" aria-labelledby="question">
-        <p id="question">Eight subjects keep us awake. Choose one light:</p>
-        <ul class="lights sash">
-          <li class="nuclear"><input type="radio" name="light" id="nuclear" value="nuclear weapons"><label for="nuclear">Nuclear weapons</label></li>
-          <li class="ai"><input type="radio" name="light" id="ai" value="AI"><label for="ai">AI</label></li>
-          <li class="biology"><input type="radio" name="light" id="biology" value="biology"><label for="biology">Biology</label></li>
-          <li class="chemistry"><input type="radio" name="light" id="chemistry" value="chemistry"><label for="chemistry">Chemistry</label></li>
-          <li class="cyber"><input type="radio" name="light" id="cyber" value="cyber security"><label for="cyber">Cyber security</label></li>
-          <li class="quantum"><input type="radio" name="light" id="quantum" value="quantum technology"><label for="quantum">Quantum technology</label></li>
-          <li class="space"><input type="radio" name="light" id="space" value="space"><label for="space">Space</label></li>
-          <li class="climate"><input type="radio" name="light" id="climate" value="climate change"><label for="climate">Climate</label></li>
-        </ul>
-        <p class="all"><input type="radio" name="light" id="all" checked><label for="all">All lights on</label></p>
-      </div>
-      <section class="read" aria-labelledby="read">
-        <div class="stack one">
-          <h2 id="read">Something to read</h2>
-          <p class="on" aria-hidden="true"><img class="cat" src="images/night-cat.svg" alt="" width="232" height="96"> <span class="light"><img src="images/night-lamp.svg" alt="" width="220" height="250"></span></p>
-          <!-- THE BOOKS. Each text is one book on the table. -->
-          <ul class="pile">
-            <!-- TEXT: START. To add a text, copy from here ... -->
-            <li class="nuclear"><a href="https://pugwash.org/1955/07/09/statement-manifesto/"><b>The Russell–Einstein Manifesto</b> <span>Eleven people signed it in 1955. Pugwash began with this text.</span></a></li>
-            <!-- ... to here. TEXT: END -->
-            <!-- TEXT: START. To add a text, copy from here ... -->
-            <li class="ai"><a href="https://www.un.org/en/ai-advisory-body"><b>Governing AI for Humanity</b> <span>A report for the United Nations, 2024, in six languages.</span></a></li>
-            <!-- ... to here. TEXT: END -->
-            <!-- TEXT: START. To add a text, copy from here ... -->
-            <li class="biology"><a href="https://www.interacademies.org/publication/tianjin-biosecurity-guidelines-codes-conduct-scientists"><b>The Tianjin Biosecurity Guidelines</b> <span>Rules for everybody who works with biology, 2021.</span></a></li>
-            <!-- ... to here. TEXT: END -->
-            <!-- TEXT: START. To add a text, copy from here ... -->
-            <li class="chemistry"><a href="https://www.opcw.org/hague-ethical-guidelines"><b>The Hague Ethical Guidelines</b> <span>Nine rules for everybody who works with chemistry.</span></a></li>
-            <!-- ... to here. TEXT: END -->
-            <!-- TEXT: START. To add a text, copy from here ... -->
-            <li class="cyber"><a href="https://blogs.icrc.org/law-and-policy/2023/10/04/8-rules-civilian-hackers-war-4-obligations-states-restrain-them/"><b>8 rules for “civilian hackers” during war</b> <span>Two experts from the Red Cross, 2023. 12 minutes.</span></a></li>
-            <!-- ... to here. TEXT: END -->
-            <!-- TEXT: START. To add a text, copy from here ... -->
-            <li class="quantum"><a href="https://unidir.org/publication/quantum-technology-peace-and-security-a-primer/"><b>Quantum Technology, Peace and Security</b> <span>An introduction in 20 pages from UNIDIR, a UN research institute, 2024.</span></a></li>
-            <!-- ... to here. TEXT: END -->
-            <!-- TEXT: START. To add a text, copy from here ... -->
-            <li class="space"><a href="https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/introouterspacetreaty.html"><b>The Outer Space Treaty</b> <span>No country can own space or the Moon. In force since 1967.</span></a></li>
-            <!-- ... to here. TEXT: END -->
-            <!-- TEXT: START. To add a text, copy from here ... -->
-            <li class="climate"><a href="https://www.un.org/en/climatechange/science/climate-issues/human-security"><b>Five ways the climate crisis impacts human security</b> <span>A short text from the United Nations.</span></a></li>
-            <!-- ... to here. TEXT: END -->
-          </ul>
-        </div>
-        <p class="light big" aria-hidden="true"><img src="images/night-lamp.svg" alt="" width="220" height="250"></p>
-        <div class="stack mine">
-          <h3>From our groups</h3>
-          <div class="on" aria-hidden="true"><img class="mug" src="images/night-mug.svg" alt="" width="84" height="92"> <svg class="clock" aria-hidden="true" viewBox="0 0 96 104"><path fill="none" stroke="#4F4992" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M28 92L20 102M68 92L76 102"/><circle cx="26" cy="17" r="11" fill="#4F4992"/><circle cx="70" cy="17" r="11" fill="#4F4992"/><rect x="44" y="4" width="8" height="12" fill="#4F4992"/><path fill="none" stroke="#4F4992" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M36 10Q48 0 60 10"/><circle cx="48" cy="56" r="40" fill="#4F4992"/><circle cx="48" cy="56" r="33" fill="#FFF1CF"/><path fill="none" stroke="#17163F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M48 28L48 35"/><path fill="none" stroke="#17163F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M62 31.8L60 35.2"/><path fill="none" stroke="#17163F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M72.2 42L68.8 44"/><path fill="none" stroke="#17163F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M76 56L69 56"/><path fill="none" stroke="#17163F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M72.2 70L68.8 68"/><path fill="none" stroke="#17163F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M62 80.2L60 76.8"/><path fill="none" stroke="#17163F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M48 84L48 77"/><path fill="none" stroke="#17163F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M34 80.2L36 76.8"/><path fill="none" stroke="#17163F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M23.8 70L27.2 68"/><path fill="none" stroke="#17163F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M20 56L27 56"/><path fill="none" stroke="#17163F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M23.8 42L27.2 44"/><path fill="none" stroke="#17163F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M34 31.8L36 35.2"/><path class="hour" d="M48 60V41" stroke="#17163F" stroke-width="5" stroke-linecap="round" transform="rotate(35 48 56)"/><path class="minute" d="M48 60V33" stroke="#17163F" stroke-width="3.6" stroke-linecap="round" transform="rotate(60 48 56)"/><circle cx="48" cy="56" r="3.6" fill="#FF9F7A"/></svg> <img class="glasses" src="images/night-glasses.svg" alt="" width="120" height="44"></div>
-          <ul class="pile">
-            <!-- TEXT: START. To add a text, copy from here ... -->
-            <li class="ours"><a href="https://www.atomicreporters.com/2026/12/a-complicated-birthright-youth-and-the-stewardship-of-nuclear-risk/"><b>A Complicated Birthright</b> <span>Two members from Italy and Spain write about Pisa, 2026.</span></a></li>
-            <!-- ... to here. TEXT: END -->
-            <!-- TEXT: START. To add a text, copy from here ... -->
-            <li class="ours"><a href="https://isyp.org/2026/01/20/new-report-the-third-nuclear-age-exploring-non-traditional-security-challenges-in-nuclear-policymaking/"><b>The Third Nuclear Age</b> <span>A report by ISYP with interviews from six continents, 2026.</span></a></li>
-            <!-- ... to here. TEXT: END -->
-            <!-- TEXT: START. To add a text, copy from here ... -->
-            <li class="ours"><a href="https://britishpugwash.org/student-young-pugwash/research-and-ideas/"><b>Papers from the UK</b> <span>Research by members of the UK group.</span></a></li>
-            <!-- ... to here. TEXT: END -->
-            <!-- TEXT: START. To add a text, copy from here ... -->
-            <li class="ours"><a href="https://isyp.org/african-atomic-policy-lab-aapl/"><b>African Atomic Policy Lab</b> <span>A free online course by ISYP. It takes seven months.</span></a></li>
-            <!-- ... to here. TEXT: END -->
-            <!-- TEXT: START. To add a text, copy from here ... -->
-            <li class="ours"><a href="https://isyp.org/south-asia-programming/"><b>South Asia Programme</b> <span>Young people from South Asia talk about nuclear risks. Organised by ISYP.</span></a></li>
-            <!-- ... to here. TEXT: END -->
-            <!-- TEXT: START. To add a text, copy from here ... -->
-            <li class="ours"><a href="https://italia-young-student-pughwash.webflow.io/our-projects"><b>Red Button</b> <span>The podcast of the Italian group.</span></a></li>
-            <!-- ... to here. TEXT: END -->
-            <!-- The report from Pisa. When the file is online, delete this line.
-            <li class="ours"><a href="files/pisa-2026.pdf"><b>Peace and Security at a Crossroads</b> <span>The report on our first conference, Pisa 2026. PDF.</span></a></li>
-            Delete this line too. -->
-          </ul>
-        </div>
-      </section>
+    <!-- THE SUBJECTS. A choice shows only this subject in all parts of the library. -->
+    <div class="chips" role="radiogroup" aria-label="Show one subject">
+      <ul role="list">
+          <li><input type="radio" name="light" id="all" checked><label for="all">All</label></li>
+          <li><input type="radio" name="light" id="nuclear" value="nuclear weapons"><label for="nuclear">Nuclear weapons</label></li>
+          <li><input type="radio" name="light" id="ai" value="AI"><label for="ai">AI</label></li>
+          <li><input type="radio" name="light" id="biology" value="biology"><label for="biology">Biology</label></li>
+          <li><input type="radio" name="light" id="chemistry" value="chemistry"><label for="chemistry">Chemistry</label></li>
+          <li><input type="radio" name="light" id="cyber" value="cyber security"><label for="cyber">Cyber security</label></li>
+          <li><input type="radio" name="light" id="quantum" value="quantum technology"><label for="quantum">Quantum technology</label></li>
+          <li><input type="radio" name="light" id="space" value="space"><label for="space">Space</label></li>
+          <li><input type="radio" name="light" id="climate" value="climate change"><label for="climate">Climate</label></li>
+      </ul>
     </div>
 
-    <section class="books" aria-labelledby="books">
+    <section class="paper shelf-part" aria-labelledby="read">
+      <h2 id="read">Something to read</h2>
+      <p class="lead">Eight short texts, one for each subject.</p>
+      <ul class="shelf">
+        <!-- TEXT: START. To add one, copy from here ... -->
+        <li class="entry nuclear">
+          <h3><a href="https://pugwash.org/1955/07/09/statement-manifesto/">The Russell–Einstein Manifesto</a></h3>
+          <p class="meta">Nuclear weapons</p>
+          <p>Eleven people signed it in 1955. Pugwash began with this text.</p>
+        </li>
+        <!-- ... to here. TEXT: END -->
+        <!-- TEXT: START. To add one, copy from here ... -->
+        <li class="entry ai">
+          <h3><a href="https://www.un.org/en/ai-advisory-body">Governing AI for Humanity</a></h3>
+          <p class="meta">AI</p>
+          <p>A report for the United Nations, 2024, in six languages.</p>
+        </li>
+        <!-- ... to here. TEXT: END -->
+        <!-- TEXT: START. To add one, copy from here ... -->
+        <li class="entry biology">
+          <h3><a href="https://www.interacademies.org/publication/tianjin-biosecurity-guidelines-codes-conduct-scientists">The Tianjin Biosecurity Guidelines</a></h3>
+          <p class="meta">Biology</p>
+          <p>Rules for everybody who works with biology, 2021.</p>
+        </li>
+        <!-- ... to here. TEXT: END -->
+        <!-- TEXT: START. To add one, copy from here ... -->
+        <li class="entry chemistry">
+          <h3><a href="https://www.opcw.org/hague-ethical-guidelines">The Hague Ethical Guidelines</a></h3>
+          <p class="meta">Chemistry</p>
+          <p>Nine rules for everybody who works with chemistry.</p>
+        </li>
+        <!-- ... to here. TEXT: END -->
+        <!-- TEXT: START. To add one, copy from here ... -->
+        <li class="entry cyber">
+          <h3><a href="https://blogs.icrc.org/law-and-policy/2023/10/04/8-rules-civilian-hackers-war-4-obligations-states-restrain-them/">8 rules for “civilian hackers” during war</a></h3>
+          <p class="meta">Cyber security</p>
+          <p>Two experts from the Red Cross, 2023. 12 minutes.</p>
+        </li>
+        <!-- ... to here. TEXT: END -->
+        <!-- TEXT: START. To add one, copy from here ... -->
+        <li class="entry quantum">
+          <h3><a href="https://unidir.org/publication/quantum-technology-peace-and-security-a-primer/">Quantum Technology, Peace and Security</a></h3>
+          <p class="meta">Quantum technology</p>
+          <p>An introduction in 20 pages from UNIDIR, a UN research institute, 2024.</p>
+        </li>
+        <!-- ... to here. TEXT: END -->
+        <!-- TEXT: START. To add one, copy from here ... -->
+        <li class="entry space">
+          <h3><a href="https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/introouterspacetreaty.html">The Outer Space Treaty</a></h3>
+          <p class="meta">Space</p>
+          <p>No country can own space or the Moon. In force since 1967.</p>
+        </li>
+        <!-- ... to here. TEXT: END -->
+        <!-- TEXT: START. To add one, copy from here ... -->
+        <li class="entry climate">
+          <h3><a href="https://www.un.org/en/climatechange/science/climate-issues/human-security">Five ways the climate crisis impacts human security</a></h3>
+          <p class="meta">Climate</p>
+          <p>A short text from the United Nations.</p>
+        </li>
+        <!-- ... to here. TEXT: END -->
+      </ul>
+    </section>
+
+    <section class="paper shelf-part" aria-labelledby="ours">
+      <h2 id="ours">From our groups</h2>
+      <p class="lead">Written, recorded or organised by our members.</p>
+      <ul class="shelf">
+        <!-- TEXT: START. To add one, copy from here ... -->
+        <li class="entry ours">
+          <h3><a href="https://www.atomicreporters.com/2026/12/a-complicated-birthright-youth-and-the-stewardship-of-nuclear-risk/">A Complicated Birthright</a></h3>
+          <p>Two members from Italy and Spain write about Pisa, 2026.</p>
+        </li>
+        <!-- ... to here. TEXT: END -->
+        <!-- TEXT: START. To add one, copy from here ... -->
+        <li class="entry ours">
+          <h3><a href="https://isyp.org/2026/01/20/new-report-the-third-nuclear-age-exploring-non-traditional-security-challenges-in-nuclear-policymaking/">The Third Nuclear Age</a></h3>
+          <p>A report by ISYP with interviews from six continents, 2026.</p>
+        </li>
+        <!-- ... to here. TEXT: END -->
+        <!-- TEXT: START. To add one, copy from here ... -->
+        <li class="entry ours">
+          <h3><a href="https://britishpugwash.org/student-young-pugwash/research-and-ideas/">Papers from the UK</a></h3>
+          <p>Research by members of the UK group.</p>
+        </li>
+        <!-- ... to here. TEXT: END -->
+        <!-- TEXT: START. To add one, copy from here ... -->
+        <li class="entry ours">
+          <h3><a href="https://isyp.org/african-atomic-policy-lab-aapl/">African Atomic Policy Lab</a></h3>
+          <p>A free online course by ISYP. It takes seven months.</p>
+        </li>
+        <!-- ... to here. TEXT: END -->
+        <!-- TEXT: START. To add one, copy from here ... -->
+        <li class="entry ours">
+          <h3><a href="https://isyp.org/south-asia-programming/">South Asia Programme</a></h3>
+          <p>Young people from South Asia talk about nuclear risks. Organised by ISYP.</p>
+        </li>
+        <!-- ... to here. TEXT: END -->
+        <!-- TEXT: START. To add one, copy from here ... -->
+        <li class="entry ours">
+          <h3><a href="https://italia-young-student-pughwash.webflow.io/our-projects">Red Button</a></h3>
+          <p>The podcast of the Italian group.</p>
+        </li>
+        <!-- ... to here. TEXT: END -->
+        <!-- The report from Pisa. When the file is online, delete this line.
+        <li class="entry ours"><h3><a href="files/pisa-2026.pdf">Peace and Security at a Crossroads</a></h3><p>The report on our first European conference, Pisa 2026. PDF.</p></li>
+        Delete this line too. -->
+      </ul>
+    </section>
+
+    <section class="night shelf-part" aria-labelledby="books">
       <h2 id="books">For long nights</h2>
       <p class="lead">Eight books from seven countries. Many of them exist in your language too.</p>
-      <ul class="volumes">
-        <!-- BOOK: START. To add a book, copy from here ... -->
-        <li class="nuclear"><a href="https://en.wikipedia.org/wiki/Thirteen_Days_(book)"><b>Thirteen Days</b> <span>Robert F. Kennedy</span></a>
-          <p><strong>United States, 1969.</strong> October 1962: thirteen days next to a nuclear war. The brother of the president was in the room.</p></li>
+      <ul class="shelf">
+        <!-- BOOK: START. To add one, copy from here ... -->
+        <li class="entry nuclear">
+          <h3><a href="https://en.wikipedia.org/wiki/Thirteen_Days_(book)">Thirteen Days</a></h3>
+          <p class="meta">Robert F. Kennedy, United States, 1969</p>
+          <p>October 1962: thirteen days next to a nuclear war. The brother of the president was in the room.</p>
+        </li>
         <!-- ... to here. BOOK: END -->
-        <!-- BOOK: START. To add a book, copy from here ... -->
-        <li class="ai"><a href="https://www.gutenberg.org/ebooks/59112"><b>R.U.R.</b> <span>Karel Čapek</span></a>
-          <p><strong>Prague, 1920.</strong> This play gave the world the word “robot”. You can read it free of charge.</p></li>
+        <!-- BOOK: START. To add one, copy from here ... -->
+        <li class="entry ai">
+          <h3><a href="https://www.gutenberg.org/ebooks/59112">R.U.R.</a></h3>
+          <p class="meta">Karel Čapek, Prague, 1920</p>
+          <p>This play gave the world the word “robot”. You can read it free of charge.</p>
+        </li>
         <!-- ... to here. BOOK: END -->
-        <!-- BOOK: START. To add a book, copy from here ... -->
-        <li class="biology"><a href="https://en.wikipedia.org/wiki/The_Gene:_An_Intimate_History"><b>The Gene</b> <span>Siddhartha Mukherjee</span></a>
-          <p><strong>United States, 2016.</strong> A doctor who was born in India tells the history of an idea that can heal and harm.</p></li>
+        <!-- BOOK: START. To add one, copy from here ... -->
+        <li class="entry biology">
+          <h3><a href="https://en.wikipedia.org/wiki/The_Gene:_An_Intimate_History">The Gene</a></h3>
+          <p class="meta">Siddhartha Mukherjee, United States, 2016</p>
+          <p>A doctor who was born in India tells the history of an idea that can heal and harm.</p>
+        </li>
         <!-- ... to here. BOOK: END -->
-        <!-- BOOK: START. To add a book, copy from here ... -->
-        <li class="chemistry"><a href="https://en.wikipedia.org/wiki/The_Periodic_Table_(short_story_collection)"><b>The Periodic Table</b> <span>Primo Levi</span></a>
-          <p><strong>Italy, 1975.</strong> A chemist tells his life. Each story has the name of an element.</p></li>
+        <!-- BOOK: START. To add one, copy from here ... -->
+        <li class="entry chemistry">
+          <h3><a href="https://en.wikipedia.org/wiki/The_Periodic_Table_(short_story_collection)">The Periodic Table</a></h3>
+          <p class="meta">Primo Levi, Italy, 1975</p>
+          <p>A chemist tells his life. Each story has the name of an element.</p>
+        </li>
         <!-- ... to here. BOOK: END -->
-        <!-- BOOK: START. To add a book, copy from here ... -->
-        <li class="cyber"><a href="https://en.wikipedia.org/wiki/Blackout_(Elsberg_novel)"><b>Blackout</b> <span>Marc Elsberg</span></a>
-          <p><strong>Austria, 2012.</strong> Somebody switches off the power in Europe. A thriller in many languages.</p></li>
+        <!-- BOOK: START. To add one, copy from here ... -->
+        <li class="entry cyber">
+          <h3><a href="https://en.wikipedia.org/wiki/Blackout_(Elsberg_novel)">Blackout</a></h3>
+          <p class="meta">Marc Elsberg, Austria, 2012</p>
+          <p>Somebody switches off the power in Europe. A thriller in many languages.</p>
+        </li>
         <!-- ... to here. BOOK: END -->
-        <!-- BOOK: START. To add a book, copy from here ... -->
-        <li class="quantum"><a href="https://en.wikipedia.org/wiki/When_We_Cease_to_Understand_the_World"><b>When We Cease to Understand the World</b> <span>Benjamín Labatut</span></a>
-          <p><strong>Chile, 2020.</strong> Great discoveries and the people who could not sleep after them. Partly true, partly invented.</p></li>
+        <!-- BOOK: START. To add one, copy from here ... -->
+        <li class="entry quantum">
+          <h3><a href="https://en.wikipedia.org/wiki/When_We_Cease_to_Understand_the_World">When We Cease to Understand the World</a></h3>
+          <p class="meta">Benjamín Labatut, Chile, 2020</p>
+          <p>Great discoveries and the people who could not sleep after them. Partly true, partly invented.</p>
+        </li>
         <!-- ... to here. BOOK: END -->
-        <!-- BOOK: START. To add a book, copy from here ... -->
-        <li class="space"><a href="https://en.wikipedia.org/wiki/The_Three-Body_Problem_(novel)"><b>The Three-Body Problem</b> <span>Liu Cixin</span></a>
-          <p><strong>China, 2008.</strong> Somebody in space answers. Was it wise to call?</p></li>
+        <!-- BOOK: START. To add one, copy from here ... -->
+        <li class="entry space">
+          <h3><a href="https://en.wikipedia.org/wiki/The_Three-Body_Problem_(novel)">The Three-Body Problem</a></h3>
+          <p class="meta">Liu Cixin, China, 2008</p>
+          <p>Somebody in space answers. Was it wise to call?</p>
+        </li>
         <!-- ... to here. BOOK: END -->
-        <!-- BOOK: START. To add a book, copy from here ... -->
-        <li class="climate"><a href="https://en.wikipedia.org/wiki/Unbowed:_A_Memoir"><b>Unbowed</b> <span>Wangari Maathai</span></a>
-          <p><strong>Kenya, 2006.</strong> She began to plant trees. Then millions of people joined her. She tells it herself.</p></li>
+        <!-- BOOK: START. To add one, copy from here ... -->
+        <li class="entry climate">
+          <h3><a href="https://en.wikipedia.org/wiki/Unbowed:_A_Memoir">Unbowed</a></h3>
+          <p class="meta">Wangari Maathai, Kenya, 2006</p>
+          <p>She began to plant trees. Then millions of people joined her. She tells it herself.</p>
+        </li>
         <!-- ... to here. BOOK: END -->
       </ul>
     </section>
 
-    <section class="cinema" aria-labelledby="watch">
-      <img class="projector" src="images/night-projector.svg" alt="" width="560" height="260" loading="lazy">
+    <section class="paper shelf-part" aria-labelledby="watch">
       <h2 id="watch">Something to watch</h2>
       <p class="lead">Eight films, from Japan to Malawi.</p>
-      <ul class="film">
-        <!-- FILM: START. To add a film, copy from here ... -->
-        <li class="nuclear"><a href="https://en.wikipedia.org/wiki/Black_Rain_(1989_Japanese_film)"><span class="from">Japan, 1989</span> <b>Black Rain</b> <span class="plot">A family lives on after the bomb on Hiroshima. The war is over, but not for them.</span> <span class="see">About the film</span></a></li>
+      <ul class="shelf">
+        <!-- FILM: START. To add one, copy from here ... -->
+        <li class="entry nuclear">
+          <h3><a href="https://en.wikipedia.org/wiki/Black_Rain_(1989_Japanese_film)">Black Rain</a></h3>
+          <p class="meta">Japan, 1989</p>
+          <p>A family lives on after the bomb on Hiroshima. The war is over, but not for them.</p>
+        </li>
         <!-- ... to here. FILM: END -->
-        <!-- FILM: START. To add a film, copy from here ... -->
-        <li class="ai"><a href="https://www.youtube.com/watch?v=WXuK6gekU1Y"><span class="from">Seoul, 2016</span> <b>AlphaGo</b> <span class="plot">A computer plays against one of the best Go players in the world. Who will win?</span> <span class="see">Watch it free of charge</span></a></li>
+        <!-- FILM: START. To add one, copy from here ... -->
+        <li class="entry ai">
+          <h3><a href="https://www.youtube.com/watch?v=WXuK6gekU1Y">AlphaGo</a></h3>
+          <p class="meta">Seoul, 2016 (free of charge)</p>
+          <p>A computer plays against one of the best Go players in the world. Who will win?</p>
+        </li>
         <!-- ... to here. FILM: END -->
-        <!-- FILM: START. To add a film, copy from here ... -->
-        <li class="biology"><a href="https://en.wikipedia.org/wiki/Okja"><span class="from">South Korea, 2017</span> <b>Okja</b> <span class="plot">A girl in the mountains loves a very large pig. A company made it and wants it back.</span> <span class="see">About the film</span></a></li>
+        <!-- FILM: START. To add one, copy from here ... -->
+        <li class="entry biology">
+          <h3><a href="https://en.wikipedia.org/wiki/Okja">Okja</a></h3>
+          <p class="meta">South Korea, 2017</p>
+          <p>A girl in the mountains loves a very large pig. A company made it and wants it back.</p>
+        </li>
         <!-- ... to here. FILM: END -->
-        <!-- FILM: START. To add a film, copy from here ... -->
-        <li class="chemistry"><a href="https://en.wikipedia.org/wiki/From_Karkheh_to_Rhein"><span class="from">Iran and Germany, 1993</span> <b>From Karkheh to Rhein</b> <span class="plot">Chemical weapons have hurt a soldier from Iran. In Germany, doctors try to help him.</span> <span class="see">About the film</span></a></li>
+        <!-- FILM: START. To add one, copy from here ... -->
+        <li class="entry chemistry">
+          <h3><a href="https://en.wikipedia.org/wiki/From_Karkheh_to_Rhein">From Karkheh to Rhein</a></h3>
+          <p class="meta">Iran and Germany, 1993</p>
+          <p>Chemical weapons have hurt a soldier from Iran. In Germany, doctors try to help him.</p>
+        </li>
         <!-- ... to here. FILM: END -->
-        <!-- FILM: START. To add a film, copy from here ... -->
-        <li class="cyber"><a href="https://en.wikipedia.org/wiki/WarGames"><span class="from">United States, 1983</span> <b>WarGames</b> <span class="plot">A boy finds his way into a military computer. He thinks that it is a game.</span> <span class="see">About the film</span></a></li>
+        <!-- FILM: START. To add one, copy from here ... -->
+        <li class="entry cyber">
+          <h3><a href="https://en.wikipedia.org/wiki/WarGames">WarGames</a></h3>
+          <p class="meta">United States, 1983</p>
+          <p>A boy finds his way into a military computer. He thinks that it is a game.</p>
+        </li>
         <!-- ... to here. FILM: END -->
-        <!-- FILM: START. To add a film, copy from here ... -->
-        <li class="quantum"><a href="https://en.wikipedia.org/wiki/Nine_Days_in_One_Year"><span class="from">Soviet Union, 1962</span> <b>Nine Days in One Year</b> <span class="plot">Two physicists, one dangerous experiment and the question whether it was right.</span> <span class="see">About the film</span></a></li>
+        <!-- FILM: START. To add one, copy from here ... -->
+        <li class="entry quantum">
+          <h3><a href="https://en.wikipedia.org/wiki/Nine_Days_in_One_Year">Nine Days in One Year</a></h3>
+          <p class="meta">Soviet Union, 1962</p>
+          <p>Two physicists, one dangerous experiment and the question whether it was right.</p>
+        </li>
         <!-- ... to here. FILM: END -->
-        <!-- FILM: START. To add a film, copy from here ... -->
-        <li class="space"><a href="https://en.wikipedia.org/wiki/The_Wandering_Earth"><span class="from">China, 2019</span> <b>The Wandering Earth</b> <span class="plot">The Sun is dying. People from many countries try to move the whole planet.</span> <span class="see">About the film</span></a></li>
+        <!-- FILM: START. To add one, copy from here ... -->
+        <li class="entry space">
+          <h3><a href="https://en.wikipedia.org/wiki/The_Wandering_Earth">The Wandering Earth</a></h3>
+          <p class="meta">China, 2019</p>
+          <p>The Sun is dying. People from many countries try to move the whole planet.</p>
+        </li>
         <!-- ... to here. FILM: END -->
-        <!-- FILM: START. To add a film, copy from here ... -->
-        <li class="climate"><a href="https://en.wikipedia.org/wiki/The_Boy_Who_Harnessed_the_Wind"><span class="from">Malawi, 2019</span> <b>The Boy Who Harnessed the Wind</b> <span class="plot">There is no rain. A boy builds a wind turbine from old parts. A true story.</span> <span class="see">About the film</span></a></li>
+        <!-- FILM: START. To add one, copy from here ... -->
+        <li class="entry climate">
+          <h3><a href="https://en.wikipedia.org/wiki/The_Boy_Who_Harnessed_the_Wind">The Boy Who Harnessed the Wind</a></h3>
+          <p class="meta">Malawi, 2019</p>
+          <p>There is no rain. A boy builds a wind turbine from old parts. A true story.</p>
+        </li>
         <!-- ... to here. FILM: END -->
       </ul>
     </section>
 
-    <section class="waves" aria-labelledby="listen">
+    <section class="paper shelf-part" aria-labelledby="listen">
       <h2 id="listen">Something to listen to</h2>
-      <p class="lead">The night radio. All podcasts are in English.</p>
-      <div class="radio">
-        <ul class="stations">
-          <!-- PODCAST: START. To add a podcast, copy from here ... -->
-          <li class="nuclear"><a href="https://www.armscontrolwonk.com/"><b>Arms Control Wonk</b> <span>Experts explain the news about weapons and treaties.</span></a></li>
-          <!-- ... to here. PODCAST: END -->
-          <!-- PODCAST: START. To add a podcast, copy from here ... -->
-          <li class="ai"><a href="https://www.humanetech.com/podcast"><b>Your Undivided Attention</b> <span>What AI does with us, and what we can do about it.</span></a></li>
-          <!-- ... to here. PODCAST: END -->
-          <!-- PODCAST: START. To add a podcast, copy from here ... -->
-          <li class="biology"><a href="https://www.microbe.tv/twiv/"><b>This Week in Virology</b> <span>Scientists talk about viruses, week after week.</span></a></li>
-          <!-- ... to here. PODCAST: END -->
-          <!-- PODCAST: START. To add a podcast, copy from here ... -->
-          <li class="chemistry"><a href="https://www.chemistryworld.com/podcasts"><b>Chemistry World</b> <span>One short episode for each element, and many more.</span></a></li>
-          <!-- ... to here. PODCAST: END -->
-          <!-- PODCAST: START. To add a podcast, copy from here ... -->
-          <li class="cyber"><a href="https://darknetdiaries.com/"><b>Darknet Diaries</b> <span>True stories about hackers, spies and thieves.</span></a></li>
-          <!-- ... to here. PODCAST: END -->
-          <!-- PODCAST: START. To add a podcast, copy from here ... -->
-          <li class="quantum"><a href="https://www.newquantumera.com/"><b>The New Quantum Era</b> <span>Talks with people who build quantum computers.</span></a></li>
-          <!-- ... to here. PODCAST: END -->
-          <!-- PODCAST: START. To add a podcast, copy from here ... -->
-          <li class="space"><a href="https://spacewatch.global/space-cafe-podcast/"><b>The Space Cafe Podcast</b> <span>Conversations with people who work on space.</span></a></li>
-          <!-- ... to here. PODCAST: END -->
-          <!-- PODCAST: START. To add a podcast, copy from here ... -->
-          <li class="climate"><a href="https://www.outrageandoptimism.org/"><b>Outrage + Optimism</b> <span>One of the hosts led the climate talks of the UN.</span></a></li>
-          <!-- ... to here. PODCAST: END -->
-        </ul>
-        <span class="speaker" aria-hidden="true"></span>
-      </div>
+      <p class="lead">Eight podcasts, all in English.</p>
+      <ul class="shelf">
+        <!-- PODCAST: START. To add one, copy from here ... -->
+        <li class="entry nuclear">
+          <h3><a href="https://www.armscontrolwonk.com/">Arms Control Wonk</a></h3>
+          <p class="meta">Nuclear weapons</p>
+          <p>Experts explain the news about weapons and treaties.</p>
+        </li>
+        <!-- ... to here. PODCAST: END -->
+        <!-- PODCAST: START. To add one, copy from here ... -->
+        <li class="entry ai">
+          <h3><a href="https://www.humanetech.com/podcast">Your Undivided Attention</a></h3>
+          <p class="meta">AI</p>
+          <p>What AI does with us, and what we can do about it.</p>
+        </li>
+        <!-- ... to here. PODCAST: END -->
+        <!-- PODCAST: START. To add one, copy from here ... -->
+        <li class="entry biology">
+          <h3><a href="https://www.microbe.tv/twiv/">This Week in Virology</a></h3>
+          <p class="meta">Biology</p>
+          <p>Scientists talk about viruses, week after week.</p>
+        </li>
+        <!-- ... to here. PODCAST: END -->
+        <!-- PODCAST: START. To add one, copy from here ... -->
+        <li class="entry chemistry">
+          <h3><a href="https://www.chemistryworld.com/podcasts">Chemistry World</a></h3>
+          <p class="meta">Chemistry</p>
+          <p>One short episode for each element, and many more.</p>
+        </li>
+        <!-- ... to here. PODCAST: END -->
+        <!-- PODCAST: START. To add one, copy from here ... -->
+        <li class="entry cyber">
+          <h3><a href="https://darknetdiaries.com/">Darknet Diaries</a></h3>
+          <p class="meta">Cyber security</p>
+          <p>True stories about hackers, spies and thieves.</p>
+        </li>
+        <!-- ... to here. PODCAST: END -->
+        <!-- PODCAST: START. To add one, copy from here ... -->
+        <li class="entry quantum">
+          <h3><a href="https://www.newquantumera.com/">The New Quantum Era</a></h3>
+          <p class="meta">Quantum technology</p>
+          <p>Talks with people who build quantum computers.</p>
+        </li>
+        <!-- ... to here. PODCAST: END -->
+        <!-- PODCAST: START. To add one, copy from here ... -->
+        <li class="entry space">
+          <h3><a href="https://spacewatch.global/space-cafe-podcast/">The Space Cafe Podcast</a></h3>
+          <p class="meta">Space</p>
+          <p>Conversations with people who work on space.</p>
+        </li>
+        <!-- ... to here. PODCAST: END -->
+        <!-- PODCAST: START. To add one, copy from here ... -->
+        <li class="entry climate">
+          <h3><a href="https://www.outrageandoptimism.org/">Outrage + Optimism</a></h3>
+          <p class="meta">Climate</p>
+          <p>One of the hosts led the climate talks of the UN.</p>
+        </li>
+        <!-- ... to here. PODCAST: END -->
+      </ul>
     </section>
 
-    <section class="table" aria-labelledby="play">
+    <section class="night shelf-part" aria-labelledby="play">
       <h2 id="play">Something to play</h2>
       <p class="lead">Good for one evening, and good for a meeting of your group.</p>
-      <ul class="cards">
-        <!-- GAME: START. To add a game, copy from here ... -->
-        <li class="nuclear"><a href="https://ncase.me/trust/"><b>The Evolution of Trust</b> <span>When is it wise to trust the other side? It takes half an hour.</span></a></li>
+      <ul class="shelf">
+        <!-- GAME: START. To add one, copy from here ... -->
+        <li class="entry nuclear">
+          <h3><a href="https://ncase.me/trust/">The Evolution of Trust</a></h3>
+          <p class="meta">Nuclear weapons</p>
+          <p>When is it wise to trust the other side? It takes half an hour.</p>
+        </li>
         <!-- ... to here. GAME: END -->
-        <!-- GAME: START. To add a game, copy from here ... -->
-        <li class="ai"><a href="https://www.decisionproblem.com/paperclips/"><b>Universal Paperclips</b> <span>You are an AI. Your only goal: more paperclips. Careful, you will not stop.</span></a></li>
+        <!-- GAME: START. To add one, copy from here ... -->
+        <li class="entry ai">
+          <h3><a href="https://www.decisionproblem.com/paperclips/">Universal Paperclips</a></h3>
+          <p class="meta">AI</p>
+          <p>You are an AI. Your only goal: more paperclips. Careful, you will not stop.</p>
+        </li>
         <!-- ... to here. GAME: END -->
-        <!-- GAME: START. To add a game, copy from here ... -->
-        <li class="biology"><a href="https://fold.it/"><b>Foldit</b> <span>Solve puzzles with proteins and help real scientists. You have to install it first.</span></a></li>
+        <!-- GAME: START. To add one, copy from here ... -->
+        <li class="entry biology">
+          <h3><a href="https://fold.it/">Foldit</a></h3>
+          <p class="meta">Biology</p>
+          <p>Solve puzzles with proteins and help real scientists. You have to install it first.</p>
+        </li>
         <!-- ... to here. GAME: END -->
-        <!-- GAME: START. To add a game, copy from here ... -->
-        <li class="chemistry"><a href="https://phet.colorado.edu/en/simulations/build-a-molecule"><b>Build a Molecule</b> <span>Put atoms together. In many languages.</span></a></li>
+        <!-- GAME: START. To add one, copy from here ... -->
+        <li class="entry chemistry">
+          <h3><a href="https://phet.colorado.edu/en/simulations/build-a-molecule">Build a Molecule</a></h3>
+          <p class="meta">Chemistry</p>
+          <p>Put atoms together. In many languages.</p>
+        </li>
         <!-- ... to here. GAME: END -->
-        <!-- GAME: START. To add a game, copy from here ... -->
-        <li class="cyber"><a href="https://www.getbadnews.com/en"><b>Bad News</b> <span>You spread false news. Afterwards, you will recognise it faster.</span></a></li>
+        <!-- GAME: START. To add one, copy from here ... -->
+        <li class="entry cyber">
+          <h3><a href="https://www.getbadnews.com/en">Bad News</a></h3>
+          <p class="meta">Cyber security</p>
+          <p>You spread false news. Afterwards, you will recognise it faster.</p>
+        </li>
         <!-- ... to here. GAME: END -->
-        <!-- GAME: START. To add a game, copy from here ... -->
-        <li class="quantum"><a href="https://lab.quantumflytrap.com/"><b>Virtual Lab</b> <span>A table with lasers in your browser. You cannot break anything.</span></a></li>
+        <!-- GAME: START. To add one, copy from here ... -->
+        <li class="entry quantum">
+          <h3><a href="https://lab.quantumflytrap.com/">Virtual Lab</a></h3>
+          <p class="meta">Quantum technology</p>
+          <p>A table with lasers in your browser. You cannot break anything.</p>
+        </li>
         <!-- ... to here. GAME: END -->
-        <!-- GAME: START. To add a game, copy from here ... -->
-        <li class="space"><a href="https://satellitemap.space/"><b>Satellite Map</b> <span>See which satellites fly above your home at this moment.</span></a></li>
+        <!-- GAME: START. To add one, copy from here ... -->
+        <li class="entry space">
+          <h3><a href="https://satellitemap.space/">Satellite Map</a></h3>
+          <p class="meta">Space</p>
+          <p>See which satellites fly above your home at this moment.</p>
+        </li>
         <!-- ... to here. GAME: END -->
-        <!-- GAME: START. To add a game, copy from here ... -->
-        <li class="climate"><a href="https://en-roads.climateinteractive.org/"><b>En-ROADS</b> <span>Change energy, forests and prices. How warm will it be in 2100?</span></a></li>
+        <!-- GAME: START. To add one, copy from here ... -->
+        <li class="entry climate">
+          <h3><a href="https://en-roads.climateinteractive.org/">En-ROADS</a></h3>
+          <p class="meta">Climate</p>
+          <p>Change energy, forests and prices. How warm will it be in 2100?</p>
+        </li>
         <!-- ... to here. GAME: END -->
       </ul>
     </section>
 
-    <section class="rail" aria-labelledby="go">
-      <h2 id="go">Somewhere to go</h2>
-      <p class="lead">The night train stops here in 2027. It also crosses the sea.</p>
-      <!-- THE TRAIN. Each event is one carriage. -->
-      <ol class="train">
-        <!-- EVENT: START. To add an event, copy from here ...
-             data-until is the last day. After this day the event disappears by itself. -->
-        <li data-until="2027-03-25">
-          <h3>Glasgow</h3>
-          <div>
-            <p class="when"><time datetime="2027-03-24">24–25 March 2027</time></p>
-            <p><strong>The conference of the UK group.</strong> You can propose a talk or a poster until 31&nbsp;January.</p>
-            <p><a href="https://britishpugwash.org/call-for-presentations-10th-annual-student-and-young-pugwash-peace-and-technology-conference/">Propose a talk</a></p>
-          </div>
+    <section class="paper shelf-part" aria-labelledby="join">
+      <h2 id="join">Somebody to join</h2>
+      <p class="lead">Behind each name you find young people, a programme or a contest for students.</p>
+      <ul class="shelf">
+        <!-- ORGANISATION: START. To add one, copy from here ... -->
+        <li class="entry nuclear">
+          <h3><a href="https://ctbtyoungleaders.org/">CTBT Young Leaders</a></h3>
+          <p class="meta">Nuclear weapons</p>
+          <p>Young people for the ban on nuclear tests. A network of the test ban organisation in Vienna.</p>
         </li>
-        <!-- ... to here. EVENT: END -->
-        <!-- EVENT: START. To add an event, copy from here ...
-             data-until is the last day. After this day the event disappears by itself. -->
-        <li class="nuclear" data-until="2027-06-08" style="--letters:10">
-          <h3>Washington</h3>
-          <div>
-            <p class="when"><time datetime="2027-06-07">7–8 June 2027</time></p>
-            <p><strong>The Carnegie nuclear policy conference.</strong> Experts from around the world talk about nuclear weapons, AI and space. Registration opens in January.</p>
-            <p><a href="https://carnegieendowment.org/events/2026/10/2027-carnegie-international-nuclear-policy-conference">About the conference</a></p>
-          </div>
+        <!-- ... to here. ORGANISATION: END -->
+        <!-- ORGANISATION: START. To add one, copy from here ... -->
+        <li class="entry ai">
+          <h3><a href="https://www.stopkillerrobots.org/youth-and-killer-robots/">Stop Killer Robots Youth Network</a></h3>
+          <p class="meta">AI</p>
+          <p>Young people from more than 50 countries. They want a treaty on weapons that decide alone.</p>
         </li>
-        <!-- ... to here. EVENT: END -->
-        <!-- EVENT: START. To add an event, copy from here ...
-             data-until is the last day. After this day the event disappears by itself. -->
-        <li class="ai" data-until="2027-06-22">
-          <h3>Geneva</h3>
-          <div>
-            <p class="when"><time datetime="2027-06-21">21–22 June 2027</time></p>
-            <p><strong>The Geneva AI Summit.</strong> Switzerland is the host of this international summit on artificial intelligence.</p>
-            <p><a href="https://genevaaisummit.swiss/">Website of the summit</a></p>
-          </div>
+        <!-- ... to here. ORGANISATION: END -->
+        <!-- ORGANISATION: START. To add one, copy from here ... -->
+        <li class="entry biology">
+          <h3><a href="https://www.eeas.europa.eu/delegations/un-geneva/youth-biosecurity_en">Youth for Biosecurity</a></h3>
+          <p class="meta">Biology</p>
+          <p>A programme of the United Nations for young scientists.</p>
         </li>
-        <!-- ... to here. EVENT: END -->
-        <!-- EVENT: START. To add an event, copy from here ...
-             data-until is the last day. After this day the event disappears by itself. -->
-        <li class="nuclear" style="--letters:9">
-          <h3>Hiroshima</h3>
-          <div>
-            <p class="when">Look again in spring</p>
-            <p><strong>The Hiroshima-ICAN Academy.</strong> People up to 25 learn about nuclear weapons and listen to survivors. In 2026, applications were open until 10&nbsp;May.</p>
-            <p><a href="https://www.icanw.org/2026_hiroshima_ican_academy">The academy in 2026</a></p>
-          </div>
+        <!-- ... to here. ORGANISATION: END -->
+        <!-- ORGANISATION: START. To add one, copy from here ... -->
+        <li class="entry chemistry">
+          <h3><a href="https://iupac.org/tag/iycn/">International Younger Chemists Network</a></h3>
+          <p class="meta">Chemistry</p>
+          <p>Young chemists from all over the world.</p>
         </li>
-        <!-- ... to here. EVENT: END -->
-        <!-- EVENT: START. To add an event, copy from here ...
-             data-until is the last day. After this day the event disappears by itself. -->
-        <li>
-          <h3>Online</h3>
-          <div>
-            <p class="when">Every night</p>
-            <p><strong>A free course</strong> about weapons and treaties. 20 units, no registration, with support from the European Union.</p>
-            <p><a href="https://nonproliferation-elearning.eu/">Start the course</a></p>
-          </div>
+        <!-- ... to here. ORGANISATION: END -->
+        <!-- ORGANISATION: START. To add one, copy from here ... -->
+        <li class="entry cyber">
+          <h3><a href="https://www.gcsp.ch/cyber-912-strategy-challenge-geneva">Cyber 9/12 Strategy Challenge</a></h3>
+          <p class="meta">Cyber security</p>
+          <p>Teams of students solve an invented cyber crisis in Geneva.</p>
         </li>
-        <!-- ... to here. EVENT: END -->
-      </ol>
-    </section>
-
-    <section class="town" aria-labelledby="join">
-      <h2 id="join">A door to knock on</h2>
-      <p class="lead">Behind each door you find young people, a programme or a contest for students. One door for each subject.</p>
-      <!-- THE DOORS. The pictures are in the folder "images" and begin with "door". -->
-      <ul class="doors">
-        <!-- DOOR: START. To add an organisation, copy from here ... -->
-        <li class="nuclear"><img src="images/door-nuclear.svg" alt="" width="200" height="300" loading="lazy">
-          <div>
-            <h3>CTBT Young Leaders</h3>
-            <p class="sub">Nuclear weapons</p>
-            <p>Young people for the ban on nuclear tests. A network of the test ban organisation in Vienna.</p>
-            <p><a href="https://ctbtyoungleaders.org/">ctbtyoung<wbr>leaders.org</a></p>
-          </div></li>
-        <!-- ... to here. DOOR: END -->
-        <!-- DOOR: START. To add an organisation, copy from here ... -->
-        <li class="ai"><img src="images/door-ai.svg" alt="" width="200" height="300" loading="lazy">
-          <div>
-            <h3>Stop Killer Robots Youth Network</h3>
-            <p class="sub">AI</p>
-            <p>Young people from more than 50 countries. They want a treaty on weapons that decide alone.</p>
-            <p><a href="https://www.stopkillerrobots.org/youth-and-killer-robots/">stopkiller<wbr>robots.org</a></p>
-          </div></li>
-        <!-- ... to here. DOOR: END -->
-        <!-- DOOR: START. To add an organisation, copy from here ... -->
-        <li class="biology"><img src="images/door-biology.svg" alt="" width="200" height="300" loading="lazy">
-          <div>
-            <h3>Youth for Biosecurity</h3>
-            <p class="sub">Biology</p>
-            <p>A programme of the United Nations for young scientists.</p>
-            <p><a href="https://www.eeas.europa.eu/delegations/un-geneva/youth-biosecurity_en">eeas.europa.eu</a></p>
-          </div></li>
-        <!-- ... to here. DOOR: END -->
-        <!-- DOOR: START. To add an organisation, copy from here ... -->
-        <li class="chemistry"><img src="images/door-chemistry.svg" alt="" width="200" height="300" loading="lazy">
-          <div>
-            <h3>International Younger Chemists Network</h3>
-            <p class="sub">Chemistry</p>
-            <p>Young chemists from all over the world.</p>
-            <p><a href="https://iupac.org/tag/iycn/">iupac.org</a></p>
-          </div></li>
-        <!-- ... to here. DOOR: END -->
-        <!-- DOOR: START. To add an organisation, copy from here ... -->
-        <li class="cyber"><img src="images/door-cyber.svg" alt="" width="200" height="300" loading="lazy">
-          <div>
-            <h3>Cyber 9/12 Strategy Challenge</h3>
-            <p class="sub">Cyber security</p>
-            <p>Teams of students solve an invented cyber crisis in Geneva.</p>
-            <p><a href="https://www.gcsp.ch/cyber-912-strategy-challenge-geneva">gcsp.ch</a></p>
-          </div></li>
-        <!-- ... to here. DOOR: END -->
-        <!-- DOOR: START. To add an organisation, copy from here ... -->
-        <li class="quantum"><img src="images/door-quantum.svg" alt="" width="200" height="300" loading="lazy">
-          <div>
-            <h3>Open Quantum Institute</h3>
-            <p class="sub">Quantum technology</p>
-            <p>At CERN in Geneva. You can join as a friend of the institute.</p>
-            <p><a href="https://open-quantum-institute.cern/">open-quantum-<wbr>institute.cern</a></p>
-          </div></li>
-        <!-- ... to here. DOOR: END -->
-        <!-- DOOR: START. To add an organisation, copy from here ... -->
-        <li class="space"><img src="images/door-space.svg" alt="" width="200" height="300" loading="lazy">
-          <div>
-            <h3>Space Generation Advisory Council</h3>
-            <p class="sub">Space</p>
-            <p>Students and young professionals from 18 to 35 who care about space.</p>
-            <p><a href="https://spacegeneration.org/">space<wbr>generation.org</a></p>
-          </div></li>
-        <!-- ... to here. DOOR: END -->
-        <!-- DOOR: START. To add an organisation, copy from here ... -->
-        <li class="climate"><img src="images/door-climate.svg" alt="" width="200" height="300" loading="lazy">
-          <div>
-            <h3>YOUNGO</h3>
-            <p class="sub">Climate</p>
-            <p>Young people up to 35 at the climate conferences of the United Nations.</p>
-            <p><a href="https://unfccc.int/topics/action-for-climate-empowerment-children-and-youth/youth/youngo">unfccc.int</a></p>
-          </div></li>
-        <!-- ... to here. DOOR: END -->
+        <!-- ... to here. ORGANISATION: END -->
+        <!-- ORGANISATION: START. To add one, copy from here ... -->
+        <li class="entry quantum">
+          <h3><a href="https://open-quantum-institute.cern/">Open Quantum Institute</a></h3>
+          <p class="meta">Quantum technology</p>
+          <p>At CERN in Geneva. You can join as a friend of the institute.</p>
+        </li>
+        <!-- ... to here. ORGANISATION: END -->
+        <!-- ORGANISATION: START. To add one, copy from here ... -->
+        <li class="entry space">
+          <h3><a href="https://spacegeneration.org/">Space Generation Advisory Council</a></h3>
+          <p class="meta">Space</p>
+          <p>Students and young professionals from 18 to 35 who care about space.</p>
+        </li>
+        <!-- ... to here. ORGANISATION: END -->
+        <!-- ORGANISATION: START. To add one, copy from here ... -->
+        <li class="entry climate">
+          <h3><a href="https://unfccc.int/topics/action-for-climate-empowerment-children-and-youth/youth/youngo">YOUNGO</a></h3>
+          <p class="meta">Climate</p>
+          <p>Young people up to 35 at the climate conferences of the United Nations.</p>
+        </li>
+        <!-- ... to here. ORGANISATION: END -->
       </ul>
     </section>
 
-    <section class="cabinet" aria-labelledby="people">
+    <section class="night shelf-part" aria-labelledby="people">
       <h2 id="people">They stayed awake too</h2>
-      <p class="lead">Eight people who asked what science means for peace. Each of them left something on the shelf.</p>
-      <!-- THE SHELF. The pictures are in the folder "images" and begin with "thing". -->
-      <ul class="panes shelf">
-        <!-- PERSON: START. To add a person, copy from here ... -->
-        <li class="nuclear">
-          <h3>Joseph Rotblat</h3>
-          <p class="sub">Nuclear weapons</p>
-          <p><strong>1908–2005.</strong> He left the atomic bomb project for reasons of conscience. In 1995, he shared the Nobel Peace Prize with the Pugwash Conferences.</p>
-          <p class="links"><a href="https://www.nobelprize.org/prizes/peace/1995/rotblat/facts/">nobelprize.org</a></p>
-          <img class="thing" src="images/thing-suitcase.svg" alt="" width="240" height="170" loading="lazy">
+      <p class="lead">Eight people who asked what science means for peace.</p>
+      <ul class="shelf faces">
+        <!-- PERSON: START. To add one, copy from here ... -->
+        <li class="entry nuclear">
+          <img class="lamp-pic" src="images/thing-suitcase.svg" alt="" width="240" height="170" loading="lazy">
+          <h3><a href="https://www.nobelprize.org/prizes/peace/1995/rotblat/facts/">Joseph Rotblat</a></h3>
+          <p class="meta">1908–2005. Nuclear weapons</p>
+          <p>He left the atomic bomb project for reasons of conscience. In 1995, he shared the Nobel Peace Prize with the Pugwash Conferences.</p>
         </li>
         <!-- ... to here. PERSON: END -->
-        <!-- PERSON: START. To add a person, copy from here ... -->
-        <li class="ai">
-          <h3>Joseph Weizenbaum</h3>
-          <p class="sub">AI</p>
-          <p><strong>1923–2008.</strong> In 1966, his program ELIZA answered people in writing. Later he warned that some choices must stay human.</p>
-          <p class="links"><a href="https://www.weizenbaum-institut.de/en/institute/our-guiding-principles/about-joseph-weizenbaum/">weizenbaum-<wbr>institut.de</a></p>
-          <img class="thing" src="images/thing-typewriter.svg" alt="" width="240" height="170" loading="lazy">
+        <!-- PERSON: START. To add one, copy from here ... -->
+        <li class="entry ai">
+          <img class="lamp-pic" src="images/thing-typewriter.svg" alt="" width="240" height="170" loading="lazy">
+          <h3><a href="https://www.weizenbaum-institut.de/en/institute/our-guiding-principles/about-joseph-weizenbaum/">Joseph Weizenbaum</a></h3>
+          <p class="meta">1923–2008. AI</p>
+          <p>In 1966, his program ELIZA answered people in writing. Later he warned that some choices must stay human.</p>
         </li>
         <!-- ... to here. PERSON: END -->
-        <!-- PERSON: START. To add a person, copy from here ... -->
-        <li class="biology">
-          <h3>Matthew Meselson</h3>
-          <p class="sub">Biology</p>
-          <p><strong>Born 1930.</strong> He studied how DNA copies itself. In 1969, he helped to end the biological weapons programme of the United States.</p>
-          <p class="links"><a href="https://laskerfoundation.org/winners/public-policy-of-chemical-and-biological-weapons/">lasker<wbr>foundation.org</a></p>
-          <img class="thing" src="images/thing-dna.svg" alt="" width="240" height="170" loading="lazy">
+        <!-- PERSON: START. To add one, copy from here ... -->
+        <li class="entry biology">
+          <img class="lamp-pic" src="images/thing-dna.svg" alt="" width="240" height="170" loading="lazy">
+          <h3><a href="https://laskerfoundation.org/winners/public-policy-of-chemical-and-biological-weapons/">Matthew Meselson</a></h3>
+          <p class="meta">Born 1930. Biology</p>
+          <p>He studied how DNA copies itself. In 1969, he helped to end the biological weapons programme of the United States.</p>
         </li>
         <!-- ... to here. PERSON: END -->
-        <!-- PERSON: START. To add a person, copy from here ... -->
-        <li class="chemistry">
-          <h3>Dorothy Hodgkin</h3>
-          <p class="sub">Chemistry</p>
-          <p><strong>1910–1994.</strong> She found the structure of penicillin and received the Nobel Prize in Chemistry. Later she was president of the Pugwash Conferences.</p>
-          <p class="links"><a href="https://www.nobelprize.org/stories/women-who-changed-science/dorothy-hodgkin/">nobelprize.org</a></p>
-          <img class="thing" src="images/thing-crystal.svg" alt="" width="240" height="170" loading="lazy">
+        <!-- PERSON: START. To add one, copy from here ... -->
+        <li class="entry chemistry">
+          <img class="lamp-pic" src="images/thing-crystal.svg" alt="" width="240" height="170" loading="lazy">
+          <h3><a href="https://www.nobelprize.org/stories/women-who-changed-science/dorothy-hodgkin/">Dorothy Hodgkin</a></h3>
+          <p class="meta">1910–1994. Chemistry</p>
+          <p>She found the structure of penicillin and received the Nobel Prize in Chemistry. Later she was president of the Pugwash Conferences.</p>
         </li>
         <!-- ... to here. PERSON: END -->
-        <!-- PERSON: START. To add a person, copy from here ... -->
-        <li class="cyber">
-          <h3>Martin Hellman</h3>
-          <p class="sub">Cyber security</p>
-          <p><strong>Born 1945.</strong> He helped to invent the keys that protect our messages. Today he works on the risk of nuclear war.</p>
-          <p class="links"><a href="https://profiles.stanford.edu/martin-hellman">stanford.edu</a></p>
-          <img class="thing" src="images/thing-keys.svg" alt="" width="240" height="170" loading="lazy">
+        <!-- PERSON: START. To add one, copy from here ... -->
+        <li class="entry cyber">
+          <img class="lamp-pic" src="images/thing-keys.svg" alt="" width="240" height="170" loading="lazy">
+          <h3><a href="https://profiles.stanford.edu/martin-hellman">Martin Hellman</a></h3>
+          <p class="meta">Born 1945. Cyber security</p>
+          <p>He helped to invent the keys that protect our messages. Today he works on the risk of nuclear war.</p>
         </li>
         <!-- ... to here. PERSON: END -->
-        <!-- PERSON: START. To add a person, copy from here ... -->
-        <li class="quantum">
-          <h3>Hideki Yukawa</h3>
-          <p class="sub">Quantum technology</p>
-          <p><strong>1907–1981.</strong> He was the first person from Japan with a Nobel Prize. He signed the manifesto of 1955. In 1957, he was one of the 22 people in Pugwash.</p>
-          <p class="links"><a href="https://www.hiroshimapeacemedia.jp/?p=27553">hiroshima<wbr>peacemedia.jp</a></p>
-          <img class="thing" src="images/thing-letter.svg" alt="" width="240" height="170" loading="lazy">
+        <!-- PERSON: START. To add one, copy from here ... -->
+        <li class="entry quantum">
+          <img class="lamp-pic" src="images/thing-letter.svg" alt="" width="240" height="170" loading="lazy">
+          <h3><a href="https://www.hiroshimapeacemedia.jp/?p=27553">Hideki Yukawa</a></h3>
+          <p class="meta">1907–1981. Quantum technology</p>
+          <p>He was the first person from Japan with a Nobel Prize. He signed the manifesto of 1955. In 1957, he was one of the 22 people in Pugwash.</p>
         </li>
         <!-- ... to here. PERSON: END -->
-        <!-- PERSON: START. To add a person, copy from here ... -->
-        <li class="space">
-          <h3>Eilene Galloway</h3>
-          <p class="sub">Space</p>
-          <p><strong>1906–2009.</strong> She helped to write the law that founded NASA. Then she worked for peaceful space at the United Nations.</p>
-          <p class="links"><a href="https://www.iafastro.org/media/archives/interviews/eilene-galloway.html">iafastro.org</a></p>
-          <img class="thing" src="images/thing-planets.svg" alt="" width="240" height="170" loading="lazy">
+        <!-- PERSON: START. To add one, copy from here ... -->
+        <li class="entry space">
+          <img class="lamp-pic" src="images/thing-planets.svg" alt="" width="240" height="170" loading="lazy">
+          <h3><a href="https://www.iafastro.org/media/archives/interviews/eilene-galloway.html">Eilene Galloway</a></h3>
+          <p class="meta">1906–2009. Space</p>
+          <p>She helped to write the law that founded NASA. Then she worked for peaceful space at the United Nations.</p>
         </li>
         <!-- ... to here. PERSON: END -->
-        <!-- PERSON: START. To add a person, copy from here ... -->
-        <li class="climate">
-          <h3>Wangari Maathai</h3>
-          <p class="sub">Climate</p>
-          <p><strong>1940–2011.</strong> Her movement planted over thirty million trees. She was the first African woman to receive the Nobel Peace Prize.</p>
-          <p class="links"><a href="https://www.nobelprize.org/prizes/peace/2004/maathai/facts/">nobelprize.org</a></p>
-          <img class="thing" src="images/thing-tree.svg" alt="" width="240" height="170" loading="lazy">
+        <!-- PERSON: START. To add one, copy from here ... -->
+        <li class="entry climate">
+          <img class="lamp-pic" src="images/thing-tree.svg" alt="" width="240" height="170" loading="lazy">
+          <h3><a href="https://www.nobelprize.org/prizes/peace/2004/maathai/facts/">Wangari Maathai</a></h3>
+          <p class="meta">1940–2011. Climate</p>
+          <p>Her movement planted over thirty million trees. She was the first African woman to receive the Nobel Peace Prize.</p>
         </li>
         <!-- ... to here. PERSON: END -->
       </ul>
     </section>
-    <!-- the chosen light: it appears below the first screen -->
-    <p class="yours" role="status"></p>
   </main>
 
-  <footer>
-    <div class="sky">
-      <svg class="hills" aria-hidden="true" viewBox="0 0 1440 90"><path class="h1" d="M0 90V66C70 52 150 50 240 60S400 74 520 62 720 34 840 42 1010 66 1110 50 1300 16 1440 26V90z"/><path class="h2" d="M430 90C520 82 610 82 700 76S880 62 980 66 1150 58 1230 48 1370 40 1440 44V90z"/></svg>
-      <p class="still"><span class="hide">Sleep well</span><span aria-hidden="true">Sl<i style="--n:0">e</i><i style="--n:1">e</i>p w<i style="--n:2">e</i>ll</span></p>
+  <footer class="foot">
+    <div class="cols">
+      <p class="who"><svg class="sign" viewBox="0 0 3 3" aria-hidden="true"><path class="f" d="M0 0h3v3H0z"/><path class="w" d="M1 1h1v1H1z"/></svg><strong>Young Pugwash</strong><span>All Student and Young Pugwash groups together, since 1979.</span></p>
+      <ul aria-label="Pages">
+        <li><a href="groups.html">Find your group</a></li>
+        <li><a href="groups.html#start">Start a group</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="nights.html">Stories</a></li>
+        <li><a href="library.html">Library</a></li>
+      </ul>
+      <ul aria-label="More pages">
+        <li><a href="history.html">History</a></li>
+        <li><a href="about.html">Who we are</a></li>
+        <li><a href="about.html#rules">Our four rules</a></li>
+        <li><a href="about.html#questions">Questions</a></li>
+        <li><a href="about.html#files">Logo and files</a></li>
+      </ul>
+      <ul aria-label="Contact">
+        <li><a href="mailto:office@isyp.org?subject=A%20message%20from%20the%20website&amp;body=Hello%2C%0D%0A%0D%0A%0D%0A%0D%0AThank%20you">office@isyp.org</a></li>
+        <li><a href="https://www.linkedin.com/company/international-student-young-pugwash/">LinkedIn</a></li>
+        <li><a href="https://isyp.us20.list-manage.com/subscribe?u=d5bfb462e36d864f430ac2cf4&amp;id=28a3168f47">Newsletter of ISYP</a></li>
+      </ul>
     </div>
-    <div class="foot">
-      <p><strong>Is a book, a film or an event from your country missing?</strong> <a href="index.html#groups">Tell the group near you</a>.</p>
+    <div class="small">
+      <p><strong>Is a book, a film or a game from your country missing?</strong> <a href="mailto:office@isyp.org?subject=The%20library&amp;body=Hello%2C%0D%0A%0D%0APlease%20add%3A%20%0D%0ALink%3A%20%0D%0AWhy%20I%20like%20it%3A%20%0D%0A%0D%0AThank%20you">Tell us</a>. We checked all links on 26&nbsp;December&nbsp;2026.</p>
       <p>These links are a start. They do not mean that we agree with everything, or that these organisations work with us.</p>
-      <p>We checked all links on 26&nbsp;December&nbsp;2026. This page uses no cookies and no trackers. Idea and website by <a href="https://www.linkedin.com/in/joelchristoph">Joel Naoki Christoph</a>.</p>
+      <p>This website uses no cookies and no trackers. GitHub hosts it and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">stores the IP address of every visitor for security</a>. Idea and website by <a href="https://www.linkedin.com/in/joelchristoph">Joel Naoki Christoph</a>.</p>
     </div>
   </footer>
-  <script src="light.js" defer></script>
+  <script src="site.js" defer></script>
 </body>
 </html>
