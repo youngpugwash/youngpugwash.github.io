@@ -1,4 +1,4 @@
-/* The page "Eight true nights". It uses the colours and typefaces of style.css.
+/* The two pages with stories: nights.html and older.html. They use the colours and typefaces of style.css.
    Each story is one landscape: sky, picture, ground. The light shows what the people could not see. */
 .nights { background: #1B2766; color: var(--cream); }
 .nights h1, .nights h2, .nights h3 { color: var(--cream); }
@@ -17,8 +17,8 @@
 .hours span { display: block; margin-top: .25rem; font-size: 1rem; line-height: 1.2; }
 .hours a:hover { background: #3A4391; }
 .hours a:hover span { text-decoration: underline; text-decoration-thickness: 2px; }
-body:has(#climate [open]) .hours .climate a, body:has(#chemistry [open]) .hours .chemistry a, body:has(#cyber [open]) .hours .cyber a, body:has(#nuclear [open]) .hours .nuclear a,
-body:has(#space [open]) .hours .space a, body:has(#ai [open]) .hours .ai a, body:has(#quantum [open]) .hours .quantum a, body:has(#biology [open]) .hours .biology a { background: var(--c); color: #17163F; }
+body:has(#climate [open]) .hours:not(.ago) .climate a, body:has(#chemistry [open]) .hours:not(.ago) .chemistry a, body:has(#cyber [open]) .hours:not(.ago) .cyber a, body:has(#nuclear [open]) .hours:not(.ago) .nuclear a,
+body:has(#space [open]) .hours:not(.ago) .space a, body:has(#ai [open]) .hours:not(.ago) .ai a, body:has(#quantum [open]) .hours:not(.ago) .quantum a, body:has(#biology [open]) .hours:not(.ago) .biology a { background: var(--c); color: #17163F; }
 
 @media (min-width: 36rem) { .hours { grid-template-columns: repeat(auto-fit, minmax(max(7rem, 21%), 1fr)); } }   /* two, four or eight in a row: no empty window */
 
@@ -35,9 +35,13 @@ html:has(.nights):focus-within { scroll-behavior: auto; }   /* no flight over th
 .pic { display: block; width: calc(100% + 2 * var(--side)); height: var(--pic); margin: .6rem calc(-1 * var(--side)) -1px; }
 .ground { position: relative; margin-top: -1px; padding: 1.6rem var(--side) clamp(4rem, 8vw, 6.5rem); background: linear-gradient(var(--g) 30%, var(--g2)); }
 .ground h3 { max-width: 15em; font-size: clamp(2.7rem, 1.7rem + 4vw, 5.2rem); font-feature-settings: "ss01"; }
-.quantum .ground { background: linear-gradient(var(--g) min(46%, 22rem), var(--g2)); }
-.biology .air { color: #17163F; }
-.biology .air :is(h2, h2 span) { color: #17163F; }
+.old.quantum .ground { background: linear-gradient(var(--g) min(46%, 22rem), var(--g2)); }
+:is(.old.biology, .new.cyber, .new.climate, .new.chemistry, .new.biology) .air, :is(.old.biology, .new.cyber, .new.climate, .new.chemistry, .new.biology) .air :is(h2, h2 span) { color: #17163F; }   /* by day the text is dark */
+.new .ground { background: linear-gradient(var(--g) min(56%, 24rem), var(--g2)); }
+
+/* two windows for the answer. Then the switch is only there to turn the light off. */
+.ground .two { margin-top: 1.7rem; }
+.asks details:not([open]) { display: none; }
 
 /* the switch and the lit window */
 summary { --ring: var(--cream); display: inline-block; margin-top: 1.6rem; padding: 1rem 1.6rem; background: var(--lamp); color: #17163F; font-weight: 700; line-height: 1.25; cursor: pointer; list-style: none; }
@@ -75,32 +79,58 @@ summary span + span, [open] > summary span:first-child { display: none; }
 .dot { transition: opacity .6s; } .tale:has([open]) .dot { opacity: 0; }
 .plane { fill: #F3E9F2; } .glass { fill: #7C6A9C; } .red { fill: #FF7A6B; } .beam { fill: #FFF4DC; opacity: .22; }
 .disc { fill: #FFF0C2; }
-.quantum .shine { stroke: #FFE7B0; opacity: .85; }
-.grass { fill: #4E7F63; } .house { fill: #E9DDE6; } .quantum .w { fill: #4A2038; } .bird { fill: none; stroke: #17163F; stroke-width: 3; stroke-linecap: round; }
+.old.quantum .shine { stroke: #FFE7B0; opacity: .85; }
+.grass { fill: #4E7F63; } .house { fill: #E9DDE6; } .old.quantum .w { fill: #4A2038; } .bird { fill: none; stroke: #17163F; stroke-width: 3; stroke-linecap: round; }
 .biology .w { fill: #6E6A9C; } .biology.tale:has([open]) .w { fill: #FFF1CC; }
-.climate .w { fill: #3A3470; }
+.old.climate .w { fill: #3A3470; }
+.new.climate .w { fill: #2B2A5E; } .wm { fill: #FFC75A; } .tale:has([open]) .wm { fill: #8E99C4; }
 
 /* the morning */
-.biology .ground { padding-bottom: 15rem; background: linear-gradient(to top, #FFD9B0, #F2A79A 4rem, #A9719A 8rem, #54407E 12rem, var(--g) 16rem); }
+.old.biology .ground { padding-bottom: 15rem; background: linear-gradient(to top, #FFD9B0, #F2A79A 4rem, #A9719A 8rem, #54407E 12rem, var(--g) 16rem); }
 .end { position: relative; padding-top: 2rem; background: linear-gradient(#FFD9B0, #FFE9CB); color: #17163F; }
 .end h2 { font-size: min(clamp(3.4rem, 1.6rem + 7vw, 8rem), 17vw); color: #17163F; }
 .end .go { --ring: #17163F; margin-top: 1.8rem; background: #17163F; color: var(--cream); }
 .end .go:hover { background: #3B3586; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 1.8rem; margin-top: 1.8rem; }
+.acts .go { margin-top: 0; }
+.acts button { border: 0; border-radius: 0; font: inherit; font-weight: 700; line-height: 1.25; cursor: pointer; }
+.acts [hidden] { display: none; }
+
+/* your decisions: the same eight windows, now with the answers */
+.decisions[hidden] { display: none; }
+.decisions .friend { margin-top: 2.4rem; }
+.mine .on a { background: var(--c); color: #17163F; }
+.mine .apart a { box-shadow: inset 0 0 0 4px #FFF4DC, inset 0 0 0 7px #17163F; }
+.mine li:not(.on) a { color: #B9B5EC; }
+.copied { margin-top: 1rem; font-weight: 600; } .copied input { width: min(100%, 34rem); padding: .6rem .7rem; border: 0; background: #FFF4DC; color: #17163F; font: inherit; font-weight: 400; }
+.turn { max-width: 34em; margin-top: 1.4rem; padding: .9rem 1.1rem; background: var(--lamp); color: #17163F; font-weight: 600; } .turn a { --ring: #17163F; }
 .end img { display: block; width: min(24rem, 88%); height: auto; margin: 2.6rem 0 calc(-1 * clamp(4.5rem, 9vw, 8.5rem) - 2px); }
 .nights footer { min-height: 0; padding: 0; }
 .nights .foot { --foot: #6F86BE, #4A70B2 1.5rem, #23498A 8rem, #1A3A72 16rem; padding-top: 3.4rem; }
 .nights .foot::before { content: none; }
 
+/* the end of the new stories: it is night again, and the older nights begin */
+.older .decisions { background: #FFD9B0; }
+body:not(.older) .end { padding-top: 3.4rem; background: #14133B; color: var(--cream); }
+body:not(.older) .end h2 { color: #C9C5FF; }
+.hours.ago { box-shadow: 0 7px 0 #4F4992; }
+.hours.ago a:hover { background: var(--c); color: #17163F; }
+body:not(.older) .end .go { --ring: var(--cream); background: var(--lamp); color: #17163F; }
+body:not(.older) .end .go:hover { background: var(--cream); }
+body:not(.older) .aloud { padding-top: 1rem; background: linear-gradient(#14133B, #2B2A66 38%, #4C4F92 62%, #6F86BE); }
+
 @media (min-width: 60rem) {
   .nights nav .home { flex-basis: auto; margin-right: auto; }
   .intro { padding-top: 2.4rem; padding-bottom: 5rem; }
-  .nights h1 { font-size: min((100vw - 2 * var(--side)) / 6.6, 16rem); }
+  .nights h1 { font-size: min((100vw - 2 * var(--side)) / 7.35, 16rem); }
+  .older h1 { font-size: min((100vw - 2 * var(--side)) / 7.1, 16rem); }
   .hours { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   .hours b { font-size: min(2.6rem, 3.3vw); }
   .hours a { padding: 1rem .9rem 1.1rem; }
   .tale { --pic: calc(100vw * .35); }
   .air { min-height: calc(var(--pic) + 17rem); padding-bottom: calc(var(--pic) * .44); background: linear-gradient(to top, var(--l) calc(var(--pic) * .1), var(--m) calc(var(--pic) * .72), var(--t) calc(var(--pic) + 14rem)); }
-  :is(.climate, .quantum) .air { padding-bottom: calc(var(--pic) * .56); background: linear-gradient(to top, var(--l) calc(var(--pic) * .1), var(--m) calc(var(--pic) * .56), var(--t) calc(var(--pic) + 14rem)); }   /* a bright horizon: more space below the text */
+  :is(.old.climate, .old.quantum, .new:not(.ai, .space)) .air { padding-bottom: calc(var(--pic) * .56); background: linear-gradient(to top, var(--l) calc(var(--pic) * .1), var(--m) calc(var(--pic) * .56), var(--t) calc(var(--pic) + 14rem)); }   /* a bright horizon: more space below the text */
+  .new.biology .air { padding-bottom: calc(var(--pic) * .64); }
   .air > :not(.pic) { position: relative; z-index: 1; }
   .known { max-width: 25em; }
   .pic { position: absolute; left: 0; bottom: 0; width: 100%; margin: 0 0 -1px; }
@@ -108,8 +138,8 @@ summary span + span, [open] > summary span:first-child { display: none; }
   .ground h3 { max-width: 18em; }
   .pane { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; max-width: none; margin-top: 2.2rem; padding: 2.8rem 2.8rem 3rem; border-width: 14px; }
   .pane div p:first-child { margin-top: 0; }
-  .biology .ground { padding-bottom: 19rem; }
-  .end { display: grid; grid-template-columns: minmax(0, 1fr) 28rem; gap: 2.4rem 4rem; }
+  .old.biology .ground { padding-bottom: 19rem; }
+  .aloud { display: grid; grid-template-columns: minmax(0, 1fr) 28rem; gap: 1rem 4rem; }
   .end h2 { grid-column: 1 / -1; }
   .end img { width: 100%; align-self: end; margin-top: -4rem; }
 }
@@ -117,7 +147,7 @@ summary span + span, [open] > summary span:first-child { display: none; }
 @media print {      /* four pages: a handout for a lecture or a meeting */
   .nights, .top, .air, .ground, .end, .nights .foot { background: none !important; color: #17163F; }
   .nights :is(h1, h2, h3, h2 span, .home) { color: #17163F !important; }
-  .nights nav, .hours, .pic, summary, .end .go, .end img { display: none !important; }
+  .nights nav, .hours, .before, .decisions, .two, .turn, .pic, summary, .acts, .end img { display: none !important; }
   .nights h1 { font-size: 36pt; } .intro { padding: 0 0 .2cm; }
   .tale { break-inside: avoid; padding-top: .75cm; }
   .tale h2 time { display: inline; font-size: 28pt; } .tale h2 span { display: inline; margin-left: .2cm; font-size: 17pt; }

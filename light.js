@@ -14,6 +14,23 @@
   });
   if (home && !$('.events article:not(.over)')) $('.events h2').textContent = 'Last event';
 
+  // the menu comes back when a visitor scrolls up
+  const menu = $('nav');
+  if (menu && 'inert' in menu) {
+    const bar = document.createElement('div'), top = document.createElement('a'), icon = new Image();
+    icon.src = 'images/icon.svg'; icon.alt = home ? 'To the top' : 'Young Pugwash Europe'; icon.width = icon.height = 30;
+    top.className = 'top-link'; top.href = home ? '#' : 'index.html'; top.append(icon);
+    bar.className = 'bar'; bar.setAttribute('role', 'navigation'); bar.setAttribute('aria-label', 'Menu, again'); bar.inert = true;
+    bar.append(top, ...[...menu.querySelectorAll('a:not(.home)')].map(a => a.cloneNode(true)));
+    document.body.append(bar);
+    let last = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY, on = y > innerHeight && (y < last - 3 || (y < last + 3 && !bar.inert));
+      if (on === bar.inert) { bar.inert = !on; bar.classList.toggle('on', on); }
+      if (Math.abs(y - last) > 3) last = y;
+    }, { passive: true });
+  }
+
   // tonight's story: a different one every day. On the date of a story, the page shows this story.
   const cards = all('.tonight .card'), two = n => String(n).padStart(2, '0'), date = two(now.getMonth() + 1) + '-' + two(now.getDate());
   const today = cards.find(c => c.dataset.day === date) || cards[Math.floor((now - now.getTimezoneOffset() * 6e4) / 864e5) % cards.length];
@@ -27,7 +44,7 @@
   ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(e => addEventListener(e, () => { moved = true; }, { once: true, passive: true }));
   if (location.hash.length > 1 && document.fonts) document.fonts.ready.then(() => {
     const place = document.getElementById(location.hash.slice(1));
-    if (place && !moved) place.scrollIntoView({ behavior: 'instant' });
+    if (place && !moved) place.scrollIntoView({ behavior: 'instant' });   // nights.js then shows the answer
   });
   // on the page of the stories: print all answers
   addEventListener('beforeprint', () => all('.tale details').forEach(d => { d.open = true; }));
@@ -36,7 +53,7 @@
     const light = lights.find(l => l.checked), on = light && light.id !== 'all', say = on ? light.value : '', many = /s$/.test(say);
     texts.forEach((e, i) => { e.textContent = first[i]; });
     yours.textContent = '';
-    show(on ? cards.find(c => c.classList.contains(light.id)) : today, on ? 'A true night about ' + say : 'Tonight’s story');
+    show(on ? cards.find(c => c.matches('.new.' + light.id)) || cards.find(c => c.matches('.' + light.id)) : today, on ? 'A true story about ' + say : 'Tonight’s story');
     if (asks) { asks.textContent = on ? 'All lights on' : question; if (on) ask.setAttribute('role', 'button'); else ask.removeAttribute('role'); }
     if (on) {
       if (home) {
@@ -81,7 +98,19 @@
     // the second link in the first screen: to the eight windows, or back to all lights
     ask.addEventListener('click', e => { if (ask.getAttribute('role')) { e.preventDefault(); choose('all'); } });
     ask.addEventListener('keydown', e => { if (e.key === ' ' && ask.getAttribute('role')) { e.preventDefault(); choose('all'); } });
-    country.addEventListener('input', () => { country.style.setProperty('--n', Math.max(12, country.value.length)); follow(); });
+    const words = s => ' ' + s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}]+/gu, ' ').trim() + ' ';
+    country.addEventListener('input', () => {
+      country.style.setProperty('--n', Math.max(12, country.value.length)); follow();
+      // is there a group already? Then show the way to its window
+      const typed = words(country.value), group = all('[data-near]').find(li => li.dataset.near.split(',').some(w => typed.includes(words(w)))), near = $('.start .near');
+      $('.start').classList.toggle('known', !!group);
+      if (!group) near.textContent = '';
+      else if (near.dataset.group !== group.id || !near.textContent) {
+        const b = document.createElement('strong'), a = document.createElement('a');
+        b.textContent = 'There is already a light. '; a.href = '#' + group.id; a.textContent = 'Go to ' + group.querySelector('h3').textContent;
+        near.dataset.group = group.id; near.replaceChildren(b, a);
+      }
+    });
     // late at night the page asks a little more personally
     const h = now.getHours();
     if (h > 21 || h < 5) question = asks.textContent = ask.dataset.all = 'It is ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '. What keeps you awake?';
