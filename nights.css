@@ -37,6 +37,7 @@ html:has(.nights):focus-within { scroll-behavior: auto; }   /* no flight over th
 .pane { max-width: 74rem; margin-top: 1.2rem; padding: 1.7rem 1.4rem 1.8rem; background: var(--lamp); color: #0B1230; }
 .short { font: 500 clamp(1.9rem, 1.4rem + 2vw, 3.1rem)/1.1 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
 .pane div { max-width: 38rem; } .pane div p { margin-top: .9rem; } .pane .src { color: #0B1230; }
+.pane div .talk { margin-top: 1.2rem; font: 500 1.4rem/1.28 var(--serif); letter-spacing: -.012em; text-wrap: balance; } .pane .talk b { font-size: 1rem; }
 
 /* the drawing */
 .pic path, .pic rect, .pic circle, .pic ellipse { transition: fill .7s, opacity .9s; }
@@ -112,5 +113,5 @@ html:has(.nights):focus-within { scroll-behavior: auto; }   /* no flight over th
   .tale h2 time { display: inline; font-size: 24pt; } .tale h2 span { display: inline; margin-left: .2cm; font-size: 15pt; } .when { margin-top: 0; }
   .known, .when, .pane div p { max-width: none; font-size: 10.5pt; line-height: 1.4; } .known { margin-top: .15cm; }
   .ground { padding-top: .25cm; } .ground h3 { max-width: none; font-size: 14pt; }
-  .pane { display: block; margin: .1cm 0 0; padding: 0; background: none; } .short { font-size: 12.5pt; } .pane div { max-width: none; } .pane div p { margin-top: .15cm; }
+  .pane { display: block; margin: .1cm 0 0; padding: 0; background: none; } .short { font-size: 12.5pt; } .pane div { max-width: none; } .pane div p { margin-top: .15cm; } .pane div .talk { font-size: 11.5pt; }
 }

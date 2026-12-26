@@ -66,7 +66,7 @@
   }
   if ($('.dial, .now[data-zone]')) { tick(); setInterval(tick, 15000); }
 
-  // eight subjects: each one has its own address, for example ?space
+  // eight topics: each one has its own address, for example ?space
   const lights = all('input[name="light"]'), board = $('.board'), shelf = $('.library');
   function pick(id) { const l = lights.find(x => x.id === id); if (l) { l.checked = true; follow(); } return l; }
   function follow() {

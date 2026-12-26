@@ -31,7 +31,7 @@
     c.font = '500 ' + day.s + 'px ' + SERIF; c.fillText(day.L.join(' '), m, y); y += 56 * u; space(c, '0px');
     c.font = '600 ' + 38 * u + 'px ' + SANS; c.fillText($('#where').value, m, y, W - 2 * m); y += 50 * u;
     c.font = '400 ' + 30 * u + 'px ' + SANS; c.fillStyle = '#BAC7E8'; c.fillText($('#note').value, m, y, W - 2 * m);
-    c.font = '600 ' + 28 * u + 'px ' + SANS; c.fillStyle = '#FFF'; c.fillText('youngpugwash.github.io', m, H - m * .72);
+    c.font = '600 ' + 28 * u + 'px ' + SANS; c.fillStyle = '#FFF'; c.fillText('youngpugwash.org', m, H - m * .72);
     canvas.setAttribute('aria-label', 'Your poster: ' + [$('#ask'), $('#day'), $('#where'), $('#note')].map(e => e.value).join('. '));
   }
   const LOOK = { colour: ['#2344A8', '#FFF', '#0B1230'], night: ['#2344A8', '#FFF', '#FFF'], black: ['#000', '', '#000'] };

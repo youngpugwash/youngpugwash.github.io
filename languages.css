@@ -29,6 +29,7 @@
 :root:lang(tr) .top { --big: clamp(2.1rem, 1rem + 4.05vw, 5rem); }
 :root:lang(fa) .top { --big: clamp(2.1rem, 1rem + 4.3vw, 5rem); }
 :root:lang(uk) .top { --big: clamp(2.1rem, 1rem + 4.8vw, 5.2rem); }
+@media (min-width: 62rem) { :root:lang(uk) .top { --big: min(4.85rem, (100vw - 2.5rem) / 15.8); } :root:lang(uk) .top h1 span { max-width: none; } }
 @media (min-width: 62rem) { :root:is(:lang(de), :lang(ja), :lang(es), :lang(pt), :lang(hr), :lang(tr), :lang(uk), :lang(fa), :lang(ar), :lang(he), :lang(hi), :lang(ur), :lang(zh)) .top { --lines: 2; } }
 
 /* Japanese, Korean, Chinese */

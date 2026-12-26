@@ -1,6 +1,6 @@
 # Young Pugwash: the website
 
-https://youngpugwash.github.io
+https://youngpugwash.org
 
 This folder is the whole website. It has no database and no build step. If you can change a text, you can change this website.
 
@@ -21,9 +21,10 @@ Did something go wrong? Click "History" above the file. Every old version is the
 | a group, or add a group | `groups.html`, then the map and the list in `index.html` |
 | an event | `events.html`, and `index.html` for our own dates |
 | a book, a film, a podcast, a game | `library.html` |
+| the eight open questions | `topics.html` |
 | a case | `nights.html` (recent) and `older.html` |
 | the history | `history.html` |
-| the rules, the questions, the files | `about.html` |
+| our results, the rules, the questions, the files | `about.html` |
 | a language | for example `de.html` |
 | colours and typefaces | the first lines of `style.css` |
 
@@ -46,7 +47,7 @@ An event has `data-until="2027-03-25"`. After this day it disappears by itself. 
 1. Short sentences and simple words. Many readers learn English.
 2. Every fact needs a source that a reader can open.
 3. No names and no faces without a yes from the person.
-4. We stay neutral between countries.
+4. We stay neutral between countries. In `topics.html`, both sides must be able to say: yes, this is our position.
 
 ## Languages
 

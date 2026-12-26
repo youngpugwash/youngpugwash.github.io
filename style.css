@@ -93,6 +93,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
   .bar { gap: .2rem 1rem; padding-block: .9rem .4rem; }
   .bar nav { order: 3; flex-basis: 100%; justify-content: space-between; gap: 0 .35rem; }
   .bar nav a { font-size: clamp(.84rem, 4.1vw, 1rem); }
+  @media (max-width: 34rem) { .bar nav a.less:not([aria-current]) { display: none; } }   /* the history is in the footer too */
   .brand { font-size: 1.3rem; } .brand .sign { font-size: 2.1rem; }
 }
 .tongue { position: relative; z-index: 20; }
@@ -178,7 +179,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 .rows.two-cols { border: 0; } .rows.two-cols details { border-top: 1px solid var(--rule); border-bottom: 0; }
 @media (min-width: 62rem) { .rows.two-cols { columns: 2; column-gap: 4rem; } .rows.two-cols details { break-inside: avoid; } }
 
-/* What keeps you awake? The flag as a switchboard: eight subjects around one table. */
+/* What keeps you awake? The flag as a switchboard: eight topics around one table. */
 .eight { padding-block: var(--gap); }
 .board { display: grid; gap: 1px; background: #5470CB; border: 1px solid #5470CB; }
 .board ul, .board li { display: contents; }
@@ -248,6 +249,8 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 .five { max-width: 52rem; margin-top: clamp(3.4rem, 7vw, 6rem); padding-top: 1.6rem; border-top: 1px solid var(--rule); }
 .five blockquote { margin-top: .9rem; font: 500 clamp(1.75rem, 1.3rem + 1.9vw, 2.9rem)/1.14 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
 .five .src { margin-top: 1rem; }
+.other { max-width: 46rem; margin-top: clamp(2.4rem, 5vw, 3.8rem); font-size: clamp(1.1875rem, 1.08rem + .45vw, 1.375rem); line-height: 1.48; } .other + .src { margin-top: .6rem; }
+.since { max-width: 46rem; margin-top: 1.6rem; }
 
 /* The world: one window for each group */
 .world { position: relative; width: min(100vw, 98rem); margin: 1.6rem 0 1rem; margin-inline-start: calc(50% - min(50vw, 49rem)); }
@@ -271,6 +274,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 
 /* Three or four things side by side */
 .grid { display: grid; gap: 2.2rem 3rem; margin-top: clamp(2rem, 4vw, 3.4rem); } .grid > li { border-top: 1px solid var(--rule); padding-top: 1.2rem; } .night .grid > li { border-color: var(--line); } .grid p { margin-top: .6rem; }
+.results .when { margin: 0 0 .35rem; font-weight: 600; color: var(--soft); }
 .steps { counter-reset: s; } .steps > li { counter-increment: s; } .steps h3::before { content: counter(s) "."; margin-inline-end: .35em; }
 @media (min-width: 44rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (min-width: 62rem) { .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.2rem; } }
 
@@ -356,7 +360,7 @@ html:not(.js) .only-js { display: none; }
 .faces .figure { width: 6.5rem; height: 6.5rem; margin-bottom: 1.1rem; padding: .8rem; background: #2344A8; }
 body:has(#nuclear:checked) .entry:not(.nuclear, .ours), body:has(#ai:checked) .entry:not(.ai, .ours), body:has(#biology:checked) .entry:not(.biology, .ours), body:has(#chemistry:checked) .entry:not(.chemistry, .ours),
 body:has(#cyber:checked) .entry:not(.cyber, .ours), body:has(#quantum:checked) .entry:not(.quantum, .ours), body:has(#space:checked) .entry:not(.space, .ours), body:has(#climate:checked) .entry:not(.climate, .ours) { display: none; }
-/* one subject is chosen: every part has one entry, so the parts become short lines */
+/* one topic is chosen: every part has one entry, so the parts become short lines */
 .library:has(.chips li + li :checked) .shelf-part { display: grid; gap: .4rem 4rem; padding-block: 2.2rem; } .library:has(.chips li + li :checked) .shelf { margin: 0; grid-template-columns: minmax(0, 1fr); } .library:has(.chips li + li :checked) .entry { max-width: 40rem; border: 0; padding: 0; } .library:has(.chips li + li :checked) .shelf-part > .lead, .library:has(.chips li + li :checked) .shelf-part:has(.ours) { display: none; }
 .library:has(.chips li + li :checked) h2 { font-size: 1.75rem; } @media (min-width: 62rem) { .library:has(.chips li + li :checked) .shelf-part { grid-template-columns: 19rem minmax(0, 1fr); } }
 
@@ -369,6 +373,53 @@ body:has(#cyber:checked) .entry:not(.cyber, .ours), body:has(#quantum:checked) .
 /* a short note on safe contact, next to the email links */
 .care { max-width: 46rem; margin-top: 1.6rem; padding-inline-start: 1.1rem; border-inline-start: 3px solid #5470CB; font-size: 1.0625rem; line-height: 1.5; } .night .care { color: #E3E9FA; }
 :lang(ur) .care { line-height: 2; }
+
+/* Topics: one question, two positions, one question to discuss. The small square between the positions is the point that decides, as in the figures. */
+.topics .topic { padding-block: clamp(3.6rem, 7vw, 6.5rem); scroll-margin-top: 0; }
+.topic .open { display: grid; gap: 1.6rem 4rem; }
+.kind { display: flex; align-items: center; gap: .9rem; font-weight: 700; font-size: 1.25rem; }
+.kind .figure { flex: none; width: 4.2rem; height: 4.2rem; padding: .45rem; background: #2344A8; }
+.topic h2 { margin-top: 1.2rem; font-size: clamp(2.1rem, 1.35rem + 2.7vw, 3.6rem); }
+.state p + p { margin-top: .8rem; }
+.sides { position: relative; display: grid; gap: 2.4rem; margin-top: clamp(2.2rem, 4vw, 3.4rem); padding-block: 1.7rem 1.9rem; border-block: 1px solid var(--rule); }
+.night .sides { border-color: var(--line); }
+.sides > div + div { position: relative; padding-top: 2.4rem; border-top: 1px solid var(--rule); } .night .sides > div + div { border-color: var(--line); }
+.sides > div + div::before { content: ""; position: absolute; top: -.55rem; inset-inline-start: 0; width: 1.05rem; height: 1.05rem; background: var(--flag); } .night .sides > div + div::before { background: #FFF; }
+.sides p { max-width: 34rem; margin-top: .7rem; font-size: 1.1875rem; } .sides .src { font-size: 1rem; }
+.talk { margin-top: 1.7rem; }
+.talk p { max-width: 50rem; } .talk b { display: block; margin-bottom: .3rem; font: 700 1.125rem/1.4 var(--sans); letter-spacing: 0; }
+.talk p:first-child { font: 500 clamp(1.5rem, 1.25rem + 1vw, 2.05rem)/1.24 var(--serif); letter-spacing: -.012em; text-wrap: balance; }
+.talk .links { margin-top: 1.1rem; }
+@media (min-width: 62rem) {
+  .topic .open { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: end; }
+  .sides { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; padding-block: 0; }
+  .sides > div { padding: 1.9rem 4rem 2.2rem 0; }
+  .sides > div + div { padding: 1.9rem 0 2.2rem 4rem; border-top: 0; border-inline-start: 1px solid var(--rule); }
+  .sides > div + div::before { top: calc(50% - .525rem); inset-inline-start: calc(-.525rem - .5px); }
+}
+@media (prefers-color-scheme: dark) { .sides > div + div::before { background: #FFF; } }
+
+/* On paper: dark text on white. The page with the eight open questions gives one sheet for each topic, for a seminar or a meeting. */
+.sheet { display: none; }
+@media print {
+  @page { margin: 1.5cm 1.6cm; }
+  :root { --paper: #FFF; --ink: #0B1230; --soft: #465178; --mist: #465178; --line: #0B12302E; --rule: #0B12302E; --side: 0rem; --gap: 1cm; }
+  body { background: #FFF; font-size: 11pt; }
+  .night, .paper, .foot, .head, .head .sky { background: none; color: #0B1230; } .night .lead, .head .lead { color: #0B1230; }
+  .bar nav, .tongue, .skip, .foot .cols ul, .find, .head .acts { display: none; }
+  .brand { color: #0B1230; }
+  .top, .card { --mist: #BAC7E8; color: #FFF; } .top .brand, .top .lead { color: #FFF; }
+  .top, .tile, .family li, .card, .finale, .chips, .go, .hours a, .sign, .figure, .houses svg, .sides > div + div::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .topics .head { display: none; } .topics .foot .cols { display: none; }
+  .topics .topic { break-after: page; padding: 0; } .topics .topic:last-child { break-after: auto; }
+  .topic .open { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1cm; align-items: end; } .topic h2 { font-size: 24pt; }
+  .sides { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; margin-top: .9cm; padding-block: 0; }
+  .sides > div { padding: .7cm .9cm .8cm 0; } .sides > div + div { padding: .7cm 0 .8cm .9cm; border-top: 0; border-inline-start: 1px solid var(--rule); }
+  .sides > div + div::before { top: calc(50% - .525rem); inset-inline-start: calc(-.525rem - .5px); background: var(--flag) !important; }
+  .sides p { font-size: 11.5pt; } .src, .sides .src { font-size: 9pt; }
+  .talk { margin-top: .8cm; } .talk .links { display: none; }
+  .sheet { display: block; break-inside: avoid; margin-top: .9cm; font-size: 9pt; color: #465178; } .sheet i { display: block; height: 3.85cm; margin-bottom: .5cm; border-block: 1px solid var(--rule); background: repeating-linear-gradient(#0000 0 .95cm, #0B12302E .95cm calc(.95cm + 1px)); font-style: normal; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
 
 /* Make a logo or a poster */
 .tool { display: grid; gap: 2.2rem 4rem; margin-top: 2rem; } .tool canvas { width: 100%; height: auto; max-width: 30rem; box-shadow: 0 1.4rem 3.4rem #0B123038; }
