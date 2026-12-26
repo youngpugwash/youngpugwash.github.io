@@ -1,6 +1,6 @@
 # Young Pugwash Europe: guide to the website
 
-Draft for EuSYP discussion. You do not need to know how to code. The website has two pages: `index.html` (the first page) and `links.html` (texts, events, organisations, people).
+You do not need to know how to code. The website has two pages: `index.html` (the first page) and `links.html` (texts, events, organisations, people).
 
 ## Put the website online
 
@@ -19,9 +19,8 @@ If the name `eusyp` is taken, choose another one. The address always begins with
 ## When the group has said yes
 
 1. In `index.html` and `links.html`, delete the line with `noindex`. Before that, search engines leave the pages out.
-2. In both pages, delete the line with `class="draft"`.
-3. Has the group its own email address now? Search for `office@isyp.org` in `index.html` and change it for France, for Brussels and at the end of the page. The dark pane "Your country" keeps the address of ISYP.
-4. Do you want your own address, for example one that ends with `.org`? Buy it, then write it in "Settings", "Pages", "Custom domain". GitHub shows the next steps.
+2. Has the group its own email address now? Search for `office@isyp.org` in `index.html` and change it for France, for Brussels and at the end of the page. The dark pane "Your country" keeps the address of ISYP.
+3. Do you want your own address, for example one that ends with `.org`? Buy it, then write it in "Settings", "Pages", "Custom domain". GitHub shows the next steps.
 
 ## Change a text
 
@@ -54,12 +53,6 @@ Visitors choose a light. Then both pages show their subject. Each subject has it
 
 The same works for the links: `eusyp.github.io/links.html?ai`. The file `light.js` does this. It does not store or send any data. If it is missing, the pages still work.
 
-## Make a picture for an event
-
-Open `eusyp.github.io/make/`. Type a place, a date and one or two sentences. Choose a sky and a size. Then save the picture. The same page makes the logo for a group: choose the size "Logo" and type the country.
-
-No page has a link to this tool. Please share the address with the groups.
-
 ## The night
 
 The first page is one night, from sunset to sunrise. The second page is the middle of the night. At its end, the lights go out. Please keep the order of the parts, because every part begins with the colour above it. The drawings do not need changes.
@@ -85,12 +78,3 @@ Ask everyone in the photo for consent. Make it 1500 pixels wide and save it as `
 - Change colours at the top of `style.css`. Navy `#17163F` is for the houses. Yellow `#FFC75A` is for light and for buttons.
 - The map shows no borders and no names of countries, so that every group can use it. The lights are towns from GeoNames (geonames.org, CC BY 4.0). Please keep this note at the end of the page. The coast comes from Natural Earth and is free to use.
 - For another language, copy both pages, for example as `de.html` and `de-links.html`. Change `lang="en"` in the second line to `lang="de"`. Then the browser divides long German words correctly.
-
-## Still to confirm
-
-- the name Young Pugwash Europe, with ISYP, Pugwash and every group
-- the list of subjects
-- the list of links, organisations and people
-- the web address and an email address for the group, for France and for Brussels. Until then the pages show the address of ISYP. Please ask ISYP if this is fine.
-- the number of talks in each house (own count of the programme in Pisa)
-- the photo from Pisa and the conference report
