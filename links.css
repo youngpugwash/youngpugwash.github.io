@@ -141,9 +141,9 @@
   .one .pile::before { content: ""; position: absolute; z-index: 2; right: 1.9rem; top: -.5rem; width: 2.3rem; height: 5.5rem; background: url("images/night-tail.svg") 0 0 / 100% auto no-repeat; pointer-events: none; }   /* the tail of the cat */
   .on { margin-top: 1.6rem; }
   .mug { width: 4.4rem; } .clock { width: 6.2rem; } .glasses { width: 6.6rem; }
-  .doors div, .doors li:nth-child(even) div { padding: 1.6rem calc((100% - 16.5rem) / 2) 4.4rem; }
+  .doors div, .doors li:nth-child(even) div { padding: 1.6rem max(1.25rem, (100% - 16.5rem) / 2) 4.4rem; }
   .doors img { padding: 5.4rem 19% 0; }
-  .doors h3 { font-size: 2.2rem; }
+  .doors h3 { font-size: min(2.2rem, 12cqi); }
   .late .foot { grid-template-columns: 1fr 1.25fr 1fr; }
   .panes.shelf { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
   .shelf li { padding: 2.2rem 1.6rem 1.7rem; }
