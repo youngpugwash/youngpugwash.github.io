@@ -1,5 +1,5 @@
 /* Young Pugwash Europe. The visitor chooses one light and the page follows it.
-   Without this file the pages still work. It stores nothing and sends nothing. */
+   Without this file the pages still work. It does not store or send any data. */
 (function () {
   const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
   const lights = all('input[name="light"]'), what = $('#what'), chosen = $('#chosen'), talks = $('#talks'), read = $('#about-what'), yours = $('.yours'), country = $('#country'), ask = $('.ask'), asks = $('.ask span');
@@ -14,10 +14,29 @@
   });
   if (home && !$('.events article:not(.over)')) $('.events h2').textContent = 'Last event';
 
+  // tonight's story: a different one every day. On the date of a story, the page shows this story.
+  const cards = all('.tonight .card'), two = n => String(n).padStart(2, '0'), date = two(now.getMonth() + 1) + '-' + two(now.getDate());
+  const today = cards.find(c => c.dataset.day === date) || cards[Math.floor((now - now.getTimezoneOffset() * 6e4) / 864e5) % cards.length];
+  function show(card, title) {
+    cards.forEach(c => { c.hidden = c !== card; });
+    if (card) { $('#tonight').textContent = title; card.prepend($('#tonight')); }
+  }
+  show(today, 'Tonight’s story');
+  // arrive at the right place, even if the letters load late
+  let moved = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(e => addEventListener(e, () => { moved = true; }, { once: true, passive: true }));
+  if (location.hash.length > 1 && document.fonts) document.fonts.ready.then(() => {
+    const place = document.getElementById(location.hash.slice(1));
+    if (place && !moved) place.scrollIntoView({ behavior: 'instant' });
+  });
+  // on the page of the stories: print all answers
+  addEventListener('beforeprint', () => all('.tale details').forEach(d => { d.open = true; }));
+
   function follow() {
     const light = lights.find(l => l.checked), on = light && light.id !== 'all', say = on ? light.value : '', many = /s$/.test(say);
     texts.forEach((e, i) => { e.textContent = first[i]; });
     yours.textContent = '';
+    show(on ? cards.find(c => c.classList.contains(light.id)) : today, on ? 'A true night about ' + say : 'Tonight’s story');
     if (asks) { asks.textContent = on ? 'All lights on' : question; if (on) ask.setAttribute('role', 'button'); else ask.removeAttribute('role'); }
     if (on) {
       if (home) {
@@ -72,5 +91,7 @@
     c.querySelector('.hour').setAttribute('transform', 'rotate(' + (now.getHours() % 12 * 30 + now.getMinutes() / 2) + ' 48 56)');
     c.querySelector('.minute').setAttribute('transform', 'rotate(' + now.getMinutes() * 6 + ' 48 56)');
   });
-  choose(location.search.slice(1).split('&')[0]);
+  const wish = location.search.slice(1).split('&')[0];
+  if (lights.length) choose(wish);
+  else if (/^[a-z]+$/.test(wish) && !location.hash) { const s = $('article#' + wish); if (s) s.scrollIntoView({ behavior: 'instant' }); }
 })();

@@ -1,4 +1,4 @@
-/* Young Pugwash Europe. Draft for EuSYP discussion.
+/* Young Pugwash Europe.
    One night by the sea: dusk, night, light inside, sunrise. Change the colours here, the whole site follows. */
 :root {
   color-scheme: only light;   /* "only": the browser must not change our colours by itself */
@@ -69,7 +69,8 @@
 @property --x { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
 @property --y { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
 *, ::before, ::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html:focus-within { scroll-behavior: smooth; }   /* glide only after a click on this page, not on arrival from another page */
 body { margin: 0; background: var(--night); color: var(--ink); font: 400 1.1875rem/1.5 Sofia, system-ui, sans-serif; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
@@ -107,7 +108,6 @@ section, footer { margin-top: -1px; padding: clamp(4.5rem, 9vw, 8.5rem) var(--si
 .h1 { fill: var(--h1); } .h2 { fill: var(--h2); }
 .shore { --k: 13.5rem; left: max(100vw - var(--k), var(--side) + .775 * var(--name) + .9rem - .544 * var(--k)); bottom: calc(var(--k) * -.0605); width: var(--k); height: auto; }
 .shore .g { fill: var(--land); } .shore .t { fill: var(--tree); } .shore .a { fill: var(--lroof); } .shore .b { fill: var(--lwall); } .shore .c { fill: var(--lshade); } .shore .w { fill: #FFD680; }
-.draft { padding: 5px var(--side); background: var(--night); color: var(--cream); font-size: .9375rem; }
 nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.8rem, 4.2vw, 1.6rem); padding: 12px var(--side); }
 nav a { padding: 6px 0; font-weight: 600; text-decoration: none; }
 nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
@@ -212,6 +212,35 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .over .go { display: none; }   /* after the last day of an event */
 .mirrored p:not(.date, .more) { max-width: 30em; margin: .8rem 0 1.6rem; font-size: 1.25rem; line-height: 1.42; }
 
+/* Tonight's story: a different landscape every day.
+   --t top of the sky, --m middle, --l light at the horizon; --a far, --b middle, --d near land; --g and --g2 the ground on the page nights.html */
+.tale.climate   { --t: #1B2766; --m: #53509C; --l: #EFA38B; --a: #A9728F; --b: #5A4780; --d: #1C1847; --g: #1C1847; --g2: #14133B; }
+.tale.chemistry { --t: #14133B; --m: #26316E; --l: #80608F; --a: #493F78; --b: #2C2B61; --d: #11102E; --g: #11102E; --g2: #0F1436; --sea: #232A5C; }
+.tale.cyber     { --t: #0F1436; --m: #1E2C61; --l: #4A64A0; --a: #30427C; --b: #1A2349; --d: #111736; --g: #111736; --g2: #0B0D2B; --snow: #8EA2D0; }
+.tale.nuclear   { --t: #0B0D2B; --m: #141A49; --l: #2F3F82; --a: #1D2659; --b: #141B45; --d: #0A0B24; --g: #0A0B24; --g2: #0A0D2C; }
+.tale.space     { --t: #0A0D2C; --m: #111A4B; --l: #2C4286; --a: #1A2558; --b: #131B44; --d: #0B1030; --g: #0B1030; --g2: #110F30; }
+.tale.ai        { --t: #110F30; --m: #2A2259; --l: #8E5679; --a: #5A3C6C; --b: #3A2A56; --d: #181331; --g: #181331; --g2: #161838; }
+.tale.quantum   { --t: #161838; --m: #24508C; --l: #A8D3CF; --a: #2B2D55; --b: #6E3145; --d: #4A2038; --g: #1C3A66; --g2: #86B4DF; --sea: #2D6390; }
+.tale.biology   { --t: #86B4DF; --m: #C3D8EE; --l: #FFD6A8; --a: #A9A9CC; --b: #C99C86; --d: #2B2456; --g: #2B2456; --g2: #2B2456; --sea: #7FA6CE; }
+.tonight { position: relative; padding: 0; background: var(--night); color: var(--cream); }
+.tonight h2 { margin-bottom: clamp(1.3rem, .6rem + 2.4vw, 2.6rem); color: var(--moon); font-size: clamp(2.3rem, 1.6rem + 2.4vw, 3.8rem); }
+.card { position: relative; isolation: isolate; overflow: clip; padding: clamp(2rem, 5vw, 4rem) var(--side) 5rem; background: linear-gradient(to top, var(--night), var(--g) 5rem 5.2rem, var(--l) 8rem, var(--m) 21rem, var(--night) 38rem); }
+.card[hidden] { display: none; }
+.card.biology { --m: #5A5C9E; --l: #F0A58C; }
+.card h3 { color: var(--cream); }
+.card time { display: block; margin-left: -.02em; font-size: min(33vw, 13rem); line-height: .8; }
+.card h3 span { display: block; margin-top: 1.3rem; font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.8rem); font-feature-settings: "ss01"; }
+.card p { max-width: 21em; margin-top: .9rem; font-size: clamp(1.3rem, 1rem + 1vw, 1.75rem); line-height: 1.35; }
+.card .in { max-width: none; margin-top: 1.5rem; font-size: 1.1875rem; }
+.card .in a:last-child { font-weight: 600; }
+.card img { display: block; width: calc(100% + 2 * var(--side)); height: 15rem; margin: 1rem calc(-1 * var(--side)) -1px; object-fit: cover; object-position: 100% 100%; }
+@media (min-width: 60rem) {
+  .card { min-height: 44rem; background: linear-gradient(to top, var(--night), var(--g) 5rem 5.2rem, var(--l) calc(5rem + 5vw), var(--m) calc(5rem + 21vw), var(--night) calc(5rem + 38vw)); padding-bottom: calc(5rem + 13vw); }
+  .card:is(.climate, .quantum, .biology) { background: linear-gradient(to top, var(--night), var(--g) 5rem 5.2rem, var(--l) calc(5rem + 4vw), var(--m) calc(5rem + 13.5vw), var(--night) calc(5rem + 38vw)); }   /* a bright horizon stays below the text */
+  .card > * { position: relative; z-index: 1; }
+  .card img { position: absolute; z-index: 0; left: 0; bottom: 5rem; width: 100%; height: 35vw; margin: 0 0 -1px; }
+}
+
 /* Why Europe?: a map without borders. The list below it explains the colours of the windows. */
 .cities { position: relative; isolation: isolate; overflow: clip; padding-top: clamp(1rem, 3vw, 3rem); padding-bottom: clamp(4rem, 6vw, 5.5rem); background: var(--night); color: var(--cream); }
 .cities h2 { color: var(--moon); }
@@ -241,6 +270,10 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .ways h3 { font-size: min(18vw, 6.4rem); }
 .ways h3 + p { padding-top: 1.55rem; border-top: 4px solid var(--moon); }
 .do a { font-weight: 700; }
+.voice { max-width: 62rem; margin: clamp(3.6rem, 7vw, 6.5rem) 0 0; }
+.voice p { font: 400 clamp(2.7rem, 1.4rem + 5vw, 6rem)/.98 Lights, "Arial Narrow", system-ui, sans-serif; letter-spacing: -.006em; text-wrap: balance; color: var(--cream); }
+.voice a { white-space: nowrap; }
+.voice footer { display: block; min-height: 0; margin: 1.2rem 0 0; padding: 0; overflow: visible; font-size: 1.1875rem; }
 .photo { display: block; width: 100%; height: auto; margin-top: 4rem; }
 .dawn { margin: clamp(4.5rem, 9vw, 8rem) calc(-1 * var(--side)) 0; padding: 0 var(--side); background: linear-gradient(to top, var(--dawn)) 0 0 / 100% calc(100% - 7.2rem) no-repeat; }
 .pisa h3 { font-size: clamp(2.6rem, 1.6rem + 3.4vw, 5rem); }
@@ -309,6 +342,7 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .yours b::before { content: ""; width: 1.05rem; height: 1.25rem; background: linear-gradient(#17163F, #17163F) 50% / 2px 100% no-repeat, linear-gradient(#17163F, #17163F) 50% / 100% 2px no-repeat, var(--c); box-shadow: 0 0 0 3px #17163F; }
 .yours button { padding: .6rem .9rem; border: 0; border-radius: 0; background: #17163F; color: #FFF4DC; font: inherit; font-weight: 600; cursor: pointer; }
 :root:has(.yours b) { scroll-padding-bottom: 5rem; }
+@media (max-width: 22rem) { .yours { gap: .5rem; padding-left: .7rem; font-size: .9375rem; } .yours button { padding: .6rem; } }
 
 /* Sunrise */
 footer { --disc: 41vw; display: flex; flex-direction: column; min-height: 46rem; padding: 0; overflow: clip; color: var(--cream); }
@@ -426,14 +460,14 @@ footer .sky::before { content: ""; position: absolute; z-index: -1; right: 4vw; 
     @keyframes lamp { from { fill: #4A3A66; } }
   }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html:focus-within { scroll-behavior: auto; } }
 
 /* On paper: dark text, no large areas of ink */
 @media print {
   :root { color-scheme: only light; --ink: #17163F; --house: #17163F; --roomtext: #17163F; --cream: #17163F; --moon: #17163F; --row1: #3F3573; --row2: #2B285F; --row3: #17163F; --side: 0px; }
   body { background: none; font-size: 11pt; }
   .dusk, .sky, .hello, .dusk .sky, footer .sky, .foot, .awake, .cities, .why, .groups, .events, .place, .mirrored, .do, .river, .night, .who { min-height: 0; background: none; color: #17163F; }
-  nav, .skip, .in, .all, .follow, .yours, .dusk .ripples, .dusk .mirror, .heaven, .moon, .hills, .shore, .glints, .day, .far-stars, .room, .map, .where p::before, .street div, .scene, .caption, .still, .foot::before, .mirrored::before, .mirrored::after, .panes::before, .awake::before, .groups::before, .place::before, .place::after, .events article::before, footer .sky::before, .eight input + label::before, .panes .lit, .hello .go { display: none; }
+  nav, .skip, .in, .tonight, .all, .follow, .yours, .dusk .ripples, .dusk .mirror, .heaven, .moon, .hills, .shore, .glints, .day, .far-stars, .room, .map, .where p::before, .street div, .scene, .caption, .still, .foot::before, .mirrored::before, .mirrored::after, .panes::before, .awake::before, .groups::before, .place::before, .place::after, .events article::before, footer .sky::before, .eight input + label::before, .panes .lit, .hello .go { display: none; }
   .keep::after { content: none; }
   section, footer, .hello, .mirrored, .foot, .night, .river, .where p { padding: 0; }
   section { margin-top: 1.05cm; }
