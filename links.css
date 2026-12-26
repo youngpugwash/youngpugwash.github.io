@@ -66,6 +66,7 @@
 .train li { position: relative; background: var(--k); }
 .train h3 { --size: calc(min(76vw, 34rem) / max(var(--letters, 7), 7) / .45); position: relative; isolation: isolate; overflow: clip; padding: 2.4rem var(--side) 1.9rem; background: linear-gradient(#4B53A8, #A3A7E6 74%); color: var(--k); font-size: var(--size); line-height: .8; white-space: nowrap; }
 .train li:first-child h3 { padding-top: 12.5rem; background: url("images/night-loco.svg") calc(100% + .6rem) calc(100% - 4px) / min(8.4rem, 32vw) auto no-repeat, url("images/night-alps.svg") 44% calc(100% - 2px) / 58rem auto no-repeat, radial-gradient(circle at 78% 4.4rem, #FFF3CF 2.3rem, #FFF3CF00 2.4rem), radial-gradient(circle at 78% 4.4rem, #FFF3CF4d, #FFF3CF00 11rem), linear-gradient(var(--night), #333A88 26%, #7E85CF 60%, #A3A7E6); }
+.train li:first-child h3 { --size: calc(min(56vw, 27rem) / max(var(--letters, 7), 7) / .45); }   /* the engine needs space */
 .train h3::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 2.05rem; background: radial-gradient(circle, #5A66A8 .2rem, var(--k) .24rem .62rem, #0000 .66rem) var(--side) .35rem / 1.7rem 1.35rem no-repeat, radial-gradient(circle, #5A66A8 .2rem, var(--k) .24rem .62rem, #0000 .66rem) calc(var(--side) + 1.7rem) .35rem / 1.7rem 1.35rem no-repeat, radial-gradient(circle, #5A66A8 .2rem, var(--k) .24rem .62rem, #0000 .66rem) calc(var(--side) + 9.4rem) .35rem / 1.7rem 1.35rem no-repeat, radial-gradient(circle, #5A66A8 .2rem, var(--k) .24rem .62rem, #0000 .66rem) calc(var(--side) + 11.1rem) .35rem / 1.7rem 1.35rem no-repeat, linear-gradient(var(--k), var(--k)) 0 0 / 100% .55rem no-repeat, linear-gradient(var(--k), var(--k)) 0 100% / 100% 5px no-repeat; }
 .train div { margin: 0 14px; padding: 4rem 1.5rem 2.6rem; border-radius: 50% 50% 0 0 / 6.2rem 6.2rem 0 0; background: linear-gradient(#4A54A6, #2A3178 8rem, #1D2160); text-align: center; transform: translateY(1.1rem); }
 .train li { padding-bottom: 1.1rem; }
@@ -160,9 +161,9 @@
   .train::after { content: ""; position: absolute; z-index: 1; top: calc(var(--sky) - 7.35rem); right: 2.5rem; width: 12rem; height: 7.2rem; background: url("images/night-loco.svg") 0 0 / 100% auto no-repeat; }
   .train li:last-child::after { content: ""; position: absolute; left: calc(100% + .8rem); top: calc(.8 * var(--big) + 3rem); bottom: 0; width: 10.4rem; background: url("images/night-arch.svg") 0 0 / 100% 100% no-repeat; }
   .train li { display: flex; flex-direction: column; padding: 0; background: none; }
-  .train h3, .train li:first-child h3 { --size: min(.93 * var(--col) / max(var(--letters, 7), 7) / .455, 10rem); padding: 0 0 1.9rem; background: none; overflow: visible; }
+  .train h3, .train li:first-child h3 { --size: min(.93 * var(--col) / max(var(--letters, 7), 7) / .455, 10rem); display: flex; align-items: flex-end; box-sizing: border-box; height: calc(.8 * var(--big) + 1.9rem); padding: 0 0 1.9rem; background: none; overflow: visible; }
   .train h3::after { --side: .4rem; }
-  .train li:nth-child(n + 6) h3 { margin: 1.4rem .55rem 0; padding: 1.6rem .4rem 1.9rem; background: linear-gradient(#4B53A8, #A3A7E6); overflow: clip; }   /* more than five events: a second train */
+  .train li:nth-child(n + 6) h3 { display: block; height: auto; margin: 1.4rem .55rem 0; padding: 1.6rem .4rem 1.9rem; background: linear-gradient(#4B53A8, #A3A7E6); overflow: clip; }   /* more than five events: a second train */
   .train li:nth-child(n + 6) div { margin-top: .9rem; }
   .train div { flex: 1; margin: 0 .55rem; padding: 4.8rem 1.1rem 4.6rem; border-radius: 50% 50% 0 0 / 7rem 7rem 0 0; background: linear-gradient(#4A54A6, #2A3178 12rem, #1D2160 70%, var(--night)); }
 }

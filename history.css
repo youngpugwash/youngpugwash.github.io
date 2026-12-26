@@ -1,0 +1,35 @@
+/* The history page: one lit window for each moment. The night of 1955 ends in the morning of today. */
+.history { background: #0B0E30; color: #FFF4DC; }
+.history h1 { margin: 0; font: 400 min(21vw, 9rem)/.86 Lights, "Arial Narrow", system-ui, sans-serif; letter-spacing: -.006em; color: #C9C5FF; }
+.history .home { flex-basis: 100%; font: 400 1.5rem/1 Lights, "Arial Narrow", system-ui, sans-serif; color: #C9C5FF; }
+.history nav { align-items: baseline; }
+.history nav [aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
+.history .top { background: linear-gradient(#10153F, #0B0E30); }
+.history .intro { padding: 1.4rem var(--side) 2rem; }
+.moment { --from: #0B0E30; --to: #0F1338; margin: 0; padding: clamp(2.6rem, 5vw, 4.6rem) var(--side); background: linear-gradient(var(--from), var(--to)); scroll-margin-top: 0; }
+.m3 { --from: #14143C; --to: #171B4C; } .m4 { --from: #171B4C; --to: #1B2159; } .m5 { --from: #1B2159; --to: #1F2766; } .m6 { --from: #1F2766; --to: #262C70; }
+.m7 { --from: #262C70; --to: #303179; } .m8 { --from: #303179; --to: #3B357F; } .m9 { --from: #3B357F; --to: #473A82; } .m10 { --from: #473A82; --to: #553F82; }
+.m11 { padding-top: 13rem; background: linear-gradient(#553F82, #A9719A 5rem, #F2A79A 9rem, #FFD9B0 12.5rem, #FFE3C0); color: #17163F; }
+.moment h2 { margin: 0; color: inherit; }
+.moment time { display: block; margin-left: -.02em; font-size: min(37vw, 13rem); line-height: .8; color: #C9C5FF; } .m11 time { color: #17163F; }
+.moment h2 span { display: block; margin-top: 1.4rem; font-size: clamp(2.1rem, 1.5rem + 2.2vw, 3.4rem); line-height: .98; font-feature-settings: "ss01"; }
+.glass { display: grid; place-items: end center; width: min(100%, 19rem); height: 14rem; margin-top: 1.6rem; border: 9px solid #0B0B26; background: linear-gradient(#0B0B26, #0B0B26) 50% 0 / 5px 32% no-repeat, linear-gradient(#0B0B26, #0B0B26) 0 32% / 100% 5px no-repeat, radial-gradient(120% 110% at 50% 10%, #FFEFC8, #FFD680 34%, #FFC45C 66%, #F0994A); box-shadow: 0 7px 0 #4F4992, 0 0 4rem #FFC75A44; box-sizing: border-box; }
+.glass img { display: block; max-width: 88%; max-height: 72%; width: auto; height: auto; }
+.pane-pic { display: block; box-sizing: border-box; width: 12.4rem; height: auto; margin-top: 1.6rem; border: 9px solid #0B0B26; box-shadow: 0 7px 0 #4F4992, 0 0 4rem #FFC75A44; }
+.tell { max-width: 34em; margin-top: 2rem; font-size: 1.25rem; line-height: 1.5; }
+.where-it { margin: 0 0 .4rem; font-weight: 700; } .tell .src { margin-top: .8rem; font-size: 1.0625rem; }
+.moment { position: relative; isolation: isolate; overflow: clip; }
+.moment .scene { position: absolute; z-index: -1; left: auto; right: 0; bottom: -1px; width: max(100%, 56rem); height: auto; margin: 0; overflow: visible; }
+.m2 { --sea: #14143C; padding-bottom: 17rem; background: linear-gradient(to top, #14143C, #14143C); }
+.next-one { margin: 0; padding: 3rem var(--side) 6rem; background: linear-gradient(#FFE3C0, #FFF0D6); color: #17163F; }
+.next-one h2 { font-size: min(clamp(3.4rem, 1.6rem + 7vw, 8rem), 17vw); color: #17163F; } .next-one .go { --ring: #17163F; margin-top: 1.4rem; background: #17163F; color: #FFF4DC; }
+.history footer { min-height: 0; padding: 0; } .history .foot { --foot: #6F86BE, #4A70B2 1.5rem, #23498A 8rem, #1A3A72 16rem; padding-top: 3.4rem; } .history .foot::before { content: none; }
+@media (min-width: 60rem) {
+  .history nav .home { flex-basis: auto; margin-right: auto; }
+  .history h1 { font-size: min((100vw - 2 * var(--side)) / 6.3, 15rem); } .history .intro { padding-top: 2.4rem; }
+  .in-row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.6rem 5rem; align-items: end; }
+  .in-row h2 { grid-column: 1; } .glass, .pane-pic { grid-column: 2; grid-row: 1; margin: 0; } .glass { width: 24rem; height: 17rem; } .tell { grid-column: 1 / -1; margin-top: .6rem; }
+  .moment:nth-of-type(even) .in-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } .moment:nth-of-type(even) h2 { grid-column: 2; } .moment:nth-of-type(even) :is(.glass, .pane-pic) { grid-column: 1; } .moment:nth-of-type(even) .tell { grid-column: 2; }
+  .m2 .in-row { min-height: 0; } .m2 { padding-bottom: 25vw; } .moment.m2 .in-row { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } .moment.m2 :is(h2, .tell) { grid-column: 1; }
+}
+@media print { .history nav, .glass, .pane-pic, .moment .scene, .history .go { display: none !important; } .history, .history * { background: none !important; color: #000 !important; } .moment, .next-one { padding: .4cm 0; break-inside: avoid; } .moment time { font-size: 30pt; } }

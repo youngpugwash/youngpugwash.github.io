@@ -1,4 +1,4 @@
-/* Young Pugwash Europe.
+/* Young Pugwash.
    One night by the sea: dusk, night, light inside, sunrise. Change the colours here, the whole site follows. */
 :root {
   color-scheme: only light;   /* "only": the browser must not change our colours by itself */
@@ -198,6 +198,36 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .start input::placeholder { color: inherit; opacity: 1; }
 .start input:placeholder-shown { font-palette: --off; }
 
+/* the world at night: one lit window for each group */
+.world { position: relative; width: min(100vw, 1560px); margin: 1rem 0 clamp(1.5rem, 3vw, 2.6rem) 50%; transform: translateX(-50%); }
+.world img { display: block; width: 100%; height: auto; }
+.world a { position: absolute; width: clamp(9px, 1.25vw, 17px); aspect-ratio: 5 / 6; transform: translate(-50%, -50%); background: linear-gradient(#14143C, #14143C) 50% / 1.5px 100% no-repeat, linear-gradient(#14143C, #14143C) 50% / 100% 1.5px no-repeat, #FFF4DC; box-shadow: 0 0 0 2px #14143C, 0 0 1.1rem .35rem #FFC75A88; transition: transform .25s; }
+.world a:hover, .world .here { z-index: 1; transform: translate(-50%, -50%) scale(1.9); background-color: #FFC75A; }
+.world a:is(:hover, .here)::after { content: attr(data-name); position: absolute; left: 50%; bottom: calc(100% + .3rem); transform: translateX(-50%); padding: .1rem .35rem .14rem; background: #FFF4DC; color: #14143C; font: 700 .58rem/1.1 Sofia, system-ui, sans-serif; white-space: nowrap; }
+.panes h3 a { color: inherit; text-decoration: none; }
+.groups .panes li:target { z-index: 1; box-shadow: 0 0 0 5px #FFF4DC, 0 0 3.4rem .6rem #FFC75A99; }   /* the address of one group, for example #italy */
+/* twenty groups on a phone: only the names. A tap opens the window. */
+@media (max-width: 41.99rem) {
+  .groups .panes { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; } .groups .panes .start, .groups .panes li:target { grid-column: 1 / -1; }
+  .groups .panes li:not(.start, :target) { padding: 0; } .groups .panes li:not(.start, :target) :is(p, .room) { display: none; }
+  .groups .panes li:not(.start, :target) h3 { height: 100%; margin: 0; font-size: 1.7rem; line-height: 1; } .groups .panes li:not(.start, :target) h3 a { display: flex; align-items: center; min-height: 4.4rem; height: 100%; padding: .9rem 1rem; box-sizing: border-box; }
+}
+.more { margin-top: 2.4rem; }
+.own { display: flex; flex-wrap: wrap; gap: .9rem 4rem; margin-top: 3rem; } .own .lead { margin: 0; } .own a { font-weight: 700; }
+
+/* A first evening: three steps for a new group */
+.first { margin-top: clamp(3.4rem, 6vw, 6rem); scroll-margin-top: 2rem; }
+.first h3 { color: var(--moon); font-size: clamp(2.6rem, 1.7rem + 3vw, 5rem); }
+.first ol { display: grid; gap: 2.4rem 3rem; margin: 2.4rem 0 0; padding: 0; list-style: none; counter-reset: step; }
+.first li { position: relative; padding: .2rem 0 0 4.4rem; counter-increment: step; }
+.first li::before { content: counter(step); position: absolute; left: 0; top: 0; font: 400 5.2rem/.8 Lights, "Arial Narrow", system-ui, sans-serif; color: var(--lamp); }
+.first h4 { margin: 0; font: 400 1.9rem/1 Lights, "Arial Narrow", system-ui, sans-serif; color: var(--cream); }
+.first li p { margin-top: .6rem; }
+@media (min-width: 60rem) { .first ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* the entry "History" needs a wider screen. On a phone, the link is in the part "What is Pugwash?". */
+@media (max-width: 33.99rem) { nav .wide, .bar .wide { display: none; } }
+
 /* a typed country with a group: the way to its window */
 .start .near { visibility: hidden; }
 .start.known:not(:has(input:placeholder-shown)) .near { visibility: visible; } .start.known:not(:has(input:placeholder-shown)) :is(.lit, .links) { visibility: hidden; }
@@ -266,26 +296,28 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
   .card img { position: absolute; z-index: 0; left: 0; bottom: 5rem; width: 100%; height: 35vw; margin: 0 0 -1px; }
 }
 
-/* Why Europe?: a map without borders. The list below it explains the colours of the windows. */
-.cities { position: relative; isolation: isolate; overflow: clip; padding-top: clamp(1rem, 3vw, 3rem); padding-bottom: clamp(4rem, 6vw, 5.5rem); background: var(--night); color: var(--cream); }
+/* Where the world meets: a wall of clocks, from west to east. At night the face of a clock is lit. */
+.cities { padding-top: clamp(1rem, 3vw, 3rem); padding-bottom: clamp(4rem, 6vw, 5.5rem); background: var(--night); color: var(--cream); }
 .cities h2 { color: var(--moon); }
-.map { --x: 50%; --y: 50%; --rx: 25%; --ry: 19%; position: relative; width: 100vw; margin: 1.6rem calc(-1 * var(--side)) 0; -webkit-mask: linear-gradient(#0000, #000 9% 80%, #0000); mask: linear-gradient(#0000, #000 9% 80%, #0000); }
-.map img { display: block; width: 100%; height: auto; }
-/* one light: the map gets dark, only the city of this subject stays bright */
-.spot { position: absolute; inset: 0; opacity: 0; background: url("images/europe-tall.svg") 0 0 / 100% 100%; -webkit-mask: radial-gradient(var(--rx) var(--ry) at var(--x) var(--y), #000 70%, #0000); mask: radial-gradient(var(--rx) var(--ry) at var(--x) var(--y), #000 70%, #0000); }
-:root:has(.lights :checked) .map img { opacity: .3; }
-:root:has(.lights :checked) .spot { opacity: 1; }
-:root:has(:is(#nuclear, #space):checked) .map { --x: 73%; --y: 59.5%; }
-:root:has(:is(#ai, #biology, #quantum):checked) .map { --x: 21%; --y: 64%; }
-:root:has(:is(#chemistry, #cyber):checked) .map { --x: 33.5%; --y: 27%; }
-:root:has(#climate:checked) .map { --x: 51%; --y: 45%; }
-.where { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 1.1rem; }
+.where { display: grid; gap: 2.6rem; margin-top: clamp(2.4rem, 4vw, 3.6rem); }
+.where li { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); column-gap: 1.5rem; align-content: start; }
+.where li > * { grid-column: 2; }
+.dial { --h: 304deg; --m: 48deg; display: block; position: relative; grid-column: 1 !important; grid-row: 1 / span 4; box-sizing: border-box; width: 100%; aspect-ratio: 1; margin-top: .3rem; border: .5rem solid #0B0B26; border-radius: 50%; color: #14143C; background: linear-gradient(#8DB9EC, #DCEDF8); box-shadow: 0 0 0 2px #4F4992, 0 .4rem 0 2px #3F3B7E; transition: opacity .5s; }
+.dial.lamp-on { background: radial-gradient(circle at 50% 30%, #FFF3D6, #FFDB8E 38%, #FFC45C 72%, #F0994A); box-shadow: 0 0 0 2px #4F4992, 0 .4rem 0 2px #3F3B7E, 0 0 4.5rem 1rem #FFC75A4D; }
+.dial.low-sun { background: linear-gradient(#8E7BC0, #F2A98B 62%, #FFD9A0); }
+.dial::before, .dial::after { content: ""; position: absolute; left: 50%; bottom: 50%; width: 7%; height: 27%; margin-left: -3.5%; border-radius: 1rem; background: currentColor; transform-origin: 50% 100%; transform: rotate(var(--h)); }
+.dial::after { width: 4.6%; height: 38%; margin-left: -2.3%; transform: rotate(var(--m)); }
+.dial i { position: absolute; inset: 3.5%; border-radius: 50%; background: radial-gradient(circle, currentColor 5.5%, #0000 6.5%), repeating-conic-gradient(from -1.6deg, currentColor 0 3.2deg, #0000 3.2deg 30deg); -webkit-mask: radial-gradient(closest-side, #000 8%, #0000 9% 86%, #000 87%); mask: radial-gradient(closest-side, #000 8%, #0000 9% 86%, #000 87%); }
 .where h3 { color: var(--moon); font-size: 2.3rem; }
+.where time { display: block; margin-top: .2rem; color: var(--cream); font-size: 1.7rem; }
+:root:not(.js) .only-js { display: none; }
 .where p { opacity: calc(.5 + .5 * var(--on)); position: relative; margin-top: .9rem; padding-left: 1.75rem; font-size: 1.0625rem; line-height: 1.35; }
 .where b { display: block; font-size: 1.125rem; }
 .where p::before, .street i { content: ""; background: linear-gradient(var(--bar), var(--bar)) 50% / var(--b) 100% no-repeat, linear-gradient(var(--bar), var(--bar)) 50% / 100% var(--b) no-repeat, var(--c); }
 .where p::before { --bar: var(--night); --b: 2px; position: absolute; left: 0; top: .1em; width: 1.05rem; height: 1.25rem; }
-@media (max-width: 21rem) { .where { grid-template-columns: 1fr; } }          /* very small phones, very large text */
+@media (max-width: 19rem) { .where li { grid-template-columns: minmax(0, 1fr); } .where li > *, .dial { grid-column: 1 !important; grid-row: auto; } .dial { width: 6.4rem; } }          /* very small phones, very large text */
+@media (min-width: 42rem) and (max-width: 59.99rem) { .where { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ways { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+:root:has(.lights #nuclear:checked) .where li:not(.has-nuclear) .dial, :root:has(#ai:checked) .where li:not(.has-ai) .dial, :root:has(#biology:checked) .where li:not(.has-biology) .dial, :root:has(#chemistry:checked) .where li:not(.has-chemistry) .dial, :root:has(#cyber:checked) .where li:not(.has-cyber) .dial, :root:has(#quantum:checked) .where li:not(.has-quantum) .dial, :root:has(#space:checked) .where li:not(.has-space) .dial, :root:has(#climate:checked) .where li:not(.has-climate) .dial { opacity: .34; }
 
 /* What you can do: the last hour of the night */
 .do { overflow: clip; padding-bottom: 0; background: linear-gradient(#1B1F4D, #22245A 30rem); color: var(--cream); }
@@ -394,8 +426,11 @@ footer { --disc: 41vw; display: flex; flex-direction: column; min-height: 46rem;
 footer .sky { isolation: isolate; background: radial-gradient(38rem 26rem at calc(100% - 4vw - var(--disc)) 100%, #FFF3C8, color-mix(in srgb, #FFDF9E 60%, #0000) 42%, #0000 74%), linear-gradient(var(--morning2), var(--morning3)); }
 .wake { --ring: #17163F; position: relative; z-index: 1; margin: auto var(--side) 0; padding-top: 2rem; }
 .wake .go { --ring: #17163F; background: #17163F; color: #FFF4DC; } .wake .go:hover { background: #3B3586; }
-.wake + .still { margin-top: clamp(2.6rem, 6vw, 6rem); }
-@media (prefers-color-scheme: dark) { .wake .go { --ring: #FFF4DC; background: var(--lamp); color: #17163F; } .wake .go:hover { background: #FFF4DC; } }
+.greet { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; max-width: 62rem; margin: clamp(2.2rem, 4vw, 3.4rem) var(--side) clamp(1.6rem, 3.4vw, 3.4rem); color: #17163F; font-size: 1.25rem; line-height: 1.5; }
+.greet + .still { margin-top: 0; }
+@media (prefers-color-scheme: dark) { .greet { color: var(--cream); } footer:has(.greet) .sky { background: radial-gradient(30rem 15rem at calc(100% - 4vw - var(--disc)) 100%, #FFF3C8, color-mix(in srgb, #FFDF9E 60%, #0000) 42%, #0000 74%), linear-gradient(var(--morning2) 52%, var(--morning3) 84%); }
+  @media (min-width: 60rem) { footer:has(.greet) .sky { background: radial-gradient(30rem 15rem at calc(100% - 4vw - var(--disc)) 100%, #FFF3C8, color-mix(in srgb, #FFDF9E 60%, #0000) 42%, #0000 74%), linear-gradient(var(--morning2) 42%, var(--morning3) 72%); } }
+  .wake .go { --ring: #FFF4DC; background: var(--lamp); color: #17163F; } .wake .go:hover { background: #FFF4DC; } }
 footer .hills { position: absolute; z-index: 0; --h1: var(--m1); --h2: var(--m2); }
 .still { position: relative; z-index: 1; isolation: isolate; margin: auto 0 -.1em; padding: 0 var(--side); color: #17163F; font-size: min(29vw, 12rem); line-height: .8; }
 footer .sky::before { content: ""; position: absolute; z-index: -1; right: 4vw; bottom: 0; width: calc(2 * var(--disc)); height: var(--disc); border-radius: var(--disc) var(--disc) 0 0; background: linear-gradient(#FFF8DC, #FFE79C); }
@@ -413,7 +448,7 @@ footer .sky::before { content: ""; position: absolute; z-index: -1; right: 4vw; 
   .hello .glints { right: 5vw; top: 1.6rem; width: 33vw; }
   nav { justify-content: flex-end; gap: 0 2.2rem; padding-top: 22px; }
   .dusk h1 { padding-top: 0; }
-  .hello { background: linear-gradient(var(--sea1), var(--sea2) 2.6rem, var(--sea3) 7rem, var(--night)); min-height: max(15.5rem, 31svh); padding: 3.6rem var(--side) 3.4rem calc(var(--side) + var(--name) + 4vw); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; }
+  .hello { background: linear-gradient(var(--sea1), var(--sea2) 2.6rem, var(--sea3) 7rem, var(--night)); min-height: max(17.4rem, 34svh); padding: 3.6rem var(--side) 3.4rem calc(var(--side) + var(--name) + 4vw); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; }
   .hello p:not(.in) { font-size: clamp(1.625rem, 1.75vw, 2.4rem); max-width: 17em; margin-bottom: 1.5rem; }
   @media (max-height: 50rem) {   /* low laptop screens: name and button stay on the first screen */
     .dusk { --name: min(54vw, 74svh); }
@@ -424,7 +459,7 @@ footer .sky::before { content: ""; position: absolute; z-index: -1; right: 4vw; 
   }
   .eight { gap: 4rem 2.6rem; }
   .eight h3 { font-size: 2.35rem; }
-  .panes { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px; box-shadow: 0 0 0 14px #10102F, 0 18px 0 14px #3F3B7E; }
+  .panes { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 14px; box-shadow: 0 0 0 14px #10102F, 0 18px 0 14px #3F3B7E; }
   .panes::before { --out: 20rem; inset: calc(-1 * var(--out)) -26%; }
   .panes li { padding: 2.2rem 1.9rem 0; }
   .panes h3 { font-size: 16.4cqi; }
@@ -436,16 +471,17 @@ footer .sky::before { content: ""; position: absolute; z-index: -1; right: 4vw; 
   .why h2 { max-width: 4em; }
   .why .lead { max-width: min(15.5em, 27vw); }
   .map { --rx: 13%; --ry: 18%; position: absolute; z-index: -1; top: 0; left: 0; width: 100%; margin: 0; }
-  .spot { background-image: url("images/europe-wide.svg"); }
   :root:has(:is(#nuclear, #space):checked) .map { --x: 81%; --y: 52.5%; }
   :root:has(:is(#ai, #biology, #quantum):checked) .map { --x: 50.5%; --y: 61%; }
   :root:has(:is(#chemistry, #cyber):checked) .map { --x: 57.5%; --y: 26%; }
   :root:has(#climate:checked) .map { --x: 67%; --y: 45%; }
-  .where { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.6rem; }
-  .where h3 { font-size: 2.6rem; }
-  .ways { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .ways h3 { font-size: min(8.6vw, 9.4rem); }
-  .ways img { margin-bottom: calc(-.7 * min(8.6vw, 9.4rem)); }
+  .where { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2rem; }
+  .where li { display: block; container-type: inline-size; }
+  .dial { width: min(100%, 11.5rem); margin-bottom: 1.8rem; }
+  .where h3 { font-size: min(2.8rem, 20.5cqi); white-space: nowrap; }
+  .ways { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem 2.4rem; }
+  .ways h3 { font-size: min(6.7vw, 7.6rem); }
+  .ways img { margin-bottom: calc(-.7 * min(6.7vw, 7.6rem)); }
   .ways h3 + p { padding-top: 2.2rem; }
   .street { grid-template-columns: repeat(9, minmax(0, 1fr)); margin: .6rem 0 0; }
   .street::before { content: ""; position: absolute; z-index: -1; left: calc(-1 * var(--side)); right: calc(-1 * var(--side)); bottom: 0; height: 7.2rem; background: var(--quay); }   /* the quay goes on to both sides */
@@ -481,7 +517,7 @@ footer .sky::before { content: ""; position: absolute; z-index: -1; right: 4vw; 
 
 /* The lights go on, one after the other. People who switch off animations see them lit at once. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .eight img, .where p, .village .l, .ripples .l, .street i, .map img, .spot { transition: opacity .5s, filter .5s, background-color .5s; }
+  .eight img, .where p, .village .l, .ripples .l, .street i { transition: opacity .5s, filter .5s, background-color .5s; }
   .map { transition: --x .9s, --y .9s; }
   .l { animation: on .5s ease-out both; animation-delay: calc(.5s + var(--i) * .26s); }
   .l.r { animation-name: shine; }
@@ -519,7 +555,7 @@ footer .sky::before { content: ""; position: absolute; z-index: -1; right: 4vw; 
   :root { color-scheme: only light; --ink: #17163F; --house: #17163F; --roomtext: #17163F; --cream: #17163F; --moon: #17163F; --row1: #3F3573; --row2: #2B285F; --row3: #17163F; --side: 0px; }
   body { background: none; font-size: 11pt; }
   .dusk, .sky, .hello, .dusk .sky, footer .sky, .foot, .awake, .cities, .why, .groups, .events, .place, .mirrored, .do, .river, .night, .who, .post { min-height: 0; background: none; color: #17163F; }
-  nav, .bar, .wake, .two, .skip, .in, .tonight, .all, .follow, .yours, .dusk .ripples, .dusk .mirror, .heaven, .moon, .hills, .shore, .glints, .day, .far-stars, .room, .map, .where p::before, .street div, .scene, .caption, .still, .foot::before, .mirrored::before, .mirrored::after, .panes::before, .awake::before, .groups::before, .place::before, .place::after, .events article::before, footer .sky::before, .eight input + label::before, .panes .lit, .hello .go { display: none; }
+  nav, .bar, .wake, .two, .skip, .in, .tonight, .all, .follow, .yours, .dusk .ripples, .dusk .mirror, .heaven, .moon, .hills, .shore, .glints, .day, .far-stars, .room, .where p::before, .street div, .scene, .caption, .still, .foot::before, .mirrored::before, .mirrored::after, .panes::before, .awake::before, .groups::before, .place::before, .place::after, .events article::before, footer .sky::before, .eight input + label::before, .panes .lit, .hello .go { display: none; }
   .keep::after { content: none; }
   section, footer, .hello, .mirrored, .foot, .night, .river, .where p { padding: 0; }
   section { margin-top: 1.05cm; }
@@ -543,7 +579,7 @@ footer .sky::before { content: ""; position: absolute; z-index: -1; right: 4vw; 
   .since b { font-size: 20pt; }
   footer { min-height: 0; margin-top: .8cm; }
   .ways { grid-template-columns: repeat(3, 1fr); }
-  .where { grid-template-columns: repeat(4, 1fr); gap: .5cm; margin-top: .6cm; }
+  .where { grid-template-columns: repeat(3, 1fr); gap: .5cm; margin-top: .6cm; } .where li { display: block; container-type: normal; } .dial, .where time, .only-js { display: none !important; }
   .where h3, .pisa h3 { font-size: 16pt; }
   .where p, .where b, .pisa p, .river { font-size: 10pt; }
   .pisa { margin-top: .8cm; }

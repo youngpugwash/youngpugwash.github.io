@@ -1,4 +1,4 @@
-/* Young Pugwash Europe. The visitor chooses one light and the page follows it.
+/* Young Pugwash. The visitor chooses one light and the page follows it.
    Without this file the pages still work. It does not store or send any data. */
 (function () {
   const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
@@ -18,7 +18,7 @@
   const menu = $('nav');
   if (menu && 'inert' in menu) {
     const bar = document.createElement('div'), top = document.createElement('a'), icon = new Image();
-    icon.src = 'images/icon.svg'; icon.alt = home ? 'To the top' : 'Young Pugwash Europe'; icon.width = icon.height = 30;
+    icon.src = 'images/icon.svg'; icon.alt = home ? 'To the top' : 'Young Pugwash'; icon.width = icon.height = 30;
     top.className = 'top-link'; top.href = home ? '#' : 'index.html'; top.append(icon);
     bar.className = 'bar'; bar.setAttribute('role', 'navigation'); bar.setAttribute('aria-label', 'Menu, again'); bar.inert = true;
     bar.append(top, ...[...menu.querySelectorAll('a:not(.home)')].map(a => a.cloneNode(true)));
@@ -102,16 +102,10 @@
     country.addEventListener('input', () => {
       country.style.setProperty('--n', Math.max(12, country.value.length)); follow();
       // is there a group already? Then show the way to its window
-      const typed = words(country.value), group = all('[data-near]').find(li => li.dataset.near.split(',').some(w => typed.includes(words(w)))), near = $('.start .near');
-      const world = !group && $('.start').dataset.world.split(',').some(w => typed.includes(words(w)));
-      $('.start').classList.toggle('known', !!group || world);
-      if (world) {
-        if (near.dataset.group !== 'world' || !near.textContent) {
-          const b = document.createElement('strong'), a = document.createElement('a');
-          b.textContent = 'There is already a light. '; a.href = 'https://isyp.org/national-groups/'; a.textContent = 'Find it on the list of ISYP';
-          near.dataset.group = 'world'; near.replaceChildren(b, a);
-        }
-      } else if (!group) near.textContent = '';
+      const typed = words(country.value), group = all('[data-near]').find(li => li.dataset.near.split(',').some(w => typed.includes(words(w)) || (typed.length > 5 && words(w).startsWith(typed.trimEnd())))), near = $('.start .near');
+      all('.world a').forEach(x => x.classList.toggle('here', !!group && x.hash === '#' + group.id));
+      $('.start').classList.toggle('known', !!group);
+      if (!group) near.textContent = '';
       else if (near.dataset.group !== group.id || !near.textContent) {
         const b = document.createElement('strong'), a = document.createElement('a');
         b.textContent = 'There is already a light. '; a.href = '#' + group.id; a.textContent = 'Go to ' + group.querySelector('h3').textContent;
@@ -122,6 +116,20 @@
     const h = now.getHours();
     if (h > 21 || h < 5) question = asks.textContent = ask.dataset.all = 'It is ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '. What keeps you awake?';
   }
+  // the wall of clocks: the time in each city. At night the clock is lit.
+  document.documentElement.classList.add('js');
+  all('.dial').forEach(d => { d.append(document.createElement('i')); d.nextElementSibling.append(document.createElement('time')); });
+  function tick() {
+    const t = new Date();
+    all('.dial').forEach(d => {
+      let s; try { s = t.toLocaleTimeString('en-GB', { timeZone: d.dataset.zone, hour: '2-digit', minute: '2-digit' }); } catch (e) { return; }
+      const [h, m] = s.split(':').map(Number);
+      d.style.setProperty('--h', (h % 12 * 30 + m / 2) + 'deg'); d.style.setProperty('--m', m * 6 + 'deg');
+      d.classList.toggle('lamp-on', h < 6 || h > 19); d.classList.toggle('low-sun', h === 6 || h === 7 || h === 18 || h === 19);
+      d.nextElementSibling.lastChild.textContent = s;
+    });
+  }
+  if ($('.dial')) { tick(); setInterval(tick, 15000); }
   // the clock on the table shows the time of the visitor
   all('.clock').forEach(c => {
     c.querySelector('.hour').setAttribute('transform', 'rotate(' + (now.getHours() % 12 * 30 + now.getMinutes() / 2) + ' 48 56)');
