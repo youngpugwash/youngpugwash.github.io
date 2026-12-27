@@ -2,7 +2,7 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//Young Pugwash//Events//EN
 CALSCALE:GREGORIAN
-X-WR-CALNAME:What governments discuss in 2027
+X-WR-CALNAME:What governments will discuss in 2027
 BEGIN:VEVENT
 UID:governments-1-1-2027@youngpugwash
 DTSTAMP:20261226T200000Z
@@ -10,8 +10,8 @@ DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270306
 SUMMARY:Rules for autonomous weapons
 LOCATION:Geneva
-DESCRIPTION:Experts from the governments start to write a common text. It
-  is still open whether it will be binding. Their report is due in 2028.
+DESCRIPTION:Government experts will start to write a common text. It is s
+ till open whether it will be binding. Their report is due in 2028.
 URL:https://meetings.unoda.org/ccw-/convention-on-certain-conventional-we
  apons-group-of-governmental-experts-on-lethal-autonomous-weapons-systems
  -2027
@@ -24,8 +24,8 @@ DTSTART;VALUE=DATE:20270830
 DTEND;VALUE=DATE:20270904
 SUMMARY:Rules for autonomous weapons
 LOCATION:Geneva
-DESCRIPTION:Experts from the governments start to write a common text. It
-  is still open whether it will be binding. Their report is due in 2028.
+DESCRIPTION:Government experts will start to write a common text. It is s
+ till open whether it will be binding. Their report is due in 2028.
 URL:https://meetings.unoda.org/ccw-/convention-on-certain-conventional-we
  apons-group-of-governmental-experts-on-lethal-autonomous-weapons-systems
  -2027
@@ -36,10 +36,10 @@ UID:governments-2-1-2027@youngpugwash
 DTSTAMP:20261226T200000Z
 DTSTART;VALUE=DATE:20270405
 DTEND;VALUE=DATE:20270410
-SUMMARY:An arms race in space
+SUMMARY:Preventing an arms race in space
 LOCATION:Geneva
-DESCRIPTION:A working group for all members of the United Nations looks f
- or common proposals. It has time until 2028.
+DESCRIPTION:A working group that is open to all members of the United Nat
+ ions will look for common proposals. It has until 2028.
 URL:https://meetings.unoda.org/open-ended-working-group-on-prevention-of-
  an-arms-race-in-outer-space-2025
 TRANSP:TRANSPARENT
@@ -49,10 +49,10 @@ UID:governments-2-2-2027@youngpugwash
 DTSTAMP:20261226T200000Z
 DTSTART;VALUE=DATE:20270719
 DTEND;VALUE=DATE:20270724
-SUMMARY:An arms race in space
+SUMMARY:Preventing an arms race in space
 LOCATION:Geneva
-DESCRIPTION:A working group for all members of the United Nations looks f
- or common proposals. It has time until 2028.
+DESCRIPTION:A working group that is open to all members of the United Nat
+ ions will look for common proposals. It has until 2028.
 URL:https://meetings.unoda.org/open-ended-working-group-on-prevention-of-
  an-arms-race-in-outer-space-2025
 TRANSP:TRANSPARENT
@@ -64,8 +64,8 @@ DTSTART;VALUE=DATE:20270503
 DTEND;VALUE=DATE:20270505
 SUMMARY:Global Dialogue on AI Governance
 LOCATION:New York
-DESCRIPTION:Governments meet researchers\, companies and civil society. I
- n 2026\, 163 countries took part.
+DESCRIPTION:Governments will meet researchers\, companies and civil socie
+ ty. In 2026\, 163 countries took part.
 URL:https://www.un.org/global-dialogue-ai-governance/en
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -76,8 +76,8 @@ DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270717
 SUMMARY:The ban on biological weapons
 LOCATION:Geneva
-DESCRIPTION:The member states review their treaty of 1975. They decide on
-  scientific advisers and on new talks about checks.
+DESCRIPTION:The member states will review their treaty of 1975. They will
+  decide on scientific advisers and on new talks about checks.
 URL:https://meetings.unoda.org/bwc-revcon/biological-weapons-convention-t
  enth-review-conference-2027
 TRANSP:TRANSPARENT
@@ -89,8 +89,8 @@ DTSTART;VALUE=DATE:20271108
 DTEND;VALUE=DATE:20271120
 SUMMARY:UN climate conference
 LOCATION:Addis Ababa
-DESCRIPTION:Ethiopia is the host. It is the first of these conferences in
-  Africa since 2022.
+DESCRIPTION:Ethiopia is the host. It will be the first of these conferenc
+ es in Africa since 2022.
 URL:https://unfccc.int/sites/default/files/resource/COP31_2g_dates_venues
  _auv..pdf
 TRANSP:TRANSPARENT
@@ -102,8 +102,8 @@ DTSTART;VALUE=DATE:20271122
 DTEND;VALUE=DATE:20271127
 SUMMARY:The ban on chemical weapons
 LOCATION:The Hague
-DESCRIPTION:The 193 member states of the OPCW hold their yearly conferenc
- e.
+DESCRIPTION:The 193 member states of the OPCW will hold their yearly conf
+ erence.
 URL:https://www.opcw.org/sites/default/files/documents/2025/12/c3005%28e%
  29.pdf
 TRANSP:TRANSPARENT

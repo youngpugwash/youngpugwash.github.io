@@ -19,8 +19,9 @@
   <link rel="icon" href="images/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="images/icon-180.png">
   <link rel="preload" href="fonts/head-ar.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="languages.css">
+  <script>document.documentElement.className = 'js'</script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="languages.css?v=5">
   <link rel="alternate" hreflang="ar" href="https://youngpugwash.org/ar.html">
   <link rel="alternate" hreflang="de" href="https://youngpugwash.org/de.html">
   <link rel="alternate" hreflang="en" href="https://youngpugwash.org/">
@@ -98,33 +99,33 @@
 
   <main>
     <section class="paper" id="start" aria-labelledby="here">
-      <div class="split">
+      <div class="split pick">
       <div><h2 id="here">ابدأ من هنا</h2><p class="lead">اختر ما ينطبق عليك.</p></div>
       <div class="rows">
-        <details name="who"><summary>الطلاب</summary>
-          <div><p>ألا تجد بلدك؟ يمكنك أن تبدأ مجموعة. يكفي ثلاثة أشخاص.</p>
-          <p class="links"><a href="#groups">ابحث عن مجموعتك</a></p></div></details>
+        <details name="who" open><summary>الطلاب</summary>
+          <div><p>في عشرين مكانًا حول العالم توجد مجموعة أو تتشكّل مجموعة جديدة. ألا توجد مجموعة بالقرب منك؟ يكفي ثلاثة أشخاص للبدء.</p>
+          <p class="acts"><a class="go" href="#groups">ابحث عن مجموعتك</a> <a href="#first">لقاؤكم الأول</a></p></div></details>
         <details name="who"><summary>المهنيون الشباب</summary>
           <div><p>تعلّم، التقِ، انشر، تحدّث.</p>
-          <p class="links"><a href="#do">ما يمكنك أن تفعله</a> <a href="events.html" hreflang="en">المواعيد القادمة</a></p></div></details>
+          <p class="acts"><a class="go" href="#do">ما يمكنك أن تفعله</a> <a href="events.html" hreflang="en">المواعيد القادمة</a></p></div></details>
         <details name="who"><summary>المعلمون والأساتذة</summary>
           <div><p>استخدموا إحدى حالاتنا الست عشرة في ندوة. دعوا كل شخص يقرر قبل أن تعرضوا ما حدث.</p>
-          <p class="links"><a href="nights.html" hreflang="en">اختر حالة</a> <a href="library.html" hreflang="en">المكتبة</a></p></div></details>
+          <p class="acts"><a class="go" href="nights.html" hreflang="en">اختر حالة</a> <a href="library.html" hreflang="en">المكتبة</a></p></div></details>
         <details name="who"><summary>الباحثون والمهندسون</summary>
           <div><p>احكوا لمجموعة عن قرار كان عليكم أن تتخذوه في عملكم.</p>
-          <p class="links"><a href="mailto:office@isyp.org?subject=I%20would%20like%20to%20talk%20to%20a%20group&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20talk%20to%20a%20Young%20Pugwash%20group.%0D%0AMy%20languages%3A%20%0D%0A%0D%0AThank%20you">اكتب إلى ISYP</a> <a href="groups.html" hreflang="en">كل المجموعات</a></p></div></details>
+          <p class="acts"><a class="go" href="mailto:office@isyp.org?subject=I%20would%20like%20to%20talk%20to%20a%20group&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20talk%20to%20a%20Young%20Pugwash%20group.%0D%0AMy%20languages%3A%20%0D%0A%0D%0AThank%20you">اكتب إلى ISYP</a> <a href="groups.html" hreflang="en">كل المجموعات</a></p></div></details>
         <details name="who"><summary>الحكومة والقوات المسلحة</summary>
           <div><p>نرحب بالدبلوماسيين والعسكريين وموظفي الدولة ضيوفًا. وهم يتحدثون بصفتهم الشخصية.</p>
-          <p class="links"><a href="mailto:office@isyp.org?subject=I%20would%20like%20to%20join%20a%20talk&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20join%20a%20talk%20with%20a%20Young%20Pugwash%20group.%0D%0AMy%20languages%3A%20%0D%0A%0D%0AThank%20you">اكتب إلى ISYP</a> <a href="#rules">قواعدنا الأربع</a></p></div></details>
+          <p class="acts"><a class="go" href="mailto:office@isyp.org?subject=I%20would%20like%20to%20join%20a%20talk&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20join%20a%20talk%20with%20a%20Young%20Pugwash%20group.%0D%0AMy%20languages%3A%20%0D%0A%0D%0AThank%20you">اكتب إلى ISYP</a> <a href="#rules">قواعدنا الأربع</a></p></div></details>
         <details name="who"><summary>الصحفيون</summary>
           <div><p>تعرض حالاتنا مصادرها. يمكنكم استخدام الشعار والصور. وكل مجموعة تتحدث عن نفسها.</p>
-          <p class="links"><a href="about.html#files" hreflang="en">الشعار</a> <a href="history.html" hreflang="en">التاريخ</a></p></div></details>
+          <p class="acts"><a class="go" href="about.html#files" hreflang="en">الشعار</a> <a href="history.html" hreflang="en">التاريخ</a></p></div></details>
         <details name="who"><summary>المؤسسات والجهات المانحة</summary>
           <div><p>يدير متطوعون المجموعات. اسألونا عن الخطوة القادمة وما تحتاج إليه.</p>
-          <p class="links"><a href="mailto:office@isyp.org?subject=Support%20for%20Young%20Pugwash&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20know%20more%20about%20Young%20Pugwash.%0D%0AI%20write%20for%3A%20%0D%0AMy%20question%3A%20%0D%0A%0D%0AThank%20you">اكتب إلى ISYP</a> <a href="files/young-pugwash-one-page.pdf" hreflang="en">PDF (EN)</a></p></div></details>
+          <p class="acts"><a class="go" href="mailto:office@isyp.org?subject=Support%20for%20Young%20Pugwash&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20know%20more%20about%20Young%20Pugwash.%0D%0AI%20write%20for%3A%20%0D%0AMy%20question%3A%20%0D%0A%0D%0AThank%20you">اكتب إلى ISYP</a> <a href="young-pugwash-one-page.pdf" hreflang="en">PDF (EN)</a></p></div></details>
         <details name="who"><summary>منظمو المجموعات</summary>
           <div><p>صححوا نصكم في هذا الموقع، أو أرسلوا إلينا مواعيدكم، أو اصنعوا شعارًا لبلدكم.</p>
-          <p class="links"><a href="mailto:office@isyp.org?subject=Our%20group%20on%20the%20Young%20Pugwash%20website&amp;body=Hello%2C%0D%0A%0D%0AOur%20group%3A%20%0D%0APlease%20change%20or%20add%20this%3A%20%0D%0A%0D%0AThank%20you">اكتبوا إلينا</a> <a href="make.html?logo" hreflang="en">اصنع شعارًا</a></p></div></details>
+          <p class="acts"><a class="go" href="mailto:office@isyp.org?subject=Our%20group%20on%20the%20Young%20Pugwash%20website&amp;body=Hello%2C%0D%0A%0D%0AOur%20group%3A%20%0D%0APlease%20change%20or%20add%20this%3A%20%0D%0A%0D%0AThank%20you">اكتبوا إلينا</a> <a href="make.html?logo" hreflang="en">اصنع شعارًا</a></p></div></details>
       </div>
       </div>
     </section>
@@ -226,12 +227,12 @@
 
     <section class="night" id="groups" aria-labelledby="near">
       <h2 id="near">ابحث عن مجموعتك</h2>
-      <p class="lead">توجد مجموعات في عشرين مكانًا حول العالم. اختر مكانًا. النصوص خلف الأسماء بالإنجليزية.</p>
+      <p class="lead">في عشرين مكانًا حول العالم توجد مجموعة أو تتشكّل مجموعة جديدة. اختر مكانًا. النصوص خلف الأسماء بالإنجليزية.</p>
       <!-- THE WORLD. A drawing: every small light is a town, every window is a group. It shows no borders. To add a window, copy one "a", change the name and the two numbers. -->
       <div class="world" aria-hidden="true" dir="ltr"><img src="images/world.svg" alt="" width="1395" height="740" loading="lazy"><a href="groups.html#brussels" tabindex="-1" data-name="بروكسل" style="left:45.77%;top:18.3%"></a><a href="groups.html#canada" tabindex="-1" data-name="كندا" style="left:21.18%;top:21.63%"></a><a href="groups.html#croatia" tabindex="-1" data-name="كرواتيا" style="left:49.32%;top:21.31%"></a><a href="groups.html#france" tabindex="-1" data-name="فرنسا" style="left:43.98%;top:21.62%"></a><a href="groups.html#germany" tabindex="-1" data-name="ألمانيا" style="left:48.85%;top:16.02%"></a><a href="groups.html#india" tabindex="-1" data-name="الهند" style="left:70.03%;top:46.35%"></a><a href="groups.html#iran" tabindex="-1" data-name="إيران" style="left:59.41%;top:28.1%"></a><a href="groups.html#israel" tabindex="-1" data-name="إسرائيل" style="left:54.5%;top:31.1%"></a><a href="groups.html#italy" tabindex="-1" data-name="إيطاليا" style="left:47.54%;top:24.49%"></a><a href="groups.html#japan" tabindex="-1" data-name="اليابان" style="left:86.31%;top:28.1%"></a><a href="groups.html#kazakhstan" tabindex="-1" data-name="كازاخستان" style="left:63.63%;top:17.07%"></a><a href="groups.html#netherlands" tabindex="-1" data-name="هولندا" style="left:45.59%;top:14.59%"></a><a href="groups.html#nigeria" tabindex="-1" data-name="نيجيريا" style="left:45.93%;top:49.73%"></a><a href="groups.html#pakistan" tabindex="-1" data-name="باكستان" style="left:66.21%;top:29.63%"></a><a href="groups.html#russia" tabindex="-1" data-name="روسيا" style="left:54.09%;top:14.19%"></a><a href="groups.html#safrica" tabindex="-1" data-name="الجنوب الأفريقي" style="left:52.28%;top:78.9%"></a><a href="groups.html#spain" tabindex="-1" data-name="إسبانيا" style="left:42.44%;top:25.18%"></a><a href="groups.html#uganda" tabindex="-1" data-name="أوغندا" style="left:54.33%;top:57.16%"></a><a href="groups.html#uk" tabindex="-1" data-name="المملكة المتحدة" style="left:42.71%;top:15.83%"></a><a href="groups.html#usa" tabindex="-1" data-name="الولايات المتحدة" style="left:21.06%;top:26.49%"></a></div>
       <p class="places"><a href="groups.html#brussels" hreflang="en">بروكسل</a> <a href="groups.html#canada" hreflang="en">كندا</a> <a href="groups.html#croatia" hreflang="en">كرواتيا</a> <a href="groups.html#france" hreflang="en">فرنسا</a> <a href="groups.html#germany" hreflang="en">ألمانيا</a> <a href="groups.html#india" hreflang="en">الهند</a> <a href="groups.html#iran" hreflang="en">إيران</a> <a href="groups.html#israel" hreflang="en">إسرائيل</a> <a href="groups.html#italy" hreflang="en">إيطاليا</a> <a href="groups.html#japan" hreflang="en">اليابان</a> <a href="groups.html#kazakhstan" hreflang="en">كازاخستان</a> <a href="groups.html#netherlands" hreflang="en">هولندا</a> <a href="groups.html#nigeria" hreflang="en">نيجيريا</a> <a href="groups.html#pakistan" hreflang="en">باكستان</a> <a href="groups.html#russia" hreflang="en">روسيا</a> <a href="groups.html#safrica" hreflang="en">الجنوب الأفريقي</a> <a href="groups.html#spain" hreflang="en">إسبانيا</a> <a href="groups.html#uganda" hreflang="en">أوغندا</a> <a href="groups.html#uk" hreflang="en">المملكة المتحدة</a> <a href="groups.html#usa" hreflang="en">الولايات المتحدة</a></p>
       <p class="care">البريد الإلكتروني ليس سريًا. وفي بعض البلدان توجد قيود على التواصل مع منظمات أجنبية. نرجو أن تتحقق من قواعد بلدك قبل أن تكتب. ويمكنك أن تقرأ كل شيء هنا دون أن تكتب إلينا.</p>
-      <h3 class="under">لقاؤكم الأول</h3>
+      <h3 class="under" id="first">لقاؤكم الأول</h3>
       <p class="lead">ألا تجد بلدك؟ يمكنك أن تبدأ مجموعة. يكفي ثلاثة أشخاص.</p>
       <ol class="grid three steps">
         <li><h3>ادعُ شخصين</h3><p>يُفضّل أن يكونا من تخصصات أخرى.</p></li>
@@ -281,19 +282,23 @@
       <ul class="family">
         <li><h3><a href="https://pugwash.org/" hreflang="en"><bdi>Pugwash</bdi></a></h3><span>1957</span><p>علماء وخبراء آخرون، منذ عام 1957.</p></li>
         <li><h3><a href="https://isyp.org/" hreflang="en"><bdi>ISYP</bdi></a></h3><span>2001</span><p><bdi lang="en">International Student/Young Pugwash</bdi>. تربط بين المجموعات في العالم كله.</p></li>
-        <li><h3><a href="groups.html#brussels" hreflang="en"><bdi>EuSYP</bdi></a></h3><span>2026</span><p><bdi lang="en">European Student/Young Pugwash</bdi>. تربط بين المجموعات في أوروبا. متطوعون من هذه الشبكة أعدّوا هذه الصفحة.</p></li>
+        <li><h3><a href="events.html#pisa" hreflang="en"><bdi>EuSYP</bdi></a></h3><span>2026</span><p><bdi lang="en">European Student/Young Pugwash</bdi>. تربط بين المجموعات في أوروبا. متطوعون من هذه الشبكة أعدّوا هذه الصفحة.</p></li>
         <li class="us"><h3><a href="#groups">مجموعتك</a></h3><p>ابدأ من هنا. لكل مجموعة اسمها وشعارها وخططها.</p></li>
       </ul>
       <h3 class="under">أسئلة وأجوبة</h3>
       <div class="rows two-cols">
+        <div>
         <details><summary>هل يجب أن أكون عالمًا؟</summary><div><p>لا. القانون والتاريخ والفن والفيزياء: كل التخصصات مرحّب بها.</p></div></details>
         <details><summary>هل يدور الحديث عن الأسلحة النووية فقط؟</summary><div><p>لا. بها بدأت بوغواش عام 1957. أما اليوم فنتحدث عن ثمانية موضوعات، منها الذكاء الاصطناعي والبيولوجيا والفضاء.</p></div></details>
         <details><summary>هل يجب أن أكون ضد الأسلحة النووية؟</summary><div><p>لا. يكفي أن يكون لديك سؤال.</p></div></details>
         <details><summary>هل تتحدثون مع أشخاص من كل البلدان؟</summary><div><p>نعم. الحديث مع شخص لا يعني الاتفاق معه. في عام 1957 كان علماء من الولايات المتحدة والاتحاد السوفيتي والصين حول الطاولة نفسها.</p></div></details>
+        </div>
+        <div>
         <details><summary>هل يقف وراء هذا حزب أو حكومة؟</summary><div><p>لا. أعدّ متطوعون هذه الصفحة. وكل مجموعة تقرر بنفسها.</p></div></details>
         <details><summary>كيف تُموَّل المجموعات؟</summary><div><p>يدير متطوعون المجموعات في أوقات فراغهم. أما مؤتمرات بوغواش فهي منظمة مستقلة، تدعمها مؤسسات وحكومات وأفراد.</p></div></details>
         <details><summary>هل من الآمن أن أكتب إليكم؟</summary><div><p>البريد الإلكتروني ليس سريًا. وفي بعض البلدان توجد قيود على التواصل مع منظمات أجنبية. نرجو أن تتحقق من قواعد بلدك قبل أن تكتب. ويمكنك أن تقرأ كل شيء هنا دون أن تكتب إلينا.</p></div></details>
         <details><summary>هل يجب أن أتحدث الإنجليزية؟</summary><div><p>اسأل المجموعة في بلدك. تعمل <bdi lang="en">ISYP</bdi> باللغة الإنجليزية.</p></div></details>
+        </div>
       </div>
     </section>
 
@@ -315,6 +320,6 @@
       <p>الصور رسوم. لا تستخدم هذه الصفحة ملفات تعريف الارتباط ولا أدوات تتبّع. فكرة الموقع وتصميمه: <a href="https://www.linkedin.com/in/joelchristoph"><bdi>Joel Naoki Christoph</bdi></a>.</p>
     </div>
   </footer>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=5" defer></script>
 </body>
 </html>

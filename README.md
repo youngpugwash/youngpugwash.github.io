@@ -59,7 +59,7 @@ At least two members should be owners of this GitHub organisation. If one person
 
 ## Good to know
 
-- The stars on the first page are true: the sky over Pugwash on the evening of 7 July 1957 (01:00 world time on 8 July). They come from the Hipparcos catalogue.
+- The stars on the first page are true: the sky over Pugwash on the evening of 7 July 1957 (01:00 UTC on 8 July). They come from the Hipparcos catalogue.
 - The two lamps on the first page send the letter P in Morse code: short, long, long, short.
 - The website uses no cookies, no trackers and no files from other servers.
 - It follows the rules for people with disabilities (WCAG 2.2, level AA). Please keep the texts in `alt="..."`.

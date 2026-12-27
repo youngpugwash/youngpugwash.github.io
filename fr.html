@@ -20,8 +20,9 @@
   <link rel="apple-touch-icon" href="images/icon-180.png">
   <link rel="preload" href="fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/sofia-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="languages.css">
+  <script>document.documentElement.className = 'js'</script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="languages.css?v=5">
   <link rel="alternate" hreflang="ar" href="https://youngpugwash.org/ar.html">
   <link rel="alternate" hreflang="de" href="https://youngpugwash.org/de.html">
   <link rel="alternate" hreflang="en" href="https://youngpugwash.org/">
@@ -99,33 +100,33 @@
 
   <main>
     <section class="paper" id="start" aria-labelledby="here">
-      <div class="split">
+      <div class="split pick">
       <div><h2 id="here">Commencez ici</h2><p class="lead">Choisissez ce qui vous correspond.</p></div>
       <div class="rows">
-        <details name="who"><summary>Étudiantes et étudiants</summary>
-          <div><p>Votre pays n’est pas là ? Vous pouvez créer un groupe. Trois personnes suffisent.</p>
-          <p class="links"><a href="#groups">Trouvez votre groupe</a></p></div></details>
+        <details name="who" open><summary>Étudiantes et étudiants</summary>
+          <div><p>Dans vingt endroits du monde, un groupe existe ou se prépare. Aucun près de chez vous ? Trois personnes suffisent pour commencer.</p>
+          <p class="acts"><a class="go" href="#groups">Trouvez votre groupe</a> <a href="#first">Votre première réunion</a></p></div></details>
         <details name="who"><summary>Jeunes professionnels</summary>
-          <div><p>Apprendre, se voir, publier, parler.</p>
-          <p class="links"><a href="#do">Ce que vous pouvez faire</a> <a href="events.html" hreflang="en">Prochaines dates</a></p></div></details>
+          <div><p>Apprendre, se rencontrer, publier, parler.</p>
+          <p class="acts"><a class="go" href="#do">Ce que vous pouvez faire</a> <a href="events.html" hreflang="en">Prochaines dates</a></p></div></details>
         <details name="who"><summary>Enseignants et universitaires</summary>
           <div><p>Utilisez un de nos seize cas en séminaire. Laissez chacun décider avant de montrer ce qui s’est passé.</p>
-          <p class="links"><a href="nights.html" hreflang="en">Choisir un cas</a> <a href="library.html" hreflang="en">Bibliothèque</a></p></div></details>
+          <p class="acts"><a class="go" href="nights.html" hreflang="en">Choisir un cas</a> <a href="library.html" hreflang="en">Bibliothèque</a></p></div></details>
         <details name="who"><summary>Chercheurs et ingénieurs</summary>
           <div><p>Racontez à un groupe une décision que vous avez dû prendre dans votre travail.</p>
-          <p class="links"><a href="mailto:office@isyp.org?subject=I%20would%20like%20to%20talk%20to%20a%20group&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20talk%20to%20a%20Young%20Pugwash%20group.%0D%0AI%20work%20or%20worked%20on%3A%20%0D%0AI%20live%20in%3A%20%0D%0AMy%20languages%3A%20%0D%0A%0D%0AThank%20you">Écrire à ISYP</a> <a href="groups.html" hreflang="en">Voir les groupes</a></p></div></details>
+          <p class="acts"><a class="go" href="mailto:office@isyp.org?subject=I%20would%20like%20to%20talk%20to%20a%20group&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20talk%20to%20a%20Young%20Pugwash%20group.%0D%0AI%20work%20or%20worked%20on%3A%20%0D%0AI%20live%20in%3A%20%0D%0AMy%20languages%3A%20%0D%0A%0D%0AThank%20you">Écrire à ISYP</a> <a href="groups.html" hreflang="en">Voir les groupes</a></p></div></details>
         <details name="who"><summary>Gouvernement et forces armées</summary>
           <div><p>Diplomates, militaires et fonctionnaires sont les bienvenus comme invités. Ils parlent à titre personnel.</p>
-          <p class="links"><a href="mailto:office@isyp.org?subject=I%20would%20like%20to%20join%20a%20talk&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20join%20a%20talk%20with%20a%20Young%20Pugwash%20group.%0D%0AI%20work%20in%3A%20%0D%0AMy%20country%3A%20%0D%0AMy%20languages%3A%20%0D%0A%0D%0AThank%20you">Écrire à ISYP</a> <a href="#rules">Nos quatre règles</a></p></div></details>
+          <p class="acts"><a class="go" href="mailto:office@isyp.org?subject=I%20would%20like%20to%20join%20a%20talk&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20join%20a%20talk%20with%20a%20Young%20Pugwash%20group.%0D%0AI%20work%20in%3A%20%0D%0AMy%20country%3A%20%0D%0AMy%20languages%3A%20%0D%0A%0D%0AThank%20you">Écrire à ISYP</a> <a href="#rules">Nos quatre règles</a></p></div></details>
         <details name="who"><summary>Journalistes</summary>
           <div><p>Nos cas indiquent leurs sources. Vous pouvez utiliser le logo et les images. Chaque groupe parle pour lui-même.</p>
-          <p class="links"><a href="about.html#files" hreflang="en">Logo</a> <a href="history.html" hreflang="en">Histoire</a></p></div></details>
+          <p class="acts"><a class="go" href="about.html#files" hreflang="en">Logo</a> <a href="history.html" hreflang="en">Histoire</a></p></div></details>
         <details name="who"><summary>Fondations et donateurs</summary>
           <div><p>Des bénévoles animent les groupes. Demandez-nous quels sont les prochains projets et leurs besoins.</p>
-          <p class="links"><a href="mailto:office@isyp.org?subject=Support%20for%20Young%20Pugwash&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20know%20more%20about%20Young%20Pugwash.%0D%0AI%20write%20for%3A%20%0D%0AMy%20question%3A%20%0D%0A%0D%0AThank%20you">Écrire à ISYP</a> <a href="files/young-pugwash-one-page.pdf" hreflang="en">PDF (EN)</a></p></div></details>
+          <p class="acts"><a class="go" href="mailto:office@isyp.org?subject=Support%20for%20Young%20Pugwash&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20know%20more%20about%20Young%20Pugwash.%0D%0AI%20write%20for%3A%20%0D%0AMy%20question%3A%20%0D%0A%0D%0AThank%20you">Écrire à ISYP</a> <a href="young-pugwash-one-page.pdf" hreflang="en">PDF (EN)</a></p></div></details>
         <details name="who"><summary>Responsables de groupe</summary>
           <div><p>Corrigez votre texte sur ce site, envoyez-nous vos dates ou faites un logo pour votre pays.</p>
-          <p class="links"><a href="mailto:office@isyp.org?subject=Our%20group%20on%20the%20Young%20Pugwash%20website&amp;body=Hello%2C%0D%0A%0D%0AOur%20group%3A%20%0D%0APlease%20change%20or%20add%20this%3A%20%0D%0A%0D%0AThank%20you">Écrivez-nous</a> <a href="make.html?logo" hreflang="en">Faire un logo</a></p></div></details>
+          <p class="acts"><a class="go" href="mailto:office@isyp.org?subject=Our%20group%20on%20the%20Young%20Pugwash%20website&amp;body=Hello%2C%0D%0A%0D%0AOur%20group%3A%20%0D%0APlease%20change%20or%20add%20this%3A%20%0D%0A%0D%0AThank%20you">Écrivez-nous</a> <a href="make.html?logo" hreflang="en">Faire un logo</a></p></div></details>
       </div>
       </div>
     </section>
@@ -162,10 +163,10 @@
               <p class="links"><a href="topics.html#biology" hreflang="en">Les deux avis</a> <a href="nights.html#biology" hreflang="en">Seize cas réels</a> <a href="library.html?biology" hreflang="en">Bibliothèque</a></p>
               <label class="back" for="all">Les huit sujets</label>
             </div></li>
-          <li class="chemistry"><input type="radio" name="light" id="chemistry" value="Chimie"><label class="tile" for="chemistry"><img src="images/figure-chemistry.svg" alt="" width="160" height="160"><span><b>Chimie</b><span>Et si les gaz toxiques devenaient normaux ?</span></span></label>
+          <li class="chemistry"><input type="radio" name="light" id="chemistry" value="Chimie"><label class="tile" for="chemistry"><img src="images/figure-chemistry.svg" alt="" width="160" height="160"><span><b>Chimie</b><span>Et si les gaz toxiques devenaient banals ?</span></span></label>
             <div class="panel">
               <h3>Chimie</h3>
-              <p class="q">Et si les gaz toxiques devenaient normaux ?</p>
+              <p class="q">Et si les gaz toxiques devenaient banals ?</p>
               <p>Elle nourrit aussi des milliards de personnes.</p>
               <p class="links"><a href="topics.html#chemistry" hreflang="en">Les deux avis</a> <a href="nights.html#chemistry" hreflang="en">Seize cas réels</a> <a href="library.html?chemistry" hreflang="en">Bibliothèque</a></p>
               <label class="back" for="all">Les huit sujets</label>
@@ -182,7 +183,7 @@
             <div class="panel">
               <h3>Technologie quantique</h3>
               <p class="q">Et si aucun secret n’était sûr ?</p>
-              <p>Ses horloges guident déjà votre carte.</p>
+              <p>Ses horloges vous guident déjà sur la carte.</p>
               <p class="links"><a href="topics.html#quantum" hreflang="en">Les deux avis</a> <a href="nights.html#quantum" hreflang="en">Seize cas réels</a> <a href="library.html?quantum" hreflang="en">Bibliothèque</a></p>
               <label class="back" for="all">Les huit sujets</label>
             </div></li>
@@ -227,12 +228,12 @@
 
     <section class="night" id="groups" aria-labelledby="near">
       <h2 id="near">Trouvez votre groupe</h2>
-      <p class="lead">Il y a un groupe dans vingt endroits du monde. Choisissez. Les textes derrière les noms sont en anglais.</p>
+      <p class="lead">Dans vingt endroits du monde, un groupe existe ou se prépare. Choisissez un lieu. Les textes derrière les noms sont en anglais.</p>
       <!-- THE WORLD. A drawing: every small light is a town, every window is a group. It shows no borders. To add a window, copy one "a", change the name and the two numbers. -->
       <div class="world" aria-hidden="true" dir="ltr"><img src="images/world.svg" alt="" width="1395" height="740" loading="lazy"><a href="groups.html#brussels" tabindex="-1" data-name="Bruxelles" style="left:45.77%;top:18.3%"></a><a href="groups.html#canada" tabindex="-1" data-name="Canada" style="left:21.18%;top:21.63%"></a><a href="groups.html#croatia" tabindex="-1" data-name="Croatie" style="left:49.32%;top:21.31%"></a><a href="groups.html#france" tabindex="-1" data-name="France" style="left:43.98%;top:21.62%"></a><a href="groups.html#germany" tabindex="-1" data-name="Allemagne" style="left:48.85%;top:16.02%"></a><a href="groups.html#india" tabindex="-1" data-name="Inde" style="left:70.03%;top:46.35%"></a><a href="groups.html#iran" tabindex="-1" data-name="Iran" style="left:59.41%;top:28.1%"></a><a href="groups.html#israel" tabindex="-1" data-name="Israël" style="left:54.5%;top:31.1%"></a><a href="groups.html#italy" tabindex="-1" data-name="Italie" style="left:47.54%;top:24.49%"></a><a href="groups.html#japan" tabindex="-1" data-name="Japon" style="left:86.31%;top:28.1%"></a><a href="groups.html#kazakhstan" tabindex="-1" data-name="Kazakhstan" style="left:63.63%;top:17.07%"></a><a href="groups.html#netherlands" tabindex="-1" data-name="Pays-Bas" style="left:45.59%;top:14.59%"></a><a href="groups.html#nigeria" tabindex="-1" data-name="Nigeria" style="left:45.93%;top:49.73%"></a><a href="groups.html#pakistan" tabindex="-1" data-name="Pakistan" style="left:66.21%;top:29.63%"></a><a href="groups.html#russia" tabindex="-1" data-name="Russie" style="left:54.09%;top:14.19%"></a><a href="groups.html#safrica" tabindex="-1" data-name="Afrique australe" style="left:52.28%;top:78.9%"></a><a href="groups.html#spain" tabindex="-1" data-name="Espagne" style="left:42.44%;top:25.18%"></a><a href="groups.html#uganda" tabindex="-1" data-name="Ouganda" style="left:54.33%;top:57.16%"></a><a href="groups.html#uk" tabindex="-1" data-name="Royaume-Uni" style="left:42.71%;top:15.83%"></a><a href="groups.html#usa" tabindex="-1" data-name="États-Unis" style="left:21.06%;top:26.49%"></a></div>
       <p class="places"><a href="groups.html#brussels" hreflang="en">Bruxelles</a> <a href="groups.html#canada" hreflang="en">Canada</a> <a href="groups.html#croatia" hreflang="en">Croatie</a> <a href="groups.html#france" hreflang="en">France</a> <a href="groups.html#germany" hreflang="en">Allemagne</a> <a href="groups.html#india" hreflang="en">Inde</a> <a href="groups.html#iran" hreflang="en">Iran</a> <a href="groups.html#israel" hreflang="en">Israël</a> <a href="groups.html#italy" hreflang="en">Italie</a> <a href="groups.html#japan" hreflang="en">Japon</a> <a href="groups.html#kazakhstan" hreflang="en">Kazakhstan</a> <a href="groups.html#netherlands" hreflang="en">Pays-Bas</a> <a href="groups.html#nigeria" hreflang="en">Nigeria</a> <a href="groups.html#pakistan" hreflang="en">Pakistan</a> <a href="groups.html#russia" hreflang="en">Russie</a> <a href="groups.html#safrica" hreflang="en">Afrique australe</a> <a href="groups.html#spain" hreflang="en">Espagne</a> <a href="groups.html#uganda" hreflang="en">Ouganda</a> <a href="groups.html#uk" hreflang="en">Royaume-Uni</a> <a href="groups.html#usa" hreflang="en">États-Unis</a></p>
       <p class="care">Un e-mail n’est pas secret. Dans certains pays, les contacts avec des organisations étrangères sont limités. Vérifiez les règles de votre pays avant d’écrire. Vous pouvez tout lire ici sans nous écrire.</p>
-      <h3 class="under">Votre première réunion</h3>
+      <h3 class="under" id="first">Votre première réunion</h3>
       <p class="lead">Votre pays n’est pas là ? Vous pouvez créer un groupe. Trois personnes suffisent.</p>
       <ol class="grid three steps">
         <li><h3>Invitez deux personnes</h3><p>De préférence d’autres disciplines.</p></li>
@@ -245,7 +246,7 @@
       <h2 id="can">Ce que vous pouvez faire</h2>
       <ul class="grid four">
         <li><h3>Apprendre</h3><p>L’African Atomic Policy Lab est un cours en ligne gratuit d’ISYP. Il y a aussi des programmes pour l’Asie du Sud et au Royaume-Uni.</p><p class="links"><a href="https://isyp.org/african-atomic-policy-lab-aapl/" hreflang="en">Voir le cours</a></p></li>
-        <li><h3>Se voir</h3><p>En 2026, des groupes de nombreux pays se sont retrouvés en ligne. 70 à 80 personnes sont venues à Pise pour la première conférence européenne.</p><p class="links"><a href="events.html" hreflang="en">Prochaine date</a></p></li>
+        <li><h3>Se rencontrer</h3><p>En 2026, des groupes de nombreux pays se sont retrouvés en ligne. 70 à 80 personnes sont venues à Pise pour la première conférence européenne.</p><p class="links"><a href="events.html" hreflang="en">Prochaine date</a></p></li>
         <li><h3>Publier</h3><p>ISYP vous aide pour votre premier article.</p><p class="links"><a href="https://isyp.org/get-involved/" hreflang="en">L’aide d’ISYP</a></p></li>
         <li><h3>Parler</h3><p>En 2026, des membres d’ISYP ont présidé des séances lors d’une conférence des Nations unies à New York.</p><p class="links"><a href="https://pugwash.org/2026/05/14/npt-side-event-arms-control-initiatives-to-advance-article-vi-obligations/" hreflang="en">Une séance</a></p></li>
       </ul>
@@ -259,7 +260,7 @@
         <li><b>1957</b> 22 scientifiques se réunissent à Pugwash.</li>
         <li><b>1979</b> Les premiers groupes Student Pugwash naissent aux États-Unis et au Canada.</li>
         <li><b>1995</b> Les Conférences Pugwash et Joseph Rotblat reçoivent le prix Nobel de la paix.</li>
-        <li><b>2001</b> International Student/Young Pugwash commence.</li>
+        <li><b>2001</b> International Student/Young Pugwash voit le jour.</li>
         <li><b>2026</b> Des groupes de cinq pays organisent avec ISYP la première conférence européenne à Pise.</li>
         <li><b>2027</b> En juillet, la première rencontre aura 70 ans.</li>
       </ol>
@@ -269,12 +270,12 @@
     <section class="night" id="rules" aria-labelledby="agree" style="padding-bottom:0">
       <h2 id="agree">Vous pouvez ne pas être d’accord</h2>
       <ol class="grid four steps">
-        <li><h3>Parlez en votre nom</h3><p>Vous ne parlez pas pour votre gouvernement, votre armée ou votre université. Pugwash fait ainsi depuis 1957.</p></li>
+        <li><h3>Parlez en votre nom</h3><p>Vous ne parlez pas pour votre gouvernement, votre armée ou votre université. Pugwash fonctionne ainsi depuis 1957.</p></li>
         <li><h3>Dites ce que vous pensez</h3><p>Les armes gardent-elles la paix ? Ou la mettent-elles en danger ? À cette table, les avis sont différents. Le vôtre aussi.</p></li>
         <li><h3>Ne citez pas de noms</h3><p>Après une réunion, vous pouvez raconter ce que vous avez entendu. Vous ne dites pas qui l’a dit.</p></li>
         <li><h3>Pas de détails dangereux</h3><p>Nous parlons des risques. Nous n’expliquons pas comment fabriquer une arme, un poison ou un virus.</p></li>
       </ol>
-      <img class="table" src="images/table.svg" alt="Huit personnes parlent à une longue table, au lever du jour. Une chaise est libre." width="1440" height="430" loading="lazy">
+      <img class="table" src="images/table.svg" alt="Huit personnes parlent autour d’une longue table, au lever du jour. Une chaise est libre." width="1440" height="430" loading="lazy">
     </section>
 
     <section class="paper" id="who" aria-labelledby="names">
@@ -282,19 +283,23 @@
       <ul class="family">
         <li><h3><a href="https://pugwash.org/" hreflang="en"><bdi>Pugwash</bdi></a></h3><span>1957</span><p>Des scientifiques et d’autres experts, depuis 1957.</p></li>
         <li><h3><a href="https://isyp.org/" hreflang="en"><bdi>ISYP</bdi></a></h3><span>2001</span><p>International Student/Young Pugwash. Il relie les groupes du monde entier.</p></li>
-        <li><h3><a href="groups.html#brussels" hreflang="en"><bdi>EuSYP</bdi></a></h3><span>2026</span><p>European Student/Young Pugwash. Il relie les groupes d’Europe. Des bénévoles de ce réseau ont fait ce site.</p></li>
+        <li><h3><a href="events.html#pisa" hreflang="en"><bdi>EuSYP</bdi></a></h3><span>2026</span><p>European Student/Young Pugwash. Il relie les groupes d’Europe. Des bénévoles de ce réseau ont fait ce site.</p></li>
         <li class="us"><h3><a href="#groups">Votre groupe</a></h3><p>Commencez ici. Chaque groupe a son nom, son logo et ses projets.</p></li>
       </ul>
       <h3 class="under">Questions et réponses</h3>
       <div class="rows two-cols">
+        <div>
         <details><summary>Faut-il être scientifique ?</summary><div><p>Non. Droit, histoire, art, physique : toutes les matières sont les bienvenues.</p></div></details>
         <details><summary>Parlez-vous seulement des armes nucléaires ?</summary><div><p>Non. Pugwash a commencé par elles en 1957. Aujourd’hui, nous parlons de huit sujets, par exemple l’IA, la biologie et l’espace.</p></div></details>
         <details><summary>Faut-il être contre les armes nucléaires ?</summary><div><p>Non. Une question suffit.</p></div></details>
         <details><summary>Parlez-vous avec des gens de tous les pays ?</summary><div><p>Oui. Parler avec quelqu’un ne veut pas dire être d’accord. En 1957, des scientifiques des États-Unis, de l’Union soviétique et de Chine étaient à la même table.</p></div></details>
+        </div>
+        <div>
         <details><summary>Y a-t-il un parti ou un gouvernement derrière ?</summary><div><p>Non. Des bénévoles ont fait ce site. Chaque groupe décide pour lui-même.</p></div></details>
         <details><summary>Comment les groupes sont-ils financés ?</summary><div><p>Des bénévoles animent les groupes pendant leur temps libre. Les Conférences Pugwash sont une organisation à part. Des fondations, des gouvernements et des particuliers les soutiennent.</p></div></details>
         <details><summary>Peut-on vous écrire sans risque ?</summary><div><p>Un e-mail n’est pas secret. Dans certains pays, les contacts avec des organisations étrangères sont limités. Vérifiez les règles de votre pays avant d’écrire. Vous pouvez tout lire ici sans nous écrire.</p></div></details>
         <details><summary>Faut-il parler anglais ?</summary><div><p>Demandez au groupe de votre pays. ISYP travaille en anglais.</p></div></details>
+        </div>
       </div>
     </section>
 
@@ -316,6 +321,6 @@
       <p>Les images sont des dessins. Ce site n’utilise ni cookies ni traceurs. Idée et site de <a href="https://www.linkedin.com/in/joelchristoph"><bdi>Joel Naoki Christoph</bdi></a>.</p>
     </div>
   </footer>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=5" defer></script>
 </body>
 </html>

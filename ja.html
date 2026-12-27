@@ -19,8 +19,9 @@
   <link rel="icon" href="images/icon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="images/icon-180.png">
   <link rel="preload" href="fonts/head-ja.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="languages.css">
+  <script>document.documentElement.className = 'js'</script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="languages.css?v=5">
   <link rel="alternate" hreflang="ar" href="https://youngpugwash.org/ar.html">
   <link rel="alternate" hreflang="de" href="https://youngpugwash.org/de.html">
   <link rel="alternate" hreflang="en" href="https://youngpugwash.org/">
@@ -98,33 +99,33 @@
 
   <main>
     <section class="paper" id="start" aria-labelledby="here">
-      <div class="split">
+      <div class="split pick">
       <div><h2 id="here">ここから</h2><p class="lead">当てはまるものを選んでください。</p></div>
       <div class="rows">
-        <details name="who"><summary>学生の方</summary>
-          <div><p>あなたの国がありませんか？ 新しいグループを作れます。三人いれば始められます。</p>
-          <p class="links"><a href="#groups">グループを探す</a></p></div></details>
+        <details name="who" open><summary>学生の方</summary>
+          <div><p>グループは、準備中のものを含めて世界の20か所にあります。近くになければ、三人で始められます。</p>
+          <p class="acts"><a class="go" href="#groups">グループを探す</a> <a href="#first">最初の会合</a></p></div></details>
         <details name="who"><summary>若い社会人の方</summary>
           <div><p>学ぶ、会う、書く、話す</p>
-          <p class="links"><a href="#do">あなたにできること</a> <a href="events.html" hreflang="en">次の予定</a></p></div></details>
+          <p class="acts"><a class="go" href="#do">あなたにできること</a> <a href="events.html" hreflang="en">次の予定</a></p></div></details>
         <details name="who"><summary>教育に携わる方</summary>
           <div><p>十六の事例の一つを授業やゼミでお使いください。結果を見せる前に、全員に判断してもらいましょう。</p>
-          <p class="links"><a href="nights.html" hreflang="en">事例を選ぶ</a> <a href="library.html" hreflang="en">図書館</a></p></div></details>
+          <p class="acts"><a class="go" href="nights.html" hreflang="en">事例を選ぶ</a> <a href="library.html" hreflang="en">図書館</a></p></div></details>
         <details name="who"><summary>研究者・技術者の方</summary>
           <div><p>お仕事で下さなければならなかった決断について、グループに話してください。</p>
-          <p class="links"><a href="mailto:office@isyp.org?subject=I%20would%20like%20to%20talk%20to%20a%20group&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20talk%20to%20a%20Young%20Pugwash%20group.%0D%0AI%20work%20or%20worked%20on%3A%20%0D%0AI%20live%20in%3A%20%0D%0AMy%20languages%3A%20%0D%0A%0D%0AThank%20you">ISYPにメールする</a> <a href="groups.html" hreflang="en">グループを見る</a></p></div></details>
+          <p class="acts"><a class="go" href="mailto:office@isyp.org?subject=I%20would%20like%20to%20talk%20to%20a%20group&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20talk%20to%20a%20Young%20Pugwash%20group.%0D%0AI%20work%20or%20worked%20on%3A%20%0D%0AI%20live%20in%3A%20%0D%0AMy%20languages%3A%20%0D%0A%0D%0AThank%20you">ISYPにメールする</a> <a href="groups.html" hreflang="en">グループを見る</a></p></div></details>
         <details name="who"><summary>政府・防衛関係の方</summary>
           <div><p>外交官、自衛官や軍人、公務員の方もゲストとして歓迎します。個人の立場でお話しいただきます。</p>
-          <p class="links"><a href="mailto:office@isyp.org?subject=I%20would%20like%20to%20join%20a%20talk&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20join%20a%20talk%20with%20a%20Young%20Pugwash%20group.%0D%0AI%20work%20in%3A%20%0D%0AMy%20country%3A%20%0D%0AMy%20languages%3A%20%0D%0A%0D%0AThank%20you">ISYPにメールする</a> <a href="#rules">四つのルール</a></p></div></details>
+          <p class="acts"><a class="go" href="mailto:office@isyp.org?subject=I%20would%20like%20to%20join%20a%20talk&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20join%20a%20talk%20with%20a%20Young%20Pugwash%20group.%0D%0AI%20work%20in%3A%20%0D%0AMy%20country%3A%20%0D%0AMy%20languages%3A%20%0D%0A%0D%0AThank%20you">ISYPにメールする</a> <a href="#rules">四つのルール</a></p></div></details>
         <details name="who"><summary>報道関係の方</summary>
           <div><p>事例には出典があります。ロゴと絵はお使いいただけます。各グループは自分たちの立場で発言します。</p>
-          <p class="links"><a href="about.html#files" hreflang="en">ロゴ</a> <a href="history.html" hreflang="en">歴史</a></p></div></details>
+          <p class="acts"><a class="go" href="about.html#files" hreflang="en">ロゴ</a> <a href="history.html" hreflang="en">歴史</a></p></div></details>
         <details name="who"><summary>財団・寄付者の方</summary>
           <div><p>グループはボランティアが運営しています。次の計画と、そのために必要なことをお尋ねください。</p>
-          <p class="links"><a href="mailto:office@isyp.org?subject=Support%20for%20Young%20Pugwash&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20know%20more%20about%20Young%20Pugwash.%0D%0AI%20write%20for%3A%20%0D%0AMy%20question%3A%20%0D%0A%0D%0AThank%20you">ISYPにメールする</a> <a href="files/young-pugwash-one-page.pdf" hreflang="en">PDF (EN)</a></p></div></details>
+          <p class="acts"><a class="go" href="mailto:office@isyp.org?subject=Support%20for%20Young%20Pugwash&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20know%20more%20about%20Young%20Pugwash.%0D%0AI%20write%20for%3A%20%0D%0AMy%20question%3A%20%0D%0A%0D%0AThank%20you">ISYPにメールする</a> <a href="young-pugwash-one-page.pdf" hreflang="en">PDF (EN)</a></p></div></details>
         <details name="who"><summary>グループを運営する方</summary>
           <div><p>このサイトの紹介文を直す、予定を送る、自国のロゴを作ることができます。</p>
-          <p class="links"><a href="mailto:office@isyp.org?subject=Our%20group%20on%20the%20Young%20Pugwash%20website&amp;body=Hello%2C%0D%0A%0D%0AOur%20group%3A%20%0D%0APlease%20change%20or%20add%20this%3A%20%0D%0A%0D%0AThank%20you">連絡する</a> <a href="make.html?logo" hreflang="en">ロゴを作る</a></p></div></details>
+          <p class="acts"><a class="go" href="mailto:office@isyp.org?subject=Our%20group%20on%20the%20Young%20Pugwash%20website&amp;body=Hello%2C%0D%0A%0D%0AOur%20group%3A%20%0D%0APlease%20change%20or%20add%20this%3A%20%0D%0A%0D%0AThank%20you">連絡する</a> <a href="make.html?logo" hreflang="en">ロゴを作る</a></p></div></details>
       </div>
       </div>
     </section>
@@ -226,12 +227,12 @@
 
     <section class="night" id="groups" aria-labelledby="near">
       <h2 id="near">グループを探す</h2>
-      <p class="lead">グループは世界の20か所にあります。一つ選んでください。名前の先の説明は英語です。</p>
+      <p class="lead">グループは、準備中のものを含めて世界の20か所にあります。一つ選んでください。名前の先の説明は英語です。</p>
       <!-- THE WORLD. A drawing: every small light is a town, every window is a group. It shows no borders. To add a window, copy one "a", change the name and the two numbers. -->
       <div class="world" aria-hidden="true" dir="ltr"><img src="images/world.svg" alt="" width="1395" height="740" loading="lazy"><a href="groups.html#brussels" tabindex="-1" data-name="ブリュッセル" style="left:45.77%;top:18.3%"></a><a href="groups.html#canada" tabindex="-1" data-name="カナダ" style="left:21.18%;top:21.63%"></a><a href="groups.html#croatia" tabindex="-1" data-name="クロアチア" style="left:49.32%;top:21.31%"></a><a href="groups.html#france" tabindex="-1" data-name="フランス" style="left:43.98%;top:21.62%"></a><a href="groups.html#germany" tabindex="-1" data-name="ドイツ" style="left:48.85%;top:16.02%"></a><a href="groups.html#india" tabindex="-1" data-name="インド" style="left:70.03%;top:46.35%"></a><a href="groups.html#iran" tabindex="-1" data-name="イラン" style="left:59.41%;top:28.1%"></a><a href="groups.html#israel" tabindex="-1" data-name="イスラエル" style="left:54.5%;top:31.1%"></a><a href="groups.html#italy" tabindex="-1" data-name="イタリア" style="left:47.54%;top:24.49%"></a><a href="groups.html#japan" tabindex="-1" data-name="日本" style="left:86.31%;top:28.1%"></a><a href="groups.html#kazakhstan" tabindex="-1" data-name="カザフスタン" style="left:63.63%;top:17.07%"></a><a href="groups.html#netherlands" tabindex="-1" data-name="オランダ" style="left:45.59%;top:14.59%"></a><a href="groups.html#nigeria" tabindex="-1" data-name="ナイジェリア" style="left:45.93%;top:49.73%"></a><a href="groups.html#pakistan" tabindex="-1" data-name="パキスタン" style="left:66.21%;top:29.63%"></a><a href="groups.html#russia" tabindex="-1" data-name="ロシア" style="left:54.09%;top:14.19%"></a><a href="groups.html#safrica" tabindex="-1" data-name="南部アフリカ" style="left:52.28%;top:78.9%"></a><a href="groups.html#spain" tabindex="-1" data-name="スペイン" style="left:42.44%;top:25.18%"></a><a href="groups.html#uganda" tabindex="-1" data-name="ウガンダ" style="left:54.33%;top:57.16%"></a><a href="groups.html#uk" tabindex="-1" data-name="イギリス" style="left:42.71%;top:15.83%"></a><a href="groups.html#usa" tabindex="-1" data-name="アメリカ" style="left:21.06%;top:26.49%"></a></div>
       <p class="places"><a href="groups.html#brussels" hreflang="en">ブリュッセル</a> <a href="groups.html#canada" hreflang="en">カナダ</a> <a href="groups.html#croatia" hreflang="en">クロアチア</a> <a href="groups.html#france" hreflang="en">フランス</a> <a href="groups.html#germany" hreflang="en">ドイツ</a> <a href="groups.html#india" hreflang="en">インド</a> <a href="groups.html#iran" hreflang="en">イラン</a> <a href="groups.html#israel" hreflang="en">イスラエル</a> <a href="groups.html#italy" hreflang="en">イタリア</a> <a href="groups.html#japan" hreflang="en">日本</a> <a href="groups.html#kazakhstan" hreflang="en">カザフスタン</a> <a href="groups.html#netherlands" hreflang="en">オランダ</a> <a href="groups.html#nigeria" hreflang="en">ナイジェリア</a> <a href="groups.html#pakistan" hreflang="en">パキスタン</a> <a href="groups.html#russia" hreflang="en">ロシア</a> <a href="groups.html#safrica" hreflang="en">南部アフリカ</a> <a href="groups.html#spain" hreflang="en">スペイン</a> <a href="groups.html#uganda" hreflang="en">ウガンダ</a> <a href="groups.html#uk" hreflang="en">イギリス</a> <a href="groups.html#usa" hreflang="en">アメリカ</a></p>
       <p class="care">メールは秘密ではありません。外国の団体との連絡が制限されている国もあります。送る前に、自国の決まりを確かめてください。連絡しなくても、ここの内容はすべて読めます。</p>
-      <h3 class="under">最初の会合</h3>
+      <h3 class="under" id="first">最初の会合</h3>
       <p class="lead">あなたの国がありませんか？ 新しいグループを作れます。三人いれば始められます。</p>
       <ol class="grid three steps">
         <li><h3>二人を誘う</h3><p>違う分野の人がいいでしょう。</p></li>
@@ -281,19 +282,23 @@
       <ul class="family">
         <li><h3><a href="https://pugwash.org/" hreflang="en"><bdi>Pugwash</bdi></a></h3><span>1957</span><p>科学者とほかの専門家。1957年から。</p></li>
         <li><h3><a href="https://isyp.org/" hreflang="en"><bdi>ISYP</bdi></a></h3><span>2001</span><p>International Student/Young Pugwash。世界中のグループをつなぎます。</p></li>
-        <li><h3><a href="groups.html#brussels" hreflang="en"><bdi>EuSYP</bdi></a></h3><span>2026</span><p>European Student/Young Pugwash。ヨーロッパのグループをつなぎます。このページは、このネットワークのボランティアが作りました。</p></li>
+        <li><h3><a href="events.html#pisa" hreflang="en"><bdi>EuSYP</bdi></a></h3><span>2026</span><p>European Student/Young Pugwash。ヨーロッパのグループをつなぎます。このページは、このネットワークのボランティアが作りました。</p></li>
         <li class="us"><h3><a href="#groups">あなたのグループ</a></h3><p>ここから始めましょう。どのグループにも、それぞれの名前、ロゴ、計画があります。</p></li>
       </ul>
       <h3 class="under">質問と回答</h3>
       <div class="rows two-cols">
+        <div>
         <details><summary>科学者でないとだめですか？</summary><div><p>いいえ。法律、歴史、美術、物理。どの分野でも歓迎します。</p></div></details>
         <details><summary>核兵器の話だけですか？</summary><div><p>いいえ。パグウォッシュは1957年に核兵器の話から始まりました。今は、AI、生物学、宇宙など八つのテーマを話し合っています。</p></div></details>
         <details><summary>核兵器に反対でないとだめですか？</summary><div><p>いいえ。問いが一つあれば十分です。</p></div></details>
         <details><summary>どの国の人とも話しますか？</summary><div><p>はい。話すことは、賛成することではありません。1957年には、米国、ソ連、中国の科学者が同じテーブルに着きました。</p></div></details>
+        </div>
+        <div>
         <details><summary>政党や政府が関わっていますか？</summary><div><p>いいえ。このページはボランティアが作りました。どのグループも自分たちで決めます。</p></div></details>
         <details><summary>活動資金はどうしていますか？</summary><div><p>グループはボランティアが空いた時間に運営しています。パグウォッシュ会議は別の組織で、財団、政府、個人が支援しています。</p></div></details>
         <details><summary>メールを送っても安全ですか？</summary><div><p>メールは秘密ではありません。外国の団体との連絡が制限されている国もあります。送る前に、自国の決まりを確かめてください。連絡しなくても、ここの内容はすべて読めます。</p></div></details>
         <details><summary>英語は必要ですか？</summary><div><p>あなたの国のグループに聞いてください。ISYPは英語で活動しています。</p></div></details>
+        </div>
       </div>
     </section>
 
@@ -315,6 +320,6 @@
       <p>絵はすべてイラストです。このページはクッキーも追跡も使いません。 企画とウェブサイト：<a href="https://www.linkedin.com/in/joelchristoph"><bdi>Joel Naoki Christoph</bdi></a>。</p>
     </div>
   </footer>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=5" defer></script>
 </body>
 </html>

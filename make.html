@@ -20,7 +20,8 @@
   <link rel="apple-touch-icon" href="images/icon-180.png">
   <link rel="preload" href="fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/sofia-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.className = 'js'</script>
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body class="make">
   <a class="skip" href="#poster">Go to the tool</a>
@@ -73,12 +74,13 @@
   <main>
     <section class="paper" id="poster" aria-labelledby="p">
       <h2 id="p">Poster</h2>
+      <noscript><p class="lead">This tool needs JavaScript. Without it, you can print <a href="files/young-pugwash-poster.pdf">our poster</a> or use <a href="files/young-pugwash-logo.zip">the logo files</a>.</p></noscript>
       <div class="tool">
         <form autocomplete="off">
           <p><label for="ask">Question</label><textarea id="ask" rows="2" maxlength="90">What would you do?</textarea></p>
           <p><label for="from">Or choose a question from our cases</label><select id="from"><option value="">Choose</option>
             <option>Do you tell a human?</option>
-            <option>Do you search for half a second?</option>
+            <option>Do you investigate half a second?</option>
             <option>Do you fly?</option>
             <option>Do you go?</option>
             <option>Do you tell the world?</option>
@@ -87,7 +89,7 @@
             <option>Do you fire back?</option>
             <option>Do you stop everything for one word?</option>
             <option>Your side says “no gas”. Do you write down the truth?</option>
-            <option>Do you search for the reason or take over by hand?</option>
+            <option>Do you look for the cause or take over by hand?</option>
             <option>Do you report an attack?</option>
             <option>Can such a small error be a problem?</option>
             <option>Do you trust the computer?</option>
@@ -113,7 +115,7 @@
         <li class="on-night"><canvas width="1500" height="520" data-look="night" role="img" aria-label="Logo in white on dark blue"></canvas><button type="button">Save for a dark background</button></li>
         <li class="on-white"><canvas width="1500" height="520" data-look="black" role="img" aria-label="Logo in black"></canvas><button type="button">Save in black</button></li>
       </ul>
-      <p class="acts"><a href="about.html#sign">What the sign means</a> <a href="files/young-pugwash-logo.zip">All logo files without a place (ZIP)</a></p>
+      <p class="acts"><a href="about.html#sign">What the sign means</a> <a href="files/young-pugwash-logo.zip">All logo files without a place name (ZIP)</a></p>
     </section>
   </main>
 
@@ -139,7 +141,7 @@
       <ul aria-label="Contact">
         <li><a href="mailto:office@isyp.org?subject=A%20message%20from%20the%20website&amp;body=Hello%2C%0D%0A%0D%0A%0D%0A%0D%0AThank%20you">office@isyp.org</a></li>
         <li><a href="https://www.linkedin.com/company/international-student-young-pugwash/">LinkedIn</a></li>
-        <li><a href="https://isyp.us20.list-manage.com/subscribe?u=d5bfb462e36d864f430ac2cf4&amp;id=28a3168f47">Newsletter of ISYP</a></li>
+        <li><a href="https://isyp.us20.list-manage.com/subscribe?u=d5bfb462e36d864f430ac2cf4&amp;id=28a3168f47">ISYP newsletter</a></li>
       </ul>
     </div>
     <div class="small">
@@ -147,7 +149,7 @@
       <p>This website uses no cookies and no trackers. GitHub hosts it and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">stores the IP address of every visitor for security</a>. Idea and website by <a href="https://www.linkedin.com/in/joelchristoph">Joel Naoki Christoph</a>.</p>
     </div>
   </footer>
-  <script src="site.js" defer></script>
-  <script src="make.js" defer></script>
+  <script src="site.js?v=5" defer></script>
+  <script src="make.js?v=5" defer></script>
 </body>
 </html>

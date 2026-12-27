@@ -7,13 +7,18 @@
 
   // addresses from the first version of the website still work
   if ($('.home:not(.short)')) {
-    const moved = { talk: 'about.html#rules', who: 'about.html#who', do: 'groups.html#do', post: '#start', teacher: '#start', expert: '#start', official: '#start', journalist: '#start', funder: '#start', organiser: '#start', way: '#start', cities: 'events.html#world', 'start-a-group': 'groups.html#start' }, old = location.hash.slice(1);
+    const moved = { talk: 'about.html#rules', who: 'about.html#who', do: 'groups.html#do', post: '#start', teacher: '#start', expert: '#start', official: '#start', journalist: '#start', funder: '#start', organiser: '#start', way: '#start', cities: 'events.html#governments', 'start-a-group': 'groups.html#start' }, old = location.hash.slice(1);
     if (moved[old]) { location.replace(moved[old]); if (moved[old][0] !== '#') return; }
     else if (old && !document.getElementById(old) && /^(brussels|canada|croatia|france|germany|india|iran|israel|italy|japan|kazakhstan|netherlands|nigeria|pakistan|russia|safrica|spain|uganda|uk|usa)$/.test(old)) { location.replace('groups.html#' + old); return; }
   }
 
-  // events that are over disappear
+  // events that are over disappear, and an empty list disappears too
   all('[data-until]').forEach(e => { if (now > new Date(e.dataset.until + 'T23:59:59')) e.remove(); });
+  all('.dates').filter(list => !list.querySelector('li')).forEach(list => {
+    const part = list.closest('section'), none = part.querySelector('.none');
+    if (none) { none.hidden = false; list.remove(); part.querySelectorAll('[href$=".ics"]').forEach(a => a.remove()); }
+    else { all('[href="#' + part.id + '"]').forEach(a => a.remove()); part.remove(); }
+  });
 
   // the menu comes back when a visitor scrolls up
   const menu = $('.bar nav'), brand = $('.brand');
@@ -37,6 +42,13 @@
       if (Math.abs(y - last) > 3) last = y;
     }, { passive: true });
   }
+
+  // Start here: one line is open. On a wide screen, the open line cannot be closed, because its text stands beside the list
+  const lines = all('.pick details'), wide = matchMedia('(min-width: 62rem)');
+  lines.forEach(d => {
+    d.addEventListener('toggle', () => { if (d.open && d.hasAttribute('name')) lines.forEach(o => { if (o !== d) o.open = false; }); });
+    d.firstElementChild.addEventListener('click', e => { if (wide.matches && d.open) e.preventDefault(); });
+  });
 
   // the languages: close the window with Escape or with a click somewhere else
   const tongue = $('.tongue');
@@ -75,22 +87,22 @@
   const country = $('#country'), mails = all('a[href^="mailto:"]').map(a => [a, a.getAttribute('href')]), chosen = $('#chosen');
   function letters() {
     mails.forEach(([a, h]) => {
-      if (say) h = h.replace('awake%3A%20', 'awake%3A%20' + encodeURIComponent(say));
+      if (say) h = h.replace(/(interested%20in|interest%20me)%3A%20/, '$&' + encodeURIComponent(say));
       if (country && country.value.trim()) h = h.replace('city%3A%20', 'city%3A%20' + encodeURIComponent(country.value.trim()));
       a.setAttribute('href', h);
     });
   }
-  if (say && chosen) chosen.textContent = 'You chose ' + say + '. Your email to a group already says so.';
+  if (say && chosen) chosen.textContent = 'You chose ' + say + '. Your email to most groups already says so.';
   if (say) letters();
   if (country) {
     const words = s => ' ' + s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}]+/gu, ' ').trim() + ' ';
-    const tell = $('.find .tell'), start = all('a[href^="mailto:"]').find(a => /start%20a%20group/.test(a.href)), places = all('.places [data-near]'), text = country.dataset;
+    const tell = $('.find .tell'), start = all('a[href^="mailto:"]').find(a => /start%20a%20group/.test(a.href)), places = all('.places [data-near]');
     country.addEventListener('input', () => {
       letters();
       const typed = words(country.value), hit = typed !== ' niger ' && places.find(a => a.dataset.near.split(',').some(w => typed.includes(words(w)) || (typed.length > 5 && words(w).startsWith(typed.trimEnd()))));
       all('.world a').forEach(x => x.classList.toggle('here-is', !!hit && x.hash === hit.hash));
       if (typed.trim().length < (/[\u0400-\uffff]/.test(typed) ? 2 : 3)) { tell.replaceChildren(); return; }
-      const b = make('strong', hit ? (text.yes || 'There is a group. ') : (text.no || 'There is no group yet. You can start the first one. ')), a = make('a', hit ? (text.go || 'Go to ') + hit.textContent : (text.write || 'Write to ISYP'));
+      const b = make('strong', hit ? /#(brussels|safrica)$/.test(hit.hash) ? 'A new group is starting. ' : 'There is a group. ' : 'There is no group yet. You can start the first one. '), a = make('a', hit ? 'Go to ' + hit.textContent : start ? 'Write to ISYP' : 'How to start a group');
       a.href = hit ? hit.getAttribute('href') : start ? start.getAttribute('href') : 'groups.html#start';
       if (tell.textContent !== b.textContent + a.textContent) tell.replaceChildren(b, a); else if (!hit) tell.lastChild.href = a.href;
     });

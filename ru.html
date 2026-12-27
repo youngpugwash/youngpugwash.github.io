@@ -20,8 +20,9 @@
   <link rel="apple-touch-icon" href="images/icon-180.png">
   <link rel="preload" href="fonts/literata-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/sofia-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="languages.css">
+  <script>document.documentElement.className = 'js'</script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="languages.css?v=5">
   <link rel="alternate" hreflang="ar" href="https://youngpugwash.org/ar.html">
   <link rel="alternate" hreflang="de" href="https://youngpugwash.org/de.html">
   <link rel="alternate" hreflang="en" href="https://youngpugwash.org/">
@@ -99,33 +100,33 @@
 
   <main>
     <section class="paper" id="start" aria-labelledby="here">
-      <div class="split">
+      <div class="split pick">
       <div><h2 id="here">Начните здесь</h2><p class="lead">Выберите, что вам подходит.</p></div>
       <div class="rows">
-        <details name="who"><summary>Студенты</summary>
-          <div><p>Вашей страны нет в списке? Вы можете создать группу. Достаточно трёх человек.</p>
-          <p class="links"><a href="#groups">Найдите свою группу</a></p></div></details>
+        <details name="who" open><summary>Студенты</summary>
+          <div><p>В двадцати местах мира группы уже есть или только создаются. Рядом с вами группы нет? Для начала достаточно трёх человек.</p>
+          <p class="acts"><a class="go" href="#groups">Найдите свою группу</a> <a href="#first">Ваша первая встреча</a></p></div></details>
         <details name="who"><summary>Молодые специалисты</summary>
           <div><p>Учиться, встречаться, писать, выступать.</p>
-          <p class="links"><a href="#do">Что вы можете сделать</a> <a href="events.html" hreflang="en">Ближайшие события</a></p></div></details>
+          <p class="acts"><a class="go" href="#do">Что вы можете сделать</a> <a href="events.html" hreflang="en">Ближайшие события</a></p></div></details>
         <details name="who"><summary>Преподаватели и учителя</summary>
           <div><p>Возьмите один из наших шестнадцати случаев на семинар. Пусть каждый примет решение, прежде чем вы покажете, что произошло.</p>
-          <p class="links"><a href="nights.html" hreflang="en">Выбрать случай</a> <a href="library.html" hreflang="en">Библиотека</a></p></div></details>
+          <p class="acts"><a class="go" href="nights.html" hreflang="en">Выбрать случай</a> <a href="library.html" hreflang="en">Библиотека</a></p></div></details>
         <details name="who"><summary>Учёные и инженеры</summary>
           <div><p>Расскажите группе о решении, которое вам пришлось принять в своей работе.</p>
-          <p class="links"><a href="mailto:office@isyp.org?subject=I%20would%20like%20to%20talk%20to%20a%20group&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20talk%20to%20a%20Young%20Pugwash%20group.%0D%0AMy%20languages%3A%20%0D%0A%0D%0AThank%20you">Написать в ISYP</a> <a href="groups.html" hreflang="en">Все группы</a></p></div></details>
+          <p class="acts"><a class="go" href="mailto:office@isyp.org?subject=I%20would%20like%20to%20talk%20to%20a%20group&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20talk%20to%20a%20Young%20Pugwash%20group.%0D%0AMy%20languages%3A%20%0D%0A%0D%0AThank%20you">Написать в ISYP</a> <a href="groups.html" hreflang="en">Все группы</a></p></div></details>
         <details name="who"><summary>Государственная служба и армия</summary>
           <div><p>Дипломаты, военные и государственные служащие могут прийти как гости. Они говорят от своего имени.</p>
-          <p class="links"><a href="mailto:office@isyp.org?subject=I%20would%20like%20to%20join%20a%20talk&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20join%20a%20talk%20with%20a%20Young%20Pugwash%20group.%0D%0AMy%20languages%3A%20%0D%0A%0D%0AThank%20you">Написать в ISYP</a> <a href="#rules">Наши четыре правила</a></p></div></details>
+          <p class="acts"><a class="go" href="mailto:office@isyp.org?subject=I%20would%20like%20to%20join%20a%20talk&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20join%20a%20talk%20with%20a%20Young%20Pugwash%20group.%0D%0AMy%20languages%3A%20%0D%0A%0D%0AThank%20you">Написать в ISYP</a> <a href="#rules">Наши четыре правила</a></p></div></details>
         <details name="who"><summary>Журналисты</summary>
           <div><p>В наших материалах указаны источники. Вы можете использовать логотип и рисунки. Каждая группа говорит сама за себя.</p>
-          <p class="links"><a href="about.html#files" hreflang="en">Логотип</a> <a href="history.html" hreflang="en">История</a></p></div></details>
+          <p class="acts"><a class="go" href="about.html#files" hreflang="en">Логотип</a> <a href="history.html" hreflang="en">История</a></p></div></details>
         <details name="who"><summary>Фонды и доноры</summary>
-          <div><p>Группы ведут добровольцы. Спросите нас, что запланировано и что для этого нужно.</p>
-          <p class="links"><a href="mailto:office@isyp.org?subject=Support%20for%20Young%20Pugwash&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20know%20more%20about%20Young%20Pugwash.%0D%0AI%20write%20for%3A%20%0D%0AMy%20question%3A%20%0D%0A%0D%0AThank%20you">Написать в ISYP</a> <a href="files/young-pugwash-one-page.pdf" hreflang="en">PDF (EN)</a></p></div></details>
+          <div><p>Группы ведут волонтёры. Спросите нас, что запланировано и что для этого нужно.</p>
+          <p class="acts"><a class="go" href="mailto:office@isyp.org?subject=Support%20for%20Young%20Pugwash&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20know%20more%20about%20Young%20Pugwash.%0D%0AI%20write%20for%3A%20%0D%0AMy%20question%3A%20%0D%0A%0D%0AThank%20you">Написать в ISYP</a> <a href="young-pugwash-one-page.pdf" hreflang="en">PDF (EN)</a></p></div></details>
         <details name="who"><summary>Организаторы групп</summary>
           <div><p>Исправьте свой текст на этом сайте, пришлите нам свои события или сделайте логотип для своей страны.</p>
-          <p class="links"><a href="mailto:office@isyp.org?subject=Our%20group%20on%20the%20Young%20Pugwash%20website&amp;body=Hello%2C%0D%0A%0D%0AOur%20group%3A%20%0D%0APlease%20change%20or%20add%20this%3A%20%0D%0A%0D%0AThank%20you">Напишите нам</a> <a href="make.html?logo" hreflang="en">Сделать логотип</a></p></div></details>
+          <p class="acts"><a class="go" href="mailto:office@isyp.org?subject=Our%20group%20on%20the%20Young%20Pugwash%20website&amp;body=Hello%2C%0D%0A%0D%0AOur%20group%3A%20%0D%0APlease%20change%20or%20add%20this%3A%20%0D%0A%0D%0AThank%20you">Напишите нам</a> <a href="make.html?logo" hreflang="en">Сделать логотип</a></p></div></details>
       </div>
       </div>
     </section>
@@ -227,12 +228,12 @@
 
     <section class="night" id="groups" aria-labelledby="near">
       <h2 id="near">Найдите свою группу</h2>
-      <p class="lead">Группы есть в двадцати местах мира. Выберите одно. Описания групп на английском языке.</p>
+      <p class="lead">В двадцати местах мира группы уже есть или только создаются. Выберите одно. Описания групп на английском языке.</p>
       <!-- THE WORLD. A drawing: every small light is a town, every window is a group. It shows no borders. To add a window, copy one "a", change the name and the two numbers. -->
       <div class="world" aria-hidden="true" dir="ltr"><img src="images/world.svg" alt="" width="1395" height="740" loading="lazy"><a href="groups.html#brussels" tabindex="-1" data-name="Брюссель" style="left:45.77%;top:18.3%"></a><a href="groups.html#canada" tabindex="-1" data-name="Канада" style="left:21.18%;top:21.63%"></a><a href="groups.html#croatia" tabindex="-1" data-name="Хорватия" style="left:49.32%;top:21.31%"></a><a href="groups.html#france" tabindex="-1" data-name="Франция" style="left:43.98%;top:21.62%"></a><a href="groups.html#germany" tabindex="-1" data-name="Германия" style="left:48.85%;top:16.02%"></a><a href="groups.html#india" tabindex="-1" data-name="Индия" style="left:70.03%;top:46.35%"></a><a href="groups.html#iran" tabindex="-1" data-name="Иран" style="left:59.41%;top:28.1%"></a><a href="groups.html#israel" tabindex="-1" data-name="Израиль" style="left:54.5%;top:31.1%"></a><a href="groups.html#italy" tabindex="-1" data-name="Италия" style="left:47.54%;top:24.49%"></a><a href="groups.html#japan" tabindex="-1" data-name="Япония" style="left:86.31%;top:28.1%"></a><a href="groups.html#kazakhstan" tabindex="-1" data-name="Казахстан" style="left:63.63%;top:17.07%"></a><a href="groups.html#netherlands" tabindex="-1" data-name="Нидерланды" style="left:45.59%;top:14.59%"></a><a href="groups.html#nigeria" tabindex="-1" data-name="Нигерия" style="left:45.93%;top:49.73%"></a><a href="groups.html#pakistan" tabindex="-1" data-name="Пакистан" style="left:66.21%;top:29.63%"></a><a href="groups.html#russia" tabindex="-1" data-name="Россия" style="left:54.09%;top:14.19%"></a><a href="groups.html#safrica" tabindex="-1" data-name="Юг Африки" style="left:52.28%;top:78.9%"></a><a href="groups.html#spain" tabindex="-1" data-name="Испания" style="left:42.44%;top:25.18%"></a><a href="groups.html#uganda" tabindex="-1" data-name="Уганда" style="left:54.33%;top:57.16%"></a><a href="groups.html#uk" tabindex="-1" data-name="Великобритания" style="left:42.71%;top:15.83%"></a><a href="groups.html#usa" tabindex="-1" data-name="США" style="left:21.06%;top:26.49%"></a></div>
       <p class="places"><a href="groups.html#brussels" hreflang="en">Брюссель</a> <a href="groups.html#canada" hreflang="en">Канада</a> <a href="groups.html#croatia" hreflang="en">Хорватия</a> <a href="groups.html#france" hreflang="en">Франция</a> <a href="groups.html#germany" hreflang="en">Германия</a> <a href="groups.html#india" hreflang="en">Индия</a> <a href="groups.html#iran" hreflang="en">Иран</a> <a href="groups.html#israel" hreflang="en">Израиль</a> <a href="groups.html#italy" hreflang="en">Италия</a> <a href="groups.html#japan" hreflang="en">Япония</a> <a href="groups.html#kazakhstan" hreflang="en">Казахстан</a> <a href="groups.html#netherlands" hreflang="en">Нидерланды</a> <a href="groups.html#nigeria" hreflang="en">Нигерия</a> <a href="groups.html#pakistan" hreflang="en">Пакистан</a> <a href="groups.html#russia" hreflang="en">Россия</a> <a href="groups.html#safrica" hreflang="en">Юг Африки</a> <a href="groups.html#spain" hreflang="en">Испания</a> <a href="groups.html#uganda" hreflang="en">Уганда</a> <a href="groups.html#uk" hreflang="en">Великобритания</a> <a href="groups.html#usa" hreflang="en">США</a></p>
       <p class="care">Электронное письмо не секретно. В некоторых странах контакты с иностранными организациями ограничены. Прежде чем писать, проверьте правила своей страны. Здесь можно прочитать всё, не обращаясь к нам.</p>
-      <h3 class="under">Ваша первая встреча</h3>
+      <h3 class="under" id="first">Ваша первая встреча</h3>
       <p class="lead">Вашей страны нет в списке? Вы можете создать группу. Достаточно трёх человек.</p>
       <ol class="grid three steps">
         <li><h3>Пригласите двух человек</h3><p>Лучше из других областей.</p></li>
@@ -282,19 +283,23 @@
       <ul class="family">
         <li><h3><a href="https://pugwash.org/" hreflang="en"><bdi>Pugwash</bdi></a></h3><span>1957</span><p>Учёные и другие эксперты, с 1957 года.</p></li>
         <li><h3><a href="https://isyp.org/" hreflang="en"><bdi>ISYP</bdi></a></h3><span>2001</span><p>International Student/Young Pugwash. Объединяет группы по всему миру.</p></li>
-        <li><h3><a href="groups.html#brussels" hreflang="en"><bdi>EuSYP</bdi></a></h3><span>2026</span><p>European Student/Young Pugwash. Объединяет группы в Европе. Эту страницу сделали добровольцы этой сети.</p></li>
+        <li><h3><a href="events.html#pisa" hreflang="en"><bdi>EuSYP</bdi></a></h3><span>2026</span><p>European Student/Young Pugwash. Объединяет группы в Европе. Эту страницу сделали волонтёры этой сети.</p></li>
         <li class="us"><h3><a href="#groups">Ваша группа</a></h3><p>Начните здесь. У каждой группы своё имя, свой логотип и свои планы.</p></li>
       </ul>
       <h3 class="under">Вопросы и ответы</h3>
       <div class="rows two-cols">
+        <div>
         <details><summary>Нужно ли быть учёным?</summary><div><p>Нет. Право, история, искусство, физика: подходит любой предмет.</p></div></details>
         <details><summary>Вы говорите только о ядерном оружии?</summary><div><p>Нет. С него Пагуош начался в 1957 году. Сегодня мы говорим о восьми темах, например об ИИ, биологии и космосе.</p></div></details>
         <details><summary>Нужно ли быть против ядерного оружия?</summary><div><p>Нет. Достаточно одного вопроса.</p></div></details>
         <details><summary>Вы говорите с людьми из всех стран?</summary><div><p>Да. Говорить с кем-то не значит соглашаться. В 1957 году учёные из США, Советского Союза и Китая были за одним столом.</p></div></details>
-        <details><summary>Стоит ли за этим партия или правительство?</summary><div><p>Нет. Эту страницу сделали добровольцы. Каждая группа решает сама.</p></div></details>
-        <details><summary>Как финансируются группы?</summary><div><p>Добровольцы ведут группы в свободное время. Пагуошские конференции являются отдельной организацией. Их поддерживают фонды, правительства и частные лица.</p></div></details>
+        </div>
+        <div>
+        <details><summary>Стоит ли за этим партия или правительство?</summary><div><p>Нет. Эту страницу сделали волонтёры. Каждая группа решает сама.</p></div></details>
+        <details><summary>Как финансируются группы?</summary><div><p>Волонтёры ведут группы в свободное время. Пагуошские конференции являются отдельной организацией. Их поддерживают фонды, правительства и частные лица.</p></div></details>
         <details><summary>Безопасно ли вам писать?</summary><div><p>Электронное письмо не секретно. В некоторых странах контакты с иностранными организациями ограничены. Прежде чем писать, проверьте правила своей страны. Здесь можно прочитать всё, не обращаясь к нам.</p></div></details>
         <details><summary>Нужно ли знать английский?</summary><div><p>Спросите группу в своей стране. ISYP работает на английском.</p></div></details>
+        </div>
       </div>
     </section>
 
@@ -316,6 +321,6 @@
       <p>Картинки нарисованы. На этой странице нет cookie и трекеров. Идея и сайт: <a href="https://www.linkedin.com/in/joelchristoph"><bdi>Joel Naoki Christoph</bdi></a>.</p>
     </div>
   </footer>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=5" defer></script>
 </body>
 </html>
