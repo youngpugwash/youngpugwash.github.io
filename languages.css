@@ -1,13 +1,13 @@
-/* The short versions in other languages: letters, sizes and direction. Everything else is in style.css. */
-@font-face { font-family: "Head ar"; src: url("fonts/head-ar.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Head fa"; src: url("fonts/head-fa.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Head he"; src: url("fonts/head-he.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Head hi"; src: url("fonts/head-hi.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Head ja"; src: url("fonts/head-ja.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Head ko"; src: url("fonts/head-ko.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Head ur"; src: url("fonts/head-ur.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Head zh"; src: url("fonts/head-zh.woff2") format("woff2"); font-display: swap; }
-/* the heading files have only the signs of our headings. When you change a heading, the typeface of the device fills the gaps. */
+
+@font-face { font-family: "Head ar"; src: url("assets/head-ar.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Head fa"; src: url("assets/head-fa.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Head he"; src: url("assets/head-he.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Head hi"; src: url("assets/head-hi.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Head ja"; src: url("assets/head-ja.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Head ko"; src: url("assets/head-ko.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Head ur"; src: url("assets/head-ur.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Head zh"; src: url("assets/head-zh.woff2") format("woff2"); font-display: swap; }
+
 :root:lang(ar) { --serif: "Head ar", Literata, "Noto Naskh Arabic", "Geeza Pro", serif; --sans: Sofia, "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif; }
 :root:lang(fa) { --serif: "Head fa", Literata, "Noto Naskh Arabic", "Geeza Pro", serif; --sans: Sofia, Vazirmatn, "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif; }
 :root:lang(he) { --serif: "Head he", Literata, "Noto Serif Hebrew", "Times New Roman", serif; --sans: Sofia, "Noto Sans Hebrew", "Arial Hebrew", "Segoe UI", Arial, sans-serif; }
@@ -17,10 +17,10 @@
 :root:lang(ko) { --serif: "Head ko", Literata, "Apple Myungjo", Batang, "Noto Serif CJK KR", "Noto Serif KR", serif; --sans: Sofia, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif; }
 :root:lang(zh) { --serif: "Head zh", Literata, "Songti SC", SimSun, "Noto Serif CJK SC", "Noto Serif SC", serif; --sans: Sofia, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif; }
 
-/* no tight letters where the script does not like them */
+
 :is(:lang(ar), :lang(fa), :lang(he), :lang(hi), :lang(ur), :lang(ja), :lang(ko), :lang(zh)):is(h1, h2, h3, h4, summary, b, blockquote, .q, .go) { letter-spacing: 0; }
 .short h1 span { max-width: none; }
-/* --big: the largest title. --lines: how many lines it has on a laptop. --lh: height of a line. See .top in style.css. */
+/* --big */
 .short .top { --big: clamp(2.2rem, 1.05rem + 5.2vw, 5.6rem); --rest: 27rem; --small: 1.9rem; }
 @media (max-width: 61.99rem) { .short .top { --lines: 4; --rest: 31.5rem; } :root:is(:lang(fr), :lang(ru), :lang(uk)) .top { --lines: 5; --small: 1.75rem; } :root:lang(fa) .top { --small: 1.75rem; } }
 :is(h1, h2):lang(de), :is(h1, h2):lang(ru), :is(h1, h2):lang(pl) { hyphens: manual; }
@@ -32,7 +32,7 @@
 @media (min-width: 62rem) { :root:lang(uk) .top { --big: min(4.85rem, (100vw - 2.5rem) / 15.8); } :root:lang(uk) .top h1 span { max-width: none; } }
 @media (min-width: 62rem) { :root:is(:lang(de), :lang(ja), :lang(es), :lang(pt), :lang(hr), :lang(tr), :lang(uk), :lang(fa), :lang(ar), :lang(he), :lang(hi), :lang(ur), :lang(zh)) .top { --lines: 2; } }
 
-/* Japanese, Korean, Chinese */
+/* Japanese */
 :is(:lang(ja), :lang(zh)) :is(h2, h3, summary, .q, blockquote, .tile b) { line-height: 1.32; } :is(:lang(ja), :lang(zh)) :is(h1, h2, h3, summary, .q, blockquote, .tile b) { word-break: auto-phrase; line-break: strict; }
 :is(:lang(ja), :lang(ko), :lang(zh)) .top { --big: clamp(1.8rem, .8rem + 4.4vw, 4.6rem); --lh: 1.3; --small: 1.6rem; }
 :root:lang(ja) .top { --big: clamp(1.7rem, .8rem + 3.7vw, 4.2rem); }
@@ -42,10 +42,10 @@
 :is(:lang(ja), :lang(zh)) body { line-height: 1.75; }
 :is(:lang(ja), :lang(ko), :lang(zh), :lang(hi), :lang(ur)) .houses b { font-size: clamp(2.6rem, 2rem + 1.4vw, 3.6rem); }
 
-/* Hindi: the letters hang from a line and need more height */
+/* Hindi */
 :lang(hi) .top { --big: clamp(2.1rem, 1rem + 5vw, 5.2rem); --lh: 1.32; --small: 1.8rem; } :lang(hi) h2 { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.8rem); line-height: 1.34; } :lang(hi) :is(h3, h4, summary, .q, .tile b, blockquote) { line-height: 1.45; } :lang(hi) body { line-height: 1.7; }
 
-/* Arabic, Hebrew, Urdu: from right to left. The view turns to the north, so that the lodge is on the left. The stars stay true. */
+/* Arabic */
 :is(:lang(ar), :lang(fa)) .top { --lh: 1.32; --small: 1.9rem; }
 :lang(fa) .steps h3::before { content: counter(s, persian) "."; } :is(:lang(ar), :lang(fa)) :is(h2, blockquote) { line-height: 1.38; } :is(:lang(ar), :lang(fa)) :is(h3, h4, summary, .q, .tile b) { line-height: 1.5; } :is(:lang(ar), :lang(fa)) body { line-height: 1.8; }
 :lang(he) .top { --lh: 1.14; } :lang(he) h2 { line-height: 1.2; }
@@ -53,8 +53,8 @@
 @media (max-width: 61.99rem) { :lang(ur) .sea .lead { font-size: 1.0625rem; line-height: 1.95; } } :lang(ur) :is(h2, blockquote) { font-size: clamp(1.7rem, 1.2rem + 2vw, 3rem); line-height: 1.95; } :lang(ur) :is(h3, h4, summary, .q, .tile b) { line-height: 2; } :lang(ur) body { line-height: 2.15; } :lang(ur) :is(.lead, .panel .q) { line-height: 2.1; } :lang(ur) .tile span span { line-height: 1.9; } :lang(ur) .rows summary { padding-block: .3rem .5rem; } :lang(ur) .go { padding-block: .55rem .75rem; line-height: 1.9; }
 .short bdi { unicode-bidi: isolate; }
 [dir="rtl"] .sky { --sun: 25%; }
-[dir="rtl"] .sky::before { background-image: url("images/sky-1957-north.svg"); background-position-x: var(--stars, calc(50% - 7.75rem)); -webkit-mask: linear-gradient(-100deg, #0004 38%, #000 66%); mask: linear-gradient(-100deg, #0004 38%, #000 66%); }
-[dir="rtl"] .brand { margin-inline: auto 0; }   /* the logo itself keeps its order */
+[dir="rtl"] .sky::before { background-image: url("assets/sky-1957-north.svg"); background-position-x: var(--stars, calc(50% - 7.75rem)); -webkit-mask: linear-gradient(-100deg, #0004 38%, #000 66%); mask: linear-gradient(-100deg, #0004 38%, #000 66%); }
+[dir="rtl"] .brand { margin-inline: auto 0; }
 [dir="rtl"] .there { inset-inline-start: auto; right: 0; transform: scaleX(-1); }
 [dir="rtl"] .here { right: auto; left: 0; transform: scaleX(-1); }
 [dir="rtl"] :is(.far, .shine.a) { left: 45vw; } [dir="rtl"] .shine.b { right: auto; left: calc(var(--here) * .3235); }

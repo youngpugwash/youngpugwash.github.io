@@ -1,22 +1,18 @@
-/* Young Pugwash.
-   Two rules make all pages one family.
-   1. Everything is night blue and white. Only a light is yellow.
-   2. The square is our sign: a white window in a blue wall, the flag for the letter P at sea.
-   Change the colours here, the whole website follows. */
+
 :root {
-  color-scheme: only light;   /* "only": the browser must not change our colours by itself */
-  --night: #090F28;           /* the dark pages */
-  --deep: #0D1639;            /* a surface on the dark pages */
-  --wall: #15235A;            /* a wall at night, land on the map */
-  --flag: #2344A8;            /* the blue of the sign */
-  --mist: #BAC7E8;            /* second text on dark */
-  --line: #FFFFFF30;          /* thin lines on dark */
-  --paper: #F3F5FB;           /* the light pages */
+  color-scheme: only light;
+  --night: #090F28;
+  --deep: #0D1639;
+  --wall: #15235A;
+  --flag: #2344A8;
+  --mist: #BAC7E8;
+  --line: #FFFFFF30;
+  --paper: #F3F5FB;
   --card: #FFFFFF;
-  --ink: #0B1230;             /* text on light */
-  --soft: #465178;            /* second text on light */
-  --rule: #0B12302E;          /* thin lines on light */
-  --lamp: #FFD27A;            /* the light, and nothing else */
+  --ink: #0B1230;
+  --soft: #465178;
+  --rule: #0B12302E;
+  --lamp: #FFD27A;
   --lamp2: #FFE6B0;
   --side: max(1.25rem, (100vw - 77rem) / 2);
   --gap: clamp(4.5rem, 9vw, 8rem);
@@ -27,15 +23,15 @@
   :root { color-scheme: only dark; --paper: #0D1639; --card: #15235A; --ink: #F1F4FF; --soft: #BAC7E8; --rule: #FFFFFF30; }
 }
 
-/* Two typefaces. Literata for headings, Sofia Sans for everything else. Both are free and are stored on this website. */
-@font-face { font-family: Literata; src: url("fonts/literata-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2212; }
-@font-face { font-family: Literata; src: url("fonts/literata-latin-ext.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-024F, U+1E00-1EFF; }
-@font-face { font-family: Literata; src: url("fonts/literata-greek.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0370-03FF; }
-@font-face { font-family: Literata; src: url("fonts/literata-cyrillic.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0400-045F, U+0490-0491; }
-@font-face { font-family: Sofia; src: url("fonts/sofia-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
-@font-face { font-family: Sofia; src: url("fonts/sofia-latin-ext.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-024F, U+1E00-1EFF; }
-@font-face { font-family: Sofia; src: url("fonts/sofia-greek.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0370-03FF; }
-@font-face { font-family: Sofia; src: url("fonts/sofia-cyrillic.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0400-045F, U+0490-0491; }
+/* Two typefaces */
+@font-face { font-family: Literata; src: url("assets/literata-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: Literata; src: url("assets/literata-latin-ext.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-024F, U+1E00-1EFF; }
+@font-face { font-family: Literata; src: url("assets/literata-greek.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0370-03FF; }
+@font-face { font-family: Literata; src: url("assets/literata-cyrillic.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0400-045F, U+0490-0491; }
+@font-face { font-family: Sofia; src: url("assets/sofia-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC; }
+@font-face { font-family: Sofia; src: url("assets/sofia-latin-ext.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-024F, U+1E00-1EFF; }
+@font-face { font-family: Sofia; src: url("assets/sofia-greek.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0370-03FF; }
+@font-face { font-family: Sofia; src: url("assets/sofia-cyrillic.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0400-045F, U+0490-0491; }
 
 /* Basics */
 *, ::before, ::after { box-sizing: border-box; }
@@ -81,7 +77,7 @@ section { position: relative; padding: var(--gap) var(--side); }
 /* The sign */
 .sign { flex: none; width: 1em; height: 1em; } .sign .f { fill: var(--flag); } .sign .w { fill: #FFF; }
 
-/* The top of every page: the name, the pages, the languages */
+/* The top of every page */
 .bar { position: relative; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.7rem; padding: 1.2rem var(--side); color: #FFF; }
 .brand { display: flex; align-items: center; gap: .7rem; margin-inline-end: auto; color: #FFF; font: 600 1.45rem/1 var(--serif); letter-spacing: -.015em; text-decoration: none; max-width: 100%; }
 .brand .sign { font-size: 2.35rem; }
@@ -94,7 +90,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
   .bar { gap: .2rem 1rem; padding-block: .9rem .4rem; }
   .bar nav { order: 3; flex-basis: 100%; justify-content: space-between; gap: 0 .35rem; }
   .bar nav a { font-size: clamp(.84rem, 4.1vw, 1rem); }
-  @media (max-width: 34rem) { .bar nav a.less:not([aria-current]) { display: none; } }   /* the history is in the footer too */
+  @media (max-width: 34rem) { .bar nav a.less:not([aria-current]) { display: none; } }
   .brand { font-size: 1.3rem; } .brand .sign { font-size: 2.1rem; }
 }
 .tongue { position: relative; z-index: 20; }
@@ -107,7 +103,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 .tongue li a:hover, .tongue li a:focus-visible { background: var(--flag); } .tongue [aria-current] { background: var(--flag); }
 .tongue .short { display: none; }
 @media (max-width: 58rem) { .tongue .short { display: inline; } .tongue .full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
-/* the same bar comes back when a visitor scrolls up */
+
 .again { position: fixed; z-index: 50; inset: 0 0 auto; display: flex; align-items: center; gap: 0 1.6rem; padding: .55rem var(--side); background: var(--night); color: #FFF; box-shadow: 0 1px 0 var(--line); transform: translateY(-101%); visibility: hidden; transition: transform .25s, visibility .25s; }
 .again.on { transform: none; visibility: visible; }
 .again .home { display: flex; align-items: center; gap: .6rem; margin-inline-end: auto; font: 600 1.2rem/1 var(--serif); text-decoration: none; } .again .home .sign { font-size: 1.8rem; }
@@ -115,15 +111,15 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 @media (max-width: 58rem) { .again { gap: 0 .8rem; justify-content: space-between; } .again .home { margin: 0; } .again .home span { display: none; } .again { font-size: 1rem; } }
 @media (max-width: 34rem) { .again { gap: 0 clamp(.4rem, 2vw, .8rem); } .again a.less { display: none; } .again .home .sign { font-size: 1.6rem; } }
 
-/* The first screen: two shores at night. A lamp on each side sends the letter P: short, long, long, short. */
+/* The first screen */
 .sky { position: relative; isolation: isolate; background:
   radial-gradient(76rem 15rem at var(--sun, 75%) 100%, #F0C78C66, #C9A98A3D 30%, #7E88B81F 58%, #0000 82%),
   radial-gradient(34rem 7rem at var(--sun, 75%) 100%, #F6CF93B3, #E9BE8A52 45%, #0000 88%),
   linear-gradient(#070C22, #0B1434 34%, #142456 66%, #2A4180 89%, #405A98); }
-.sky::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("images/sky-1957.svg") var(--stars, calc(50% + 16rem)) 100% / max(108rem, 118vw) auto no-repeat; -webkit-mask: linear-gradient(100deg, #0004 38%, #000 66%); mask: linear-gradient(100deg, #0004 38%, #000 66%); }
+.sky::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("assets/sky-1957.svg") var(--stars, calc(50% + 16rem)) 100% / max(108rem, 118vw) auto no-repeat; -webkit-mask: linear-gradient(100deg, #0004 38%, #000 66%); mask: linear-gradient(100deg, #0004 38%, #000 66%); }
 .top { --here: clamp(15rem, 30vw, 31rem); display: flex; flex-direction: column; min-height: 100svh; overflow: clip; }
 .top .sky { display: flex; flex: 1; flex-direction: column; }
-/* the title is as large as the window allows, so that the yellow button stays on the first screen */
+
 .top { --big: clamp(2.3rem, 1.05rem + 6.1vw, 6.4rem); --lh: 1.03; --lines: 3; --rest: 24.8rem; --small: 2.2rem; }
 .top h1 { margin: auto 0 0; padding: 1.2rem var(--side) clamp(4.4rem, 26svh - 6.4rem, 11rem); font-size: max(var(--small), min(var(--big), (100svh - var(--rest)) / (var(--lines) * var(--lh)))); line-height: var(--lh); text-shadow: 0 0 2.5rem #0A1230; }
 .top h1 span { display: block; max-width: 11.6em; }
@@ -145,7 +141,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 .shine.a { left: 55vw; } .shine.b { right: calc(var(--here) * .3235); }
 .lamp path { fill: #FFDC98; }
 @media (min-width: 62rem) { .sea .lead { max-width: min(36rem, calc(55vw - var(--side) - 3.6rem)); } .roots { position: absolute; inset-inline-end: var(--side); bottom: 2.6rem; width: min(29rem, calc(43vw - var(--side))); margin: 0; } }
-@media (min-width: 62rem) and (max-width: 74.99rem) { .sea:has(.mother) .roots { width: calc(35vw - var(--side)); gap: 0 .9rem; } }   /* a third link for visitors with another language */
+@media (min-width: 62rem) and (max-width: 74.99rem) { .sea:has(.mother) .roots { width: calc(35vw - var(--side)); gap: 0 .9rem; } }
 @media (max-width: 61.99rem) {
   .top { --here: 13.5rem; --sun: 70%; --stars: 38%; }
   .top { --lines: 4; --rest: 29rem; } .top h1 { padding-bottom: clamp(5.2rem, 40svh - 11rem, 7.4rem); } .far, .shine.a { left: 12vw; }
@@ -156,21 +152,21 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
   .top h1 { padding: .7rem var(--side) 3.9rem; } .sea { padding-top: 2.5rem; } .sea .acts { margin-top: 1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* one round takes 15 seconds: the far lamp sends P, the lodge answers with P, then both rest */
+
   .send { animation: send 15s steps(1) infinite; } .send.b { animation-name: reply; }
   @keyframes send { 0% { opacity: 1; } 2.6% { opacity: .1; } 5.2% { opacity: 1; } 13% { opacity: .1; } 15.6% { opacity: 1; } 23.4% { opacity: .1; } 26% { opacity: 1; } 28.6% { opacity: .1; } 36% { opacity: 1; } }
   @keyframes reply { 0% { opacity: 1; } 36% { opacity: .1; } 39% { opacity: 1; } 41.6% { opacity: .1; } 44.2% { opacity: 1; } 52% { opacity: .1; } 54.6% { opacity: 1; } 62.4% { opacity: .1; } 65% { opacity: 1; } 67.6% { opacity: .1; } 72% { opacity: 1; } }
 }
 
-/* The top of all other pages */
+
 .head .sky { padding-bottom: clamp(3rem, 6vw, 5rem); }
-@media (max-width: 61.99rem) {   /* on a phone, the evening light stays below the text */
+@media (max-width: 61.99rem) {
   .head .sky { padding-bottom: 4.6rem; background: radial-gradient(34rem 4.4rem at 70% 100%, #F6CF93B3, #E9BE8A52 45%, #0000 92%), linear-gradient(to top, #405A98, #2A4180 2.4rem, #16275C 6.5rem, #0B1434 13rem, #070C22); }
 }
 .head .in { padding: clamp(2.2rem, 5vw, 4.5rem) var(--side) 0; }
 .head h1 { max-width: 12em; font-size: clamp(2.7rem, 1.4rem + 4.8vw, 5.4rem); }
 
-/* Start here: one line for each visitor. A click opens the answer. */
+/* Start here */
 .split { display: grid; gap: 1.8rem 4rem; }
 @media (min-width: 62rem) { .split { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); } }
 .rows { border-top: 1px solid var(--rule); }
@@ -178,14 +174,14 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 .rows details { border-bottom: 1px solid var(--rule); } .night .rows details { border-color: var(--line); }
 .rows summary { position: relative; display: block; padding: .95rem 0 1rem; padding-inline-end: 3rem; font: 500 clamp(1.4rem, 1.2rem + .85vw, 1.95rem)/1.2 var(--serif); letter-spacing: -.012em; cursor: pointer; list-style: none; }
 .rows summary::-webkit-details-marker { display: none; }
-.rows summary::after { content: ""; position: absolute; inset-inline-end: .35rem; top: 50%; width: 1.15rem; height: 1.15rem; margin-top: -.575rem; border: .383rem solid var(--flag); background: var(--card); transition: background-color .2s; }   /* our sign as a switch: the window is lit when the line is open */
+.rows summary::after { content: ""; position: absolute; inset-inline-end: .35rem; top: 50%; width: 1.15rem; height: 1.15rem; margin-top: -.575rem; border: .383rem solid var(--flag); background: var(--card); transition: background-color .2s; }
 .night .rows summary::after { border-color: #5C7BE0; background: var(--night); }
 .rows [open] summary::after { border-color: var(--flag); background: var(--lamp); }
 .rows summary:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 .rows details > div { max-width: 40rem; padding: 0 0 1.5rem; }
 .rows.two-cols { display: grid; gap: 0 4rem; border: 0; } .rows.two-cols details { border-top: 1px solid var(--rule); border-bottom: 0; }
 @media (min-width: 62rem) { .rows.two-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
-/* Start here: on a wide screen, the list stays in its place and the text opens beside it */
+/* Start here */
 .pick .acts { margin-top: 1.1rem; }
 @media screen and (min-width: 62rem) {
   .js .pick { display: block; }
@@ -198,7 +194,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 }
 @media screen and (min-width: 62rem) and (prefers-color-scheme: dark) { .js .pick [open] summary { color: var(--lamp); } }
 
-/* What keeps you awake? The flag as a switchboard: eight topics around one table. */
+
 .eight { padding-block: var(--gap); }
 .board { display: grid; gap: 1px; background: #5470CB; border: 1px solid #5470CB; }
 .board ul, .board li { display: contents; }
@@ -253,10 +249,10 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
   .card { min-height: 50rem; padding-bottom: 5rem; background: linear-gradient(to top, var(--g) .5rem, var(--l) .6rem, var(--m) 21vw, var(--night) 44rem); }
   .card > * { position: relative; z-index: 1; }
   .card img { position: absolute; z-index: 0; left: 0; bottom: 0; width: 100%; height: 35vw; margin: 0; }
-  .card::after { content: ""; position: absolute; z-index: 0; inset: 0; background: linear-gradient(90deg, #090F28 27%, #090F28E6 36%, #090F2899 46%, #090F2833 57%, #090F2800 66%); }   /* the landscape comes out of the dark, the text stays easy to read */
+  .card::after { content: ""; position: absolute; z-index: 0; inset: 0; background: linear-gradient(90deg, #090F28 27%, #090F28E6 36%, #090F2899 46%, #090F2833 57%, #090F2800 66%); }
 }
 
-/* What people want: houses with 100 windows */
+/* What people want */
 .houses { display: grid; gap: 2.6rem 2rem; margin-top: clamp(2.4rem, 5vw, 4rem); }
 .houses li { display: grid; grid-template-columns: minmax(0, 8.6rem) minmax(0, 1fr); gap: 0 1.4rem; align-items: end; }
 .house { width: 100%; } .house .h { fill: #0D1639; } .house .on { fill: var(--lamp); } .house .off { fill: #2B3B78; } .house .door { fill: #5470CB; }
@@ -271,7 +267,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 .other { max-width: 46rem; margin-top: clamp(2.4rem, 5vw, 3.8rem); font-size: clamp(1.1875rem, 1.08rem + .45vw, 1.375rem); line-height: 1.48; } .other + .src { margin-top: .6rem; }
 .since { max-width: 46rem; margin-top: 1.6rem; }
 
-/* The world: one window for each group */
+/* The world */
 .world { position: relative; width: min(100vw, 98rem); margin: 1.6rem 0 1rem; margin-inline-start: calc(50% - min(50vw, 49rem)); }
 .world img { width: 100%; }
 .world a { position: absolute; width: clamp(9px, 1.2vw, 16px); aspect-ratio: 1; transform: translate(-50%, -50%); background: #FFF; box-shadow: 0 0 0 clamp(3px, .45vw, 6px) var(--flag); transition: transform .2s; }
@@ -291,7 +287,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 .directory li:target { border-top: 6px solid var(--lamp); padding-top: calc(1.4rem - 5px); }
 @media (min-width: 44rem) { .directory { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (min-width: 68rem) { .directory { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/* Three or four things side by side */
+
 .grid { display: grid; gap: 2.2rem 3rem; margin-top: clamp(2rem, 4vw, 3.4rem); } .grid > li { border-top: 1px solid var(--rule); padding-top: 1.2rem; } .night .grid > li { border-color: var(--line); } .grid p { margin-top: .6rem; }
 .results .when { margin: 0 0 .35rem; font-weight: 600; color: var(--soft); }
 .steps { counter-reset: s; } .steps > li { counter-increment: s; } .steps h3::before { content: counter(s) "."; margin-inline-end: .35em; }
@@ -306,14 +302,14 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 @media (prefers-color-scheme: dark) { .dates .ours .day { color: inherit; } }
 @media (min-width: 62rem) { .dates li { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); } }
 
-/* Pugwash: the lodge, and the years */
+/* Pugwash */
 .scene { width: calc(100% + 2 * var(--side)); margin: 0 calc(-1 * var(--side)); }
 .scene svg, .scene img { width: 100%; height: auto; }
 .table { width: calc(100% + 2 * var(--side)); max-width: none; min-height: 17rem; object-position: 76% 50%; margin: clamp(2rem, 5vw, 4rem) calc(-1 * var(--side)) 0; object-fit: cover; }
 .years { display: grid; gap: 1.3rem 2rem; margin-top: clamp(2.4rem, 5vw, 4rem); } .years li { border-top: 1px solid var(--rule); padding-top: .9rem; } .night .years li { border-color: var(--line); } .years b { display: block; font: 500 2.4rem/1 var(--serif); letter-spacing: -.03em; margin-bottom: .45rem; }
 @media (min-width: 40rem) { .years { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (min-width: 68rem) { .years { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem; } }
 
-/* Come on board: the whole screen is the flag */
+/* Take part */
 .finale { display: grid; place-items: center; min-height: min(100svh, 62rem); padding: clamp(2.2rem, 9vw, 9rem) var(--side); background: var(--flag); color: #0B1230; }
 .finale > div { width: min(100%, 41rem); padding: clamp(1.6rem, 5vw, 3.6rem); background: #FFF; }
 .finale h2 { font-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem); } .finale p { margin-top: 1.1rem; } .finale .go { background: var(--flag); color: #FFF; } .finale .go:hover { background: #18317D; }
@@ -329,12 +325,12 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 .morse { display: inline-flex; gap: .3em; vertical-align: .12em; } .morse i { width: .42em; height: .42em; background: currentColor; } .morse i:nth-child(2), .morse i:nth-child(3) { width: 1.26em; }
 .files { margin-top: 1.6rem; border-top: 1px solid var(--rule); } .files li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 2rem; padding: .9rem 0; border-bottom: 1px solid var(--rule); } .files a { font-weight: 700; } .files span { color: var(--soft); }
 
-/* What governments discuss: a figure for the topic, the date, the question */
+/* What governments discuss */
 .dates.agenda li { grid-template-columns: 3.4rem minmax(0, 1fr); gap: .8rem 1.1rem; align-items: center; } .dates.agenda li > div { grid-column: 1 / -1; } .agenda .figure { width: 3.4rem; height: 3.4rem; padding: .38rem; background: var(--flag); align-self: start; }
 .dates.agenda .day { margin: 0; font-size: clamp(1.6rem, 1.35rem + .75vw, 2.05rem); } .agenda .day time { white-space: nowrap; } .agenda .day span + span { margin-top: .1rem; }
 @media (min-width: 62rem) { .dates.agenda li { grid-template-columns: 3.4rem minmax(0, 17rem) minmax(0, 1fr); gap: 0 1.7rem; align-items: start; } .dates.agenda li > div { grid-column: 3; } }
 
-/* The last part of every page */
+
 .foot { padding: clamp(3rem, 6vw, 5rem) var(--side) 2.4rem; }
 .cols { display: grid; gap: 2rem 3rem; } .foot .who { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 .8rem; max-width: 24rem; } .foot .who .sign { grid-row: 1 / 3; font-size: 3rem; } .foot .who strong { font: 600 1.45rem/1.2 var(--serif); } .foot .who span { color: var(--mist); }
 .foot li a { display: inline-block; padding: .28rem 0; text-decoration: none; } .foot li a:hover { text-decoration: underline; }
@@ -344,14 +340,14 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 @media (forced-colors: active) { .sign, .world a, .house { forced-color-adjust: none; } .tile, .mid, .panel, .two > * { border: 1px solid; } }
 
-/* The talks in Pisa: one lit window for each talk */
+/* The talks in Pisa */
 .split.half { gap: 3rem 5rem; } @media (min-width: 62rem) { .split.half { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .tally { margin: 1.1rem 0 1rem; } .tally li { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) auto; gap: .8rem; align-items: center; padding: .42rem 0; border-top: 1px solid var(--rule); } .tally .lit { display: flex; flex-wrap: wrap; gap: 4px; }
 .tally i { width: 1.05rem; height: 1.05rem; border: .26rem solid var(--flag); background: var(--lamp); } .tally .dark { border-color: #8391BE; background: #C7D0E8; }
 @media (max-width: 26rem) { .tally li { grid-template-columns: minmax(0, 1fr) auto; } .tally .lit { grid-column: 1 / -1; grid-row: 2; } }
 html:not(.js) .only-js { display: none; }
 
-/* The whole story: one line for each moment */
+/* The whole story */
 .moments > li:not(.scene) { display: grid; gap: .6rem 3rem; padding: clamp(1.8rem, 4vw, 3.2rem) 0; border-top: 1px solid var(--line); scroll-margin-top: 4rem; }
 .moments h2 { font-size: clamp(3.4rem, 2.2rem + 4.6vw, 6.5rem); line-height: .95; letter-spacing: -.045em; } .moments h3 { font-size: clamp(1.6rem, 1.35rem + 1vw, 2.2rem); font-weight: 500; }
 .moments p { max-width: 38rem; margin-top: .6rem; } .moments .where-it { margin-top: .35rem; font-weight: 700; color: var(--mist); }
@@ -372,21 +368,21 @@ html:not(.js) .only-js { display: none; }
 .faces .figure { width: 6.5rem; height: 6.5rem; margin-bottom: 1.1rem; padding: .8rem; background: #2344A8; }
 body:has(#nuclear:checked) .entry:not(.nuclear, .ours), body:has(#ai:checked) .entry:not(.ai, .ours), body:has(#biology:checked) .entry:not(.biology, .ours), body:has(#chemistry:checked) .entry:not(.chemistry, .ours),
 body:has(#cyber:checked) .entry:not(.cyber, .ours), body:has(#quantum:checked) .entry:not(.quantum, .ours), body:has(#space:checked) .entry:not(.space, .ours), body:has(#climate:checked) .entry:not(.climate, .ours) { display: none; }
-/* one topic is chosen: every part has one entry, so the parts become short lines */
+/* one topic is chosen */
 .library:has(.chips li + li :checked) .shelf-part { display: grid; gap: .4rem 4rem; padding-block: 2.2rem; } .library:has(.chips li + li :checked) .shelf { margin: 0; grid-template-columns: minmax(0, 1fr); } .library:has(.chips li + li :checked) .entry { max-width: 40rem; border: 0; padding: 0; } .library:has(.chips li + li :checked) .shelf-part > .lead, .library:has(.chips li + li :checked) .shelf-part:has(.ours) { display: none; }
 .library:has(.chips li + li :checked) h2 { font-size: 1.75rem; } @media (min-width: 62rem) { .library:has(.chips li + li :checked) .shelf-part { grid-template-columns: 19rem minmax(0, 1fr); } }
 
-/* About this website: facts in two columns */
+/* About this website */
 .facts { margin-top: clamp(1.8rem, 4vw, 2.8rem); border-top: 1px solid var(--line); }
 .facts div { display: grid; gap: .3rem 2rem; padding: 1.1rem 0 1.2rem; border-bottom: 1px solid var(--line); }
 .facts dt { font: 600 1.35rem/1.25 var(--serif); letter-spacing: -.012em; } .facts dd { max-width: 44rem; margin: 0; }
 @media (min-width: 46rem) { .facts div { grid-template-columns: 13rem minmax(0, 1fr); } }
 
-/* a short note on safe contact, next to the email links */
+
 .care { max-width: 46rem; margin-top: 1.6rem; padding-inline-start: 1.1rem; border-inline-start: 3px solid #5470CB; font-size: 1.0625rem; line-height: 1.5; } .night .care { color: #E3E9FA; }
 :lang(ur) .care { line-height: 2; }
 
-/* Topics: one question, two positions, one question to discuss. The small square between the positions is the point that decides, as in the figures. */
+/* Topics */
 .topics .topic { padding-block: clamp(3.6rem, 7vw, 6.5rem); scroll-margin-top: 0; }
 .topic .open { display: grid; gap: 1.6rem 4rem; }
 .kind { display: flex; align-items: center; gap: .9rem; font-weight: 700; font-size: 1.25rem; }
@@ -411,7 +407,7 @@ body:has(#cyber:checked) .entry:not(.cyber, .ours), body:has(#quantum:checked) .
 }
 @media (prefers-color-scheme: dark) { .sides > div + div::before { background: #FFF; } }
 
-/* On paper: dark text on white. The page with the eight open questions gives one sheet for each topic, for a seminar or a meeting. */
+/* On paper */
 .sheet { display: none; }
 @media print {
   @page { margin: 1.5cm 1.6cm; }
@@ -433,7 +429,7 @@ body:has(#cyber:checked) .entry:not(.cyber, .ours), body:has(#quantum:checked) .
   .sheet { display: block; break-inside: avoid; margin-top: .9cm; font-size: 9pt; color: #465178; } .sheet i { display: block; height: 3.85cm; margin-bottom: .5cm; border-block: 1px solid var(--rule); background: repeating-linear-gradient(#0000 0 .95cm, #0B12302E .95cm calc(.95cm + 1px)); font-style: normal; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
 
-/* Make a logo or a poster */
+
 .tool { display: grid; gap: 2.2rem 4rem; margin-top: 2rem; } .tool canvas { width: 100%; height: auto; max-width: 30rem; box-shadow: 0 1.4rem 3.4rem #0B123038; }
 @media (min-width: 62rem) { .tool { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); align-items: start; } }
 .make label { display: block; font-weight: 700; } .make form p + p { margin-top: 1.1rem; }

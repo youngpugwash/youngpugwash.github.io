@@ -1,8 +1,8 @@
-/* The poster and the logo. Everything stays in this browser. */
+/* Poster and logo */
 (function () {
   const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)], SERIF = 'Literata, Georgia, serif', SANS = 'Sofia, system-ui, sans-serif';
   const load = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
-  const pics = Promise.all([load('images/sky-1957.svg'), load('images/lodge.svg')]);
+  const pics = Promise.all([load('assets/sky-1957.svg'), load('assets/lodge.svg')]);
   function flag(c, x, y, s, blue, white) { c.fillStyle = blue; c.fillRect(x, y, s, s); if (white) { c.fillStyle = white; c.fillRect(x + s / 3, y + s / 3, s / 3, s / 3); } else c.clearRect(x + s / 3, y + s / 3, s / 3, s / 3); }
   function space(c, em) { if ('letterSpacing' in c) c.letterSpacing = em; }
   // break a text into lines and find the largest size that fits
