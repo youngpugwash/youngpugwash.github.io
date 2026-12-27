@@ -23,10 +23,17 @@
     bar.setAttribute('role', 'navigation'); bar.setAttribute('aria-label', 'Menu, again'); bar.inert = true;
     bar.append(home, ...[...menu.children].map(a => a.cloneNode(true)));
     document.body.append(bar);
+    // on a narrow phone, the words become smaller until they fit
+    const px = parseFloat, fit = () => {
+      bar.style.fontSize = '';
+      const s = getComputedStyle(bar), [sign, ...words] = [...bar.children].map(e => e.getBoundingClientRect().width).filter(Boolean);
+      const room = bar.clientWidth - px(s.paddingLeft) - px(s.paddingRight) - sign - words.length * px(s.columnGap), need = words.reduce((a, b) => a + b, 0);
+      if (need > room) bar.style.fontSize = px(s.fontSize) * room / need * .99 + 'px';
+    };
     let last = scrollY;
     addEventListener('scroll', () => {
       const y = scrollY, on = y > innerHeight && (y < last - 3 || (y < last + 3 && !bar.inert));
-      if (on === bar.inert) { bar.inert = !on; bar.classList.toggle('on', on); }
+      if (on === bar.inert) { if (on) fit(); bar.inert = !on; bar.classList.toggle('on', on); }
       if (Math.abs(y - last) > 3) last = y;
     }, { passive: true });
   }
@@ -50,21 +57,6 @@
     const today = cards.find(c => c.dataset.day === date) || cards[Math.floor((now - now.getTimezoneOffset() * 6e4) / 864e5) % cards.length];
     cards.forEach(c => { c.hidden = c !== today; }); today.prepend($('#tonight'));
   }
-
-  // what time is it there now?
-  const clock = zone => { try { return new Date().toLocaleTimeString('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
-  all('.dial').forEach(d => { d.append(document.createElement('i')); d.nextElementSibling.append(document.createElement('time')); });
-  function tick() {
-    all('.now[data-zone]').forEach(e => { const s = clock(e.dataset.zone); e.textContent = s ? ' It is ' + s + ' there now.' : ''; });
-    all('.dial').forEach(d => {
-      const s = clock(d.dataset.zone); if (!s) return;
-      const [h, m] = s.split(':').map(Number);
-      d.style.setProperty('--h', (h % 12 * 30 + m / 2) + 'deg'); d.style.setProperty('--m', m * 6 + 'deg');
-      d.classList.toggle('lamp-on', h < 6 || h > 19); d.classList.toggle('low-sun', h === 6 || h === 7 || h === 18 || h === 19);
-      d.nextElementSibling.lastChild.textContent = s;
-    });
-  }
-  if ($('.dial, .now[data-zone]')) { tick(); setInterval(tick, 15000); }
 
   // eight topics: each one has its own address, for example ?space
   const lights = all('input[name="light"]'), board = $('.board'), shelf = $('.library');

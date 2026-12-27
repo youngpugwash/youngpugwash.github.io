@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <title>Events | Young Pugwash</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Where Young Pugwash meets in 2027: Glasgow, 70 years since the first Pugwash meeting, and events by others. With a calendar file.">
+  <meta name="description" content="Where Young Pugwash meets in 2027, events by others, and what governments discuss about nuclear weapons, AI, biology, space and climate. With calendar files.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#090F28">
   <link rel="canonical" href="https://youngpugwash.org/events.html">
   <meta property="og:site_name" content="Young Pugwash">
   <meta property="og:title" content="Events">
-  <meta property="og:description" content="Where Young Pugwash meets in 2027: Glasgow, 70 years since the first Pugwash meeting, and events by others. With a calendar file.">
+  <meta property="og:description" content="Where Young Pugwash meets in 2027, events by others, and what governments discuss about nuclear weapons, AI, biology, space and climate. With calendar files.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://youngpugwash.org/events.html">
   <meta property="og:image" content="https://youngpugwash.org/images/share.png">
@@ -27,7 +27,7 @@
   <header class="head">
     <div class="sky">
     <div class="bar">
-      <a class="brand" href="index.html"><svg class="sign" viewBox="0 0 3 3" aria-hidden="true"><path class="f" d="M0 0h3v3H0z"/><path class="w" d="M1 1h1v1H1z"/></svg><span>Young Pugwash</span></a>
+      <a class="brand" href="index.html"><svg class="sign" viewBox="0 0 3 3" aria-hidden="true"><path class="f" d="M0 0h3v3H0z"/><path class="w" d="M1 1h1v1H1z"/></svg><span>Young Pugwash <small>since 1979</small></span></a>
       <nav aria-label="Main">
         <a href="groups.html">Groups</a>
         <a href="topics.html">Topics</a>
@@ -65,7 +65,8 @@
     </div>
     <div class="in">
       <h1>Events</h1>
-      <p class="lead">Dates in 2027, by our groups and by others.</p>
+      <p class="lead">Dates in 2027: ours, events by others, and what governments discuss on our eight topics.</p>
+      <p class="acts"><a href="#ours">Our dates</a> <a href="#others">By others</a> <a href="#governments">What governments discuss</a> <a href="#pisa">Pisa 2026</a></p>
     </div>
     </div>
   </header>
@@ -121,7 +122,7 @@
           <!-- EVENT: START. To add an event, copy from here ...
                data-until is the last day. After this day the event disappears by itself. -->
           <li id="hiroshima">
-            <p class="day">Dates in spring<span>Hiroshima</span></p>
+            <p class="day">No date yet<span>Hiroshima</span></p>
             <div><h3>Hiroshima-ICAN Academy</h3>
             <p>People up to 25 learn about nuclear weapons and listen to survivors. In 2026, applications were open until 10&nbsp;May.</p>
             <p class="links"><a href="https://www.icanw.org/2026_hiroshima_ican_academy">The academy in 2026</a></p></div>
@@ -139,45 +140,93 @@
       </ol>
     </section>
 
-    <section class="night" id="world" aria-labelledby="gov">
-      <h2 id="gov">Where governments meet</h2>
-      <p class="lead">For each of the eight topics, countries negotiate or work together in at least one of these cities. <span class="only-js">The clocks show the local time.</span></p>
-      <!-- THE CLOCKS. Each clock shows the time in its city. To change a city, change "data-zone" too. -->
-      <ul class="clocks">
-        <li>
-          <span class="dial" data-zone="America/New_York"></span>
-          <h3>New York</h3>
-          <p><b>Cyber security.</b> All members of the United Nations talk about cyber attacks in a permanent forum.</p>
-        </li>
-        <li>
-          <span class="dial" data-zone="Europe/Amsterdam"></span>
-          <h3>The Hague</h3>
-          <p><b>Chemistry.</b> Inspectors check the ban on chemical weapons (OPCW).</p>
-        </li>
-        <li>
-          <span class="dial" data-zone="Europe/Zurich"></span>
-          <h3>Geneva</h3>
-          <p><b>AI.</b> 128 countries work on common rules for autonomous weapons, in 2027 and 2028.</p>
-          <p><b>Biology.</b> Countries review the ban on biological weapons.</p>
-          <p><b>Quantum technology.</b> IEC and ISO publish standards for it.</p>
-        </li>
-        <li>
-          <span class="dial" data-zone="Europe/Vienna"></span>
-          <h3>Vienna</h3>
-          <p><b>Nuclear weapons.</b> Inspectors check nuclear material (IAEA).</p>
-          <p><b>Space.</b> A UN committee discusses rules for space.</p>
-        </li>
-        <li>
-          <span class="dial" data-zone="Africa/Nairobi"></span>
-          <h3>Nairobi</h3>
-          <p><b>Climate.</b> Every year, a UN report shows how far we are from the climate goals (UNEP).</p>
-        </li>
-        <li>
-          <span class="dial" data-zone="Asia/Singapore"></span>
-          <h3>Singapore</h3>
-          <p><b>Cyber security.</b> Police forces from many countries fight cybercrime together (INTERPOL).</p>
-        </li>
-      </ul>
+    <section class="night" id="governments" aria-labelledby="gov">
+      <h2 id="gov">What governments discuss in 2027</h2>
+      <p class="lead">This is what comes next for each of our eight topics. Your group can discuss the same question before they do.</p>
+      <ol class="dates agenda">
+          <!-- GOVERNMENTS: START -->
+          <li data-until="2027-09-03">
+            <img class="figure" src="images/figure-ai.svg" alt="" width="160" height="160" loading="lazy">
+            <p class="day"><time datetime="2027-03-01">1–5 March</time><span>and 30 August–3 September</span><span>Geneva</span></p>
+            <div><h3>Rules for autonomous weapons</h3>
+            <p>Experts from the governments start to write a common text. It is still open whether it will be binding. Their report is due in 2028.</p>
+            <p class="links"><a href="https://meetings.unoda.org/ccw-/convention-on-certain-conventional-weapons-group-of-governmental-experts-on-lethal-autonomous-weapons-systems-2027">Calendar of the UN</a> <a href="https://asil.org/ilib/united-states-and-russia-block-mandate-for-autonomous-weapons-treaty-negotiations/">About their task</a> <a href="topics.html#ai">Artificial intelligence: what both sides say</a></p></div>
+          </li>
+          <!-- GOVERNMENTS: END -->
+          <!-- GOVERNMENTS: START -->
+          <li data-until="2027-07-23">
+            <img class="figure" src="images/figure-space.svg" alt="" width="160" height="160" loading="lazy">
+            <p class="day"><time datetime="2027-04-05">5–9 April</time><span>and 19–23 July</span><span>Geneva</span></p>
+            <div><h3>An arms race in space</h3>
+            <p>A working group for all members of the United Nations looks for common proposals. It has time until 2028.</p>
+            <p class="links"><a href="https://meetings.unoda.org/open-ended-working-group-on-prevention-of-an-arms-race-in-outer-space-2025">Calendar of the UN</a> <a href="topics.html#space">Space: what both sides say</a></p></div>
+          </li>
+          <!-- GOVERNMENTS: END -->
+          <!-- GOVERNMENTS: START -->
+          <li data-until="2027-05-04">
+            <img class="figure" src="images/figure-ai.svg" alt="" width="160" height="160" loading="lazy">
+            <p class="day"><time datetime="2027-05-03">3–4 May</time><span>New York</span></p>
+            <div><h3>Global Dialogue on AI Governance</h3>
+            <p>Governments meet researchers, companies and civil society. In 2026, 163 countries took part.</p>
+            <p class="links"><a href="https://www.un.org/global-dialogue-ai-governance/en">About the dialogue</a> <a href="topics.html#ai">Artificial intelligence: what both sides say</a></p></div>
+          </li>
+          <!-- GOVERNMENTS: END -->
+          <!-- GOVERNMENTS: START -->
+          <li data-until="2027-07-16">
+            <img class="figure" src="images/figure-biology.svg" alt="" width="160" height="160" loading="lazy">
+            <p class="day"><time datetime="2027-06-28">28 June–16 July</time><span>Geneva</span></p>
+            <div><h3>The ban on biological weapons</h3>
+            <p>The member states review their treaty of 1975. They decide on scientific advisers and on new talks about checks.</p>
+            <p class="links"><a href="https://meetings.unoda.org/bwc-revcon/biological-weapons-convention-tenth-review-conference-2027">Calendar of the UN</a> <a href="https://unidir.org/states-parties-reach-consensus-on-recommendations-to-strengthen-the-biological-weapons-convention/">The proposals</a> <a href="topics.html#biology">Biology: what both sides say</a></p></div>
+          </li>
+          <!-- GOVERNMENTS: END -->
+          <!-- GOVERNMENTS: START -->
+          <li data-until="2027-12-31">
+            <img class="figure" src="images/figure-nuclear.svg" alt="" width="160" height="160" loading="lazy">
+            <p class="day">From September<span>New York</span></p>
+            <div><h3>The effects of a nuclear war</h3>
+            <p>The General Assembly of the United Nations discusses a report by 21 scientists. The last UN study of this kind is from 1988.</p>
+            <p class="links"><a href="https://press.un.org/en/2025/dc3900.doc.htm">About the scientists</a> <a href="topics.html#nuclear">Nuclear weapons: what both sides say</a></p></div>
+          </li>
+          <!-- GOVERNMENTS: END -->
+          <!-- GOVERNMENTS: START -->
+          <li data-until="2027-11-19">
+            <img class="figure" src="images/figure-climate.svg" alt="" width="160" height="160" loading="lazy">
+            <p class="day"><time datetime="2027-11-08">8–19 November</time><span>Addis Ababa</span></p>
+            <div><h3>UN climate conference</h3>
+            <p>Ethiopia is the host. It is the first of these conferences in Africa since 2022.</p>
+            <p class="links"><a href="https://unfccc.int/sites/default/files/resource/COP31_2g_dates_venues_auv..pdf">Decision on the date (PDF)</a> <a href="topics.html#climate">Climate: what both sides say</a></p></div>
+          </li>
+          <!-- GOVERNMENTS: END -->
+          <!-- GOVERNMENTS: START -->
+          <li data-until="2027-11-26">
+            <img class="figure" src="images/figure-chemistry.svg" alt="" width="160" height="160" loading="lazy">
+            <p class="day"><time datetime="2027-11-22">22–26 November</time><span>The Hague</span></p>
+            <div><h3>The ban on chemical weapons</h3>
+            <p>The 193 member states of the OPCW hold their yearly conference.</p>
+            <p class="links"><a href="https://www.opcw.org/sites/default/files/documents/2025/12/c3005%28e%29.pdf">Decision on the date (PDF)</a> <a href="topics.html#chemistry">Chemistry: what both sides say</a></p></div>
+          </li>
+          <!-- GOVERNMENTS: END -->
+          <!-- GOVERNMENTS: START -->
+          <li data-until="2027-12-31">
+            <img class="figure" src="images/figure-cyber.svg" alt="" width="160" height="160" loading="lazy">
+            <p class="day">No date yet<span>New York</span></p>
+            <div><h3>Attacks in cyberspace</h3>
+            <p>The new permanent forum of the United Nations meets again. It discusses the first proposals of its working groups.</p>
+            <p class="links"><a href="https://meetings.unoda.org/meeting/76825">Page of the forum</a> <a href="topics.html#cyber">Cyber security: what both sides say</a></p></div>
+          </li>
+          <!-- GOVERNMENTS: END -->
+          <!-- GOVERNMENTS: START -->
+          <li data-until="2027-12-31">
+            <img class="figure" src="images/figure-quantum.svg" alt="" width="160" height="160" loading="lazy">
+            <p class="day">All year<span>Brussels and Strasbourg</span></p>
+            <div><h3>A European law on quantum technology</h3>
+            <p>The European Parliament and the governments of the EU discuss the proposal of 25&nbsp;November 2026.</p>
+            <p class="links"><a href="https://digital-strategy.ec.europa.eu/en/library/proposal-quantum-act">The proposal</a> <a href="topics.html#quantum">Quantum technology: what both sides say</a></p></div>
+          </li>
+          <!-- GOVERNMENTS: END -->
+      </ol>
+      <p class="acts"><a href="governments-2027.ics">Put these dates in my calendar</a> <a href="topics.html">Eight open questions</a></p>
     </section>
 
     <section class="paper" id="pisa" aria-labelledby="first">
@@ -186,7 +235,7 @@
           <h2 id="first">Pisa, September 2026</h2>
           <p class="lead">The first European conference of Student/Young Pugwash took place at the University of Pisa on 25–&#8288;27&nbsp;September 2026. 70 to 80 people came. There were 23&nbsp;talks, 6&nbsp;panels and 2&nbsp;workshops.</p>
           <p style="margin-top:1rem">Groups from Italy, the United Kingdom, Germany, France and Spain organised it together with ISYP.</p>
-          <p class="links"><a href="https://uspid.org/SYPconference-Italy/program">Programme</a> <a href="https://isyp.org/2026/10/06/inaugural-european-syp-conference-2026-peace-and-security-at-a-crossroads/">Text by ISYP</a></p>
+          <p class="links"><a href="https://uspid.org/SYPconference-Italy/program">Programme</a> <a href="https://isyp.org/2026/10/06/inaugural-european-syp-conference-2026-peace-and-security-at-a-crossroads/">Text by ISYP</a> <a href="https://www.atomicreporters.com/2026/12/a-complicated-birthright-youth-and-the-stewardship-of-nuclear-risk/">Article by two members</a></p>
         </div>
         <div>
           <h3>What the 23 talks were about</h3>
@@ -207,16 +256,12 @@
       <!-- PHOTO from Pisa: delete this line when everyone in the photo has agreed.
       <img class="photo" src="images/pisa.jpg" alt="What the photo shows" width="1500" height="750" loading="lazy">
       Delete this line too. -->
-      <div class="five">
-        <blockquote><p>“They can insist that the current trajectory is neither natural nor inevitable …”</p></blockquote>
-        <p class="src">Two members from Italy and Spain write about young people, December 2026. <a href="https://www.atomicreporters.com/2026/12/a-complicated-birthright-youth-and-the-stewardship-of-nuclear-risk/">Read the article</a></p>
-      </div>
     </section>
   </main>
 
   <footer class="foot">
     <div class="cols">
-      <p class="who"><svg class="sign" viewBox="0 0 3 3" aria-hidden="true"><path class="f" d="M0 0h3v3H0z"/><path class="w" d="M1 1h1v1H1z"/></svg><strong>Young Pugwash</strong><span>All Student and Young Pugwash groups together, since 1979.</span></p>
+      <p class="who"><svg class="sign" viewBox="0 0 3 3" aria-hidden="true"><path class="f" d="M0 0h3v3H0z"/><path class="w" d="M1 1h1v1H1z"/></svg><strong>Young Pugwash</strong><span>All Student and Young Pugwash groups together. The first ones began in 1979.</span></p>
       <ul aria-label="Pages">
         <li><a href="groups.html">Find your group</a></li>
         <li><a href="groups.html#start">Start a group</a></li>

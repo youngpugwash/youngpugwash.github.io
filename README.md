@@ -40,7 +40,7 @@ Look for a comment like this and copy everything between the two comments:
 
 Paste it below and change the texts. For a new group, also add one window to the map: look for "THE WORLD" and copy one `<a ...></a>`. The two numbers are the place on the map in percent, from the left and from the top.
 
-An event has `data-until="2027-03-25"`. After this day it disappears by itself. The calendar file is `files/young-pugwash-2027.ics`.
+An event has `data-until="2027-03-25"`. After this day it disappears by itself. Our calendar file is `files/young-pugwash-2027.ics`. The dates of governments are in `events.html` too, between the comments GOVERNMENTS. Their calendar file is `governments-2027.ics`.
 
 ## Four rules for texts
 
