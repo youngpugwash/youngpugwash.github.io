@@ -425,7 +425,7 @@ body:has(#cyber:checked) .entry:not(.cyber, .ours), body:has(#quantum:checked) .
   .sides > div { padding: .7cm .9cm .8cm 0; } .sides > div + div { padding: .7cm 0 .8cm .9cm; border-top: 0; border-inline-start: 1px solid var(--rule); }
   .sides > div + div::before { top: calc(50% - .525rem); inset-inline-start: calc(-.525rem - .5px); background: var(--flag) !important; }
   .sides p { font-size: 11.5pt; } .src, .sides .src { font-size: 9pt; }
-  .talk { margin-top: .8cm; } .talk .links { display: none; }
+  .talk { margin-top: .8cm; } .talk .links, .talk .res { display: none; }
   .sheet { display: block; break-inside: avoid; margin-top: .9cm; font-size: 9pt; color: #465178; } .sheet i { display: block; height: 3.85cm; margin-bottom: .5cm; border-block: 1px solid var(--rule); background: repeating-linear-gradient(#0000 0 .95cm, #0B12302E .95cm calc(.95cm + 1px)); font-style: normal; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
 
