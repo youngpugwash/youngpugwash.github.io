@@ -14,7 +14,7 @@
 
   // events that are over disappear, and an empty list disappears too
   all('[data-until]').forEach(e => { if (now > new Date(e.dataset.until + 'T23:59:59')) e.remove(); });
-  all('.soon ul').forEach(list => { if (!list.querySelector('li')) list.remove(); });
+  all('.soon').forEach(box => { if (!box.querySelector('li')) box.remove(); });
   all('.dates').filter(list => !list.querySelector('li')).forEach(list => {
     const part = list.closest('section'), none = part.querySelector('.none');
     if (none) { none.hidden = false; list.remove(); part.querySelectorAll('[href$=".ics"]').forEach(a => a.remove()); }
