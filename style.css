@@ -418,8 +418,8 @@ body:has(#cyber:checked) .entry:not(.cyber, .ours), body:has(#quantum:checked) .
   .brand, .brand small { color: #0B1230; }
   .top, .card { --mist: #BAC7E8; color: #FFF; } .top .brand, .top .lead { color: #FFF; }
   .top, .tile, .family li, .card, .finale, .chips, .go, .hours a, .sign, .figure, .houses svg, .sides > div + div::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .topics .head { display: none; } .topics .foot .cols { display: none; }
-  .topics .topic { break-after: page; padding: 0; } .topics .topic:last-child { break-after: auto; }
+  .topics .head, .topics .after, .topics .foot { display: none; }
+  .topics .topic { break-after: page; padding: 0; } .topics .topic:nth-last-child(2) { break-after: auto; }
   .topic .open { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1cm; align-items: end; } .topic h2 { font-size: 24pt; }
   .sides { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; margin-top: .9cm; padding-block: 0; }
   .sides > div { padding: .7cm .9cm .8cm 0; } .sides > div + div { padding: .7cm 0 .8cm .9cm; border-top: 0; border-inline-start: 1px solid var(--rule); }
