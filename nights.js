@@ -72,6 +72,17 @@
     try { history.replaceState(Object.assign({}, history.state, { answers: code('mine') }), ''); } catch (e) {}
   }
 
+  // teachers print the cases with or without the ending. Without it, each case has its own page
+  const acts = $('.aloud .acts');
+  if (acts && window.print) {
+    const root = document.documentElement, sheet = (text, short) => {
+      const b = make('button', text, short ? 'go' : 'go second'); b.type = 'button';
+      b.addEventListener('click', () => { root.classList.toggle('short', short); print(); }); return b;
+    };
+    addEventListener('afterprint', () => root.classList.remove('short'));
+    acts.prepend(sheet('Print the cases without the ending', true), sheet('Print them with the ending', false));
+  }
+
   // the link for a friend leads to the website, also from a copy of this page
   $('.decisions .go').addEventListener('click', async () => {
     const page = location.pathname.split('/').pop() || 'nights.html', site = $('meta[property="og:image"]').content;
