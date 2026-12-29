@@ -67,3 +67,6 @@
 
 /* the date of the next event: the fonts for headings do not have all characters of a date */
 :is(:lang(ja), :lang(ko), :lang(zh), :lang(fa)) .soon .day time { font-family: var(--sans); font-weight: 600; } .short .soon h2:lang(en) { font: 500 clamp(1.5rem, 1.25rem + 1vw, 2rem)/1.2 Literata, Georgia, serif; letter-spacing: -.01em; }
+
+/* the date strip at the top: headings of the same size in every script */
+:root:is(:lang(ja), :lang(ko), :lang(zh), :lang(hi), :lang(ur)) .soon h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); }

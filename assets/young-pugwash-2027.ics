@@ -2,7 +2,7 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//Young Pugwash//Events//EN
 CALSCALE:GREGORIAN
-X-WR-CALNAME:Young Pugwash 2027
+X-WR-CALNAME:Young Pugwash: group and external events 2027
 BEGIN:VEVENT
 UID:glasgow-call-2027@youngpugwash
 DTSTAMP:20261229T210000Z
@@ -52,13 +52,15 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:seventy-2027@youngpugwash
-DTSTAMP:20261226T200000Z
+DTSTAMP:20261229T220000Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270707
 DTEND;VALUE=DATE:20270708
-SUMMARY:70 years since the first Pugwash meeting
+SUMMARY:Host a local discussion: 70 years since the first Pugwash
+  meeting
 LOCATION:Everywhere
-DESCRIPTION:On 7 July 1957\, 22 scientists met in the village of Pugwash.
-  Every group can hold a meeting and discuss a case.
+DESCRIPTION:An idea for every group. On 7 July 1957\, 22 scientists met in
+  the village of Pugwash. Meet on the same day and discuss a case.
 URL:https://youngpugwash.org/events.html#seventy
 TRANSP:TRANSPARENT
 END:VEVENT
