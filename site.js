@@ -12,7 +12,9 @@
     else if (old && !document.getElementById(old) && /^(brussels|canada|croatia|france|germany|india|iran|israel|italy|japan|kazakhstan|netherlands|nigeria|pakistan|russia|safrica|spain|uganda|uk|usa)$/.test(old)) { location.replace('groups.html#' + old); return; }
   }
 
-  // events that are over disappear, and an empty list disappears too
+  // events that are over disappear, and an empty list disappears too. data-until: the last day of a text. data-from: its first day.
+  // A deadline has its own data-until inside the event, so that the event stays when the deadline is over.
+  all('[data-from]').forEach(e => { e.hidden = now < new Date(e.dataset.from + 'T00:00:00'); });
   all('[data-until]').forEach(e => { if (now > new Date(e.dataset.until + 'T23:59:59')) e.remove(); });
   all('.soon').forEach(box => { if (!box.querySelector('li')) box.remove(); });
   all('.dates').filter(list => !list.querySelector('li')).forEach(list => {

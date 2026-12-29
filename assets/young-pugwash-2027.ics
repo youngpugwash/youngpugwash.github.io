@@ -5,12 +5,14 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Young Pugwash 2027
 BEGIN:VEVENT
 UID:glasgow-call-2027@youngpugwash
-DTSTAMP:20261226T200000Z
+DTSTAMP:20261229T210000Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
-SUMMARY:Last day to propose a talk or a poster for Glasgow
+SUMMARY:Suggested day to send a talk or a poster for Glasgow
 LOCATION:Online
-DESCRIPTION:SYP UK’s 10th annual conference: call for talks and posters
+DESCRIPTION:The call for the 10th annual conference of SYP UK gives the f
+ inal deadline.
 URL:https://britishpugwash.org/call-for-presentations-10th-annual-student
  -and-young-pugwash-peace-and-technology-conference/
 TRANSP:TRANSPARENT

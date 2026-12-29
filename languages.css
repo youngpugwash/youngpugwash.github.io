@@ -64,3 +64,6 @@
 .under { margin-top: clamp(3.4rem, 7vw, 5.5rem); font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); font-weight: 500; }
 .under + .rows { margin-top: 1.4rem; }
 .short .scene + .years { margin-top: 2.6rem; }
+
+/* the date of the next event: the fonts for headings do not have all characters of a date */
+:is(:lang(ja), :lang(ko), :lang(zh), :lang(fa)) .soon .day time { font-family: var(--sans); font-weight: 600; } .short .soon h2:lang(en) { font: 500 clamp(1.5rem, 1.25rem + 1vw, 2rem)/1.2 Literata, Georgia, serif; letter-spacing: -.01em; }
