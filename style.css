@@ -439,3 +439,18 @@ body:has(#cyber:checked) .entry:not(.cyber, .ours), body:has(#quantum:checked) .
 .logos { display: grid; gap: 1.6rem; margin-top: 2rem; } @media (min-width: 62rem) { .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .logos canvas { display: block; width: 100%; height: auto; } .logos .on-white canvas { background: #FFF; } .logos .on-night canvas { background: #0D1639; box-shadow: inset 0 0 0 1px var(--line); }
 .logos button { margin-top: .7rem; padding: .3rem 0; border: 0; background: none; color: inherit; font: 600 1.125rem/1.3 var(--sans); text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
+
+/* the next event below the picture, and who made the website */
+.soon { padding: clamp(1.5rem, 3vw, 2.2rem) var(--side); background: var(--flag); color: #FFF; }
+.soon li ~ li { display: none; }
+.soon li { display: grid; gap: .9rem 3.5rem; align-items: center; } .soon h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); } .soon div p { margin-top: .3rem; max-width: 40rem; }
+.soon .day time { display: block; font: 500 clamp(1.3rem, 1.15rem + .6vw, 1.6rem)/1.2 var(--serif); } .soon .day span { display: block; margin-top: .15rem; }
+.soon .go:focus-visible { outline-color: #FFF; }
+.soon .by { max-width: 62rem; font-size: 1rem; line-height: 1.5; } .soon ul + .by { margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid #FFFFFF59; }
+@media (min-width: 62rem) { .soon li { grid-template-columns: 16rem minmax(0, 1fr) auto; } }
+/* the state of a group: a small signal flag */
+.directory .state { display: flex; align-items: center; gap: .55rem; margin-top: .45rem; font-size: 1rem; line-height: 1.3; color: var(--soft); }
+.state::before { content: ""; flex: none; width: .8rem; height: .8rem; border: 2px solid currentColor; } .state.yes::before { border-color: var(--flag); background: var(--flag); } .state.new::before { border-color: var(--flag); background: var(--lamp); }
+.directory .else { grid-column: 1 / -1; border-top: 3px solid var(--flag); } .directory .else p { max-width: 46rem; }
+/* print one case */
+.sheets label { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; font-weight: 600; } .sheets select { min-height: 3.2rem; max-width: 100%; padding: .5rem .9rem; border: 2px solid var(--flag); border-radius: 0; background: var(--card); color: inherit; font: 600 1.125rem/1.3 var(--sans); }

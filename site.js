@@ -14,6 +14,7 @@
 
   // events that are over disappear, and an empty list disappears too
   all('[data-until]').forEach(e => { if (now > new Date(e.dataset.until + 'T23:59:59')) e.remove(); });
+  all('.soon ul').forEach(list => { if (!list.querySelector('li')) list.remove(); });
   all('.dates').filter(list => !list.querySelector('li')).forEach(list => {
     const part = list.closest('section'), none = part.querySelector('.none');
     if (none) { none.hidden = false; list.remove(); part.querySelectorAll('[href$=".ics"]').forEach(a => a.remove()); }
@@ -87,7 +88,7 @@
   const country = $('#country'), mails = all('a[href^="mailto:"]').map(a => [a, a.getAttribute('href')]), chosen = $('#chosen');
   function letters() {
     mails.forEach(([a, h]) => {
-      if (say) h = h.replace(/(interested%20in|interest%20me)%3A%20/, '$&' + encodeURIComponent(say));
+      if (say) h = h.replace('interest%20me%3A%20', '$&' + encodeURIComponent(say)).replace('online%20or%20in%20person%3F', '$&%20I%20am%20interested%20in%20' + encodeURIComponent(say) + '.');
       if (country && country.value.trim()) h = h.replace('city%3A%20', 'city%3A%20' + encodeURIComponent(country.value.trim()));
       a.setAttribute('href', h);
     });
@@ -102,9 +103,9 @@
       const typed = words(country.value), hit = typed !== ' niger ' && places.find(a => a.dataset.near.split(',').some(w => typed.includes(words(w)) || (typed.length > 5 && words(w).startsWith(typed.trimEnd()))));
       all('.world a').forEach(x => x.classList.toggle('here-is', !!hit && x.hash === hit.hash));
       if (typed.trim().length < (/[\u0400-\uffff]/.test(typed) ? 2 : 3)) { tell.replaceChildren(); return; }
-      const b = make('strong', hit ? /#(brussels|safrica)$/.test(hit.hash) ? 'A new group is starting. ' : 'There is a group. ' : 'There is no group yet. You can start the first one. '), a = make('a', hit ? 'Go to ' + hit.textContent : start ? 'Write to ISYP' : 'How to start a group');
-      a.href = hit ? hit.getAttribute('href') : start ? start.getAttribute('href') : 'groups.html#start';
-      if (tell.textContent !== b.textContent + a.textContent) tell.replaceChildren(b, a); else if (!hit) tell.lastChild.href = a.href;
+      const b = make('strong', hit ? /#(brussels|safrica)$/.test(hit.hash) ? 'A new group is starting. ' : 'There is a group. ' : 'There is no group yet. You can take part on your own or start the first group. '), a = make('a', hit ? 'Go to ' + hit.textContent : 'What you can do');
+      a.href = hit ? hit.getAttribute('href') : (start ? '' : 'groups.html') + '#missing';
+      if (tell.textContent !== b.textContent + a.textContent) tell.replaceChildren(b, a);
     });
   }
 

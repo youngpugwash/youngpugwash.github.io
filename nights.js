@@ -75,12 +75,15 @@
   // teachers print the cases with or without the ending. Without it, each case has its own page
   const acts = $('.aloud .acts');
   if (acts && window.print) {
-    const root = document.documentElement, sheet = (text, short) => {
+    const root = document.documentElement, tales = all('.tale'), row = make('p', '', 'acts sheets'), label = make('label', 'Print'), which = make('select');
+    const sheet = (text, short) => {
       const b = make('button', text, short ? 'go' : 'go second'); b.type = 'button';
-      b.addEventListener('click', () => { root.classList.toggle('short', short); print(); }); return b;
+      b.addEventListener('click', () => { root.classList.toggle('short', short); root.classList.toggle('one', !!which.value); tales.forEach(t => t.classList.toggle('not', !!which.value && t.id !== which.value)); print(); }); return b;
     };
-    addEventListener('afterprint', () => root.classList.remove('short'));
-    acts.prepend(sheet('Print the cases without the ending', true), sheet('Print them with the ending', false));
+    which.id = 'which'; label.htmlFor = 'which';
+    [['', 'all eight cases'], ...tales.map(t => [t.id, t.querySelector('h2 span').textContent])].forEach(([v, text]) => { const o = make('option', text); o.value = v; which.append(o); });
+    addEventListener('afterprint', () => { root.classList.remove('short', 'one'); tales.forEach(t => t.classList.remove('not')); });
+    label.append(which); row.append(label, sheet('Without the ending', true), sheet('With the ending', false)); acts.before(row);
   }
 
   // the link for a friend leads to the website, also from a copy of this page
