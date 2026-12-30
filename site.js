@@ -15,7 +15,19 @@
   // events that are over disappear, and an empty list disappears too. data-until: the last day of a text. data-from: its first day.
   // A deadline has its own data-until inside the event, so that the event stays when the deadline is over.
   all('[data-from]').forEach(e => { e.hidden = now < new Date(e.dataset.from + 'T00:00:00'); });
-  all('[data-until]').forEach(e => { if (now > new Date(e.dataset.until + 'T23:59:59')) e.remove(); });
+  // An event with an address of its own (id) moves to the list of past events, so that links from calendars and messages still find it.
+  const past = $('#past .dates');
+  all('[data-until]').forEach(e => {
+    if (now <= new Date(e.dataset.until + 'T23:59:59')) return;
+    if (past && e.id && e.matches('.dates > li')) { e.className = ''; past.append(e); } else e.remove();
+  });
+  if (past && past.children.length) {
+    const day = li => li.querySelector('time').dateTime;
+    [...past.children].sort((a, b) => day(b).localeCompare(day(a))).forEach(li => past.append(li));
+    past.closest('section').hidden = false;
+    const wanted = document.getElementById(location.hash.slice(1));
+    if (wanted && past.contains(wanted)) wanted.scrollIntoView();
+  }
   all('.soon').forEach(box => { if (!box.querySelector('li')) box.remove(); });
   all('.dates').filter(list => !list.querySelector('li')).forEach(list => {
     const part = list.closest('section'), none = part.querySelector('.none');
@@ -31,12 +43,17 @@
     bar.setAttribute('role', 'navigation'); bar.setAttribute('aria-label', 'Menu, again'); bar.inert = true;
     bar.append(home, ...[...menu.children].map(a => a.cloneNode(true)));
     document.body.append(bar);
-    // on a narrow phone, the words become smaller until they fit
+    // on a narrow phone, the words become smaller until they fit. Below 14 pixels, the last word goes: it is still in the menu at the top and in the footer
     const px = parseFloat, fit = () => {
-      bar.style.fontSize = '';
-      const s = getComputedStyle(bar), [sign, ...words] = [...bar.children].map(e => e.getBoundingClientRect().width).filter(Boolean);
-      const room = bar.clientWidth - px(s.paddingLeft) - px(s.paddingRight) - sign - words.length * px(s.columnGap), need = words.reduce((a, b) => a + b, 0);
-      if (need > room) bar.style.fontSize = px(s.fontSize) * room / need * .99 + 'px';
+      const items = [...bar.children]; bar.style.fontSize = ''; items.forEach(e => { e.style.display = ''; });
+      for (;;) {
+        const s = getComputedStyle(bar), seen = items.filter(e => e.getBoundingClientRect().width), [sign, ...words] = seen.map(e => e.getBoundingClientRect().width);
+        const room = bar.clientWidth - px(s.paddingLeft) - px(s.paddingRight) - sign - words.length * px(s.columnGap), need = words.reduce((a, b) => a + b, 0);
+        if (need <= room) return;
+        const size = px(s.fontSize) * room / need * .99;
+        if (size >= 14 || words.length < 4) { bar.style.fontSize = size + 'px'; return; }
+        seen.pop().style.display = 'none';
+      }
     };
     let last = scrollY;
     addEventListener('scroll', () => {
