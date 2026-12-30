@@ -51,7 +51,7 @@
   const logos = () => all('.logos canvas').forEach(k => logo(k, $('#name').value.trim() || $('#name').placeholder));
   function save(canvas, name) { canvas.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase() + '.png'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 9e3); }, 'image/png'); }
   // the invitation has the same words as the poster and a link to the case. It opens in the email program of the visitor
-  const SITE = 'https://youngpugwash.org/', cases = [...$('#from').options].filter(o => o.dataset.page), JULY = Date.now() < Date.UTC(2027, 6, 11);
+  const SITE = 'https://youngpugwash.org/', cases = [...$('#from').options].filter(o => o.dataset.page), JULY = new Date() < new Date('2027-07-08T00:00:00');
   let july = false;
   const letter = () => {
     const ask = val('ask'), one = cases.find(o => o.text === ask), any = ask === $('#ask').defaultValue, group = val('group');
