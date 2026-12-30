@@ -21,7 +21,7 @@
   <link rel="preload" href="assets/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/sofia-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.className = 'js'</script>
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body class="make">
   <a class="skip" href="#poster">Go to the tool</a>
@@ -78,28 +78,30 @@
         <form autocomplete="off">
           <p><label for="ask">Question</label><textarea id="ask" rows="2" maxlength="90">What would you do?</textarea></p>
           <p><label for="from">Or choose a question from our cases</label><select id="from"><option value="">Choose</option>
-            <option>Do you tell a human?</option>
-            <option>Do you investigate half a second?</option>
-            <option>Do you fly?</option>
-            <option>Do you go?</option>
-            <option>Do you tell the world?</option>
-            <option>Do you go on?</option>
-            <option>Do you show how it works?</option>
-            <option>Do you fire back?</option>
-            <option>Do you stop everything for one word?</option>
-            <option>Your side says “no gas”. Do you write down the truth?</option>
-            <option>Do you look for the cause or take over by hand?</option>
-            <option>Do you report an attack?</option>
-            <option>Can such a small error be a problem?</option>
-            <option>Do you trust the computer?</option>
-            <option>Do you show it to the others?</option>
-            <option>Do you raise your hand for the rules?</option>
+            <option data-page="nights.html#ai">Do you tell a human?</option>
+            <option data-page="nights.html#cyber">Do you investigate half a second?</option>
+            <option data-page="nights.html#space">Do you fly?</option>
+            <option data-page="nights.html#climate">Do you go?</option>
+            <option data-page="nights.html#chemistry">Do you tell the world?</option>
+            <option data-page="nights.html#biology">Do you go on?</option>
+            <option data-page="nights.html#quantum">Do you show how it works?</option>
+            <option data-page="nights.html#nuclear">Do you fire back?</option>
+            <option data-page="older.html#climate">Do you stop everything for one word?</option>
+            <option data-page="older.html#chemistry">Your side says “no gas”. Do you write down the truth?</option>
+            <option data-page="older.html#cyber">Do you look for the cause or take over by hand?</option>
+            <option data-page="older.html#nuclear">Do you report an attack?</option>
+            <option data-page="older.html#space">Can such a small error be a problem?</option>
+            <option data-page="older.html#ai">Do you trust the computer?</option>
+            <option data-page="older.html#quantum">Do you show it to the others?</option>
+            <option data-page="older.html#biology">Do you raise your hand for the rules?</option>
           </select></p>
-          <p><label for="day">Day and time, with the time zone if you meet online</label><input id="day" maxlength="60" value="7 July, 19:00"></p>
-          <p><label for="where">Place</label><input id="where" maxlength="60" value="Your place, your town"></p>
+          <p><label for="day">Day</label><input id="day" maxlength="40" placeholder="Weekday and date"></p>
+          <p><label for="time">Time, with the time zone if you meet online</label><input id="time" maxlength="60" placeholder="For example: 19:00"></p>
+          <p><label for="where">Place or link</label><input id="where" maxlength="90" placeholder="Room, street and town"> <button type="button" class="fill" id="later">No place yet? Write “Venue to follow”</button></p>
           <p><label for="note">One more line</label><input id="note" maxlength="80" value="Open to everyone. No prior knowledge needed."></p>
           <p><label for="group">Name of your group</label><input id="group" maxlength="40" placeholder="For example: Toronto"></p>
           <p class="acts"><button class="go" type="button" id="save-post">Save for a phone</button> <button class="go second" type="button" id="save-a4">Save for paper (A4)</button> <a class="go second" id="mail" href="mailto:">Write the invitation</a></p>
+          <p class="left" id="left" role="status"></p>
         </form>
         <canvas id="post" width="1080" height="1527" role="img" aria-label="Your poster"></canvas>
       </div>
@@ -149,6 +151,6 @@
     </div>
   </footer>
   <script src="site.js?v=10" defer></script>
-  <script src="make.js?v=9" defer></script>
+  <script src="make.js?v=10" defer></script>
 </body>
 </html>
