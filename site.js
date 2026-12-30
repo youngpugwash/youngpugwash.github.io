@@ -58,7 +58,7 @@
     let last = scrollY;
     addEventListener('scroll', () => {
       const y = scrollY, on = y > innerHeight && (y < last - 3 || (y < last + 3 && !bar.inert));
-      if (on === bar.inert) { if (on) fit(); bar.inert = !on; bar.classList.toggle('on', on); }
+      if (on === bar.inert) { if (on) fit(); bar.inert = !on; bar.classList.toggle('on', on); document.documentElement.style.setProperty('--again', on ? bar.offsetHeight + 'px' : '0px'); }
       if (Math.abs(y - last) > 3) last = y;
     }, { passive: true });
   }
@@ -98,7 +98,15 @@
     if (shelf) { if (on) shelf.dataset.light = l.id; else delete shelf.dataset.light; }
     try { history.replaceState(history.state, '', (on ? '?' + l.id : location.pathname) + location.hash); } catch (e) {}
   }
-  lights.forEach(l => l.addEventListener('change', follow));
+  // in the library, the screen shows how the new list begins, also if the visitor chose a topic from far down the page or on a phone
+  function begin(l) {
+    const first = all('.shelf-part .entry').find(e => e.offsetHeight), top = $('main').getBoundingClientRect().top;
+    if (!first) return;
+    const by = top < 0 ? top : Math.min(first.getBoundingClientRect().bottom + 20 - innerHeight, l.getBoundingClientRect().top - 12);
+    if (top < 0) scrollBy({ top: by, behavior: 'instant' });
+    else if (by > 0) scrollBy({ top: by, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
+  lights.forEach(l => l.addEventListener('change', () => { follow(); if (shelf) begin(l); }));
   if (board) board.addEventListener('click', e => { if (e.target.matches('.back')) setTimeout(() => $('#all').focus({ preventScroll: true })); });
   if (/^[a-z]+$/.test(wish) && lights.length) { const l = pick(wish); if (l && board && !location.hash) board.scrollIntoView({ behavior: 'instant', block: 'center' }); }
 
