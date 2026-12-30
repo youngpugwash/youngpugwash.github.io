@@ -118,53 +118,84 @@
     // Accents, signs and capital letters do not count, and U.S.A. is the same as USA
     const words = s => ' ' + s.toLowerCase().replace(/\b([a-z])\.(?=[a-z]\b)/g, '$1').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}]+/gu, ' ').trim() + ' ';
     const tell = $('.find .tell'), start = all('a[href^="mailto:"]').find(a => /start%20a%20group/.test(a.href)), places = all('.places [data-near]');
-    // Towns and regions that data-near does not mention. A town in two countries stands in both lines: then the visitor chooses
+    // Towns that data-near does not mention. A town in two countries stands in both lines: then the visitor chooses
     const towns = {
-      brussels: 'Antwerp, Antwerpen, Anvers, Ghent, Gent, Gand, Leuven, Louvain, Liège, Bruges, Brugge, Namur, Mons, Charleroi, Flanders, Wallonia',
-      canada: 'Calgary, Edmonton, Winnipeg, Quebec, Saskatoon, Regina, Ontario, Alberta, British Columbia, Manitoba, Saskatchewan, Nova Scotia, New Brunswick, Newfoundland, Pugwash',
+      brussels: 'Antwerp, Antwerpen, Anvers, Ghent, Gent, Gand, Leuven, Louvain, Liège, Bruges, Brugge, Namur, Mons, Charleroi',
+      canada: 'Calgary, Edmonton, Winnipeg, Saskatoon, Regina, Guelph, Sherbrooke, Kelowna, Pugwash',
       croatia: 'Split, Rijeka, Osijek, Zadar, Dubrovnik, Pula',
       france: 'Nantes, Nice, Rennes, Montpellier, Rouen, Reims, Dijon, Tours, Angers, Nancy, Metz, Clermont-Ferrand, Aix-en-Provence, Poitiers, Orléans, Caen, Brest, Besançon, Limoges, Saint-Étienne',
-      germany: 'Dresden, Stuttgart, Düsseldorf, Dortmund, Essen, Bremen, Hannover, Hanover, Nürnberg, Nuremberg, Göttingen, Freiburg, Tübingen, Münster, Aachen, Karlsruhe, Mannheim, Jena, Halle, Potsdam, Kiel, Mainz, Marburg, Konstanz, Passau, Bamberg, Bayreuth, Augsburg, Regensburg, Würzburg, Darmstadt, Kassel, Hagen, Bielefeld, Bochum, Rostock, Erfurt, Weimar, Trier, Saarbrücken, Ulm, Chemnitz, Magdeburg, Giessen, Gießen, Bavaria, Bayern, Saxony, Sachsen, Hesse, Hessen, Thuringia, Thüringen, Brandenburg, Baden-Württemberg, Nordrhein-Westfalen, Niedersachsen, Saarland, Rheinland-Pfalz, Schleswig-Holstein, Mecklenburg-Vorpommern',
-      india: 'Hyderabad, Pune, Ahmedabad, Jaipur, Lucknow, Kanpur, Kochi, Kerala, Goa, Varanasi, Bhopal, Chandigarh, Guwahati, Manipal, Sonipat, Tamil Nadu, Karnataka, Maharashtra, Punjab, West Bengal, Gujarat, Rajasthan',
+      germany: 'Dresden, Stuttgart, Düsseldorf, Dortmund, Essen, Bremen, Hannover, Hanover, Nürnberg, Nuremberg, Göttingen, Freiburg, Tübingen, Münster, Aachen, Karlsruhe, Mannheim, Jena, Halle, Potsdam, Kiel, Mainz, Marburg, Konstanz, Passau, Bamberg, Bayreuth, Augsburg, Regensburg, Würzburg, Darmstadt, Kassel, Hagen, Bielefeld, Bochum, Rostock, Erfurt, Weimar, Trier, Saarbrücken, Ulm, Chemnitz, Magdeburg, Giessen, Gießen',
+      india: 'Hyderabad, Pune, Ahmedabad, Jaipur, Lucknow, Kanpur, Kochi, Varanasi, Bhopal, Chandigarh, Guwahati, Manipal, Sonipat',
       iran: 'Isfahan, Esfahan, Shiraz, Tabriz, Mashhad, Qom, Karaj, Ahvaz',
       israel: 'Beersheba, Beer Sheva, Rehovot, Herzliya',
-      italy: 'Venice, Venezia, Genoa, Genova, Palermo, Catania, Bari, Padua, Padova, Trieste, Siena, Perugia, Pavia, Trento, Verona, Parma, Modena, Ferrara, Cagliari, Salerno, Lecce, Ancona, Udine, Brescia, Bergamo, Urbino, Tuscany, Toscana, Sicily, Sicilia, Sardinia, Sardegna',
+      italy: 'Venice, Venezia, Genoa, Genova, Palermo, Catania, Bari, Padua, Padova, Trieste, Siena, Perugia, Pavia, Trento, Verona, Parma, Modena, Ferrara, Cagliari, Salerno, Lecce, Ancona, Udine, Brescia, Bergamo, Urbino',
       japan: 'Nagoya, Sapporo, Fukuoka, Sendai, Kobe, Yokohama, Tsukuba, Kanazawa, Okinawa, Niigata, Nara, 名古屋, 札幌, 福岡, 仙台, 神戸, 横浜, 沖縄',
       kazakhstan: 'Shymkent, Karaganda, Semey, Nur-Sultan, Шымкент, Караганда, Семей',
       netherlands: 'Groningen, Eindhoven, Maastricht, Nijmegen, Tilburg, Wageningen, Enschede, Twente, Breda, Arnhem, Haarlem, Middelburg',
       nigeria: 'Ibadan, Kano, Kaduna, Port Harcourt, Enugu, Ilorin, Zaria, Abeokuta, Owerri, Calabar, Nsukka, Ile-Ife, Akure',
-      pakistan: 'Rawalpindi, Peshawar, Quetta, Faisalabad, Multan, Hyderabad, Sindh, Punjab',
+      pakistan: 'Rawalpindi, Peshawar, Quetta, Faisalabad, Multan, Hyderabad',
       russia: 'Saint Petersburg, Kazan, Novosibirsk, Yekaterinburg, Tomsk, Nizhny Novgorod, Samara, Vladivostok, Dubna, Петербург, Казань, Новосибирск, Екатеринбург, Томск, Владивосток, Дубна',
       safrica: 'Durban, Stellenbosch, Bloemfontein, Port Elizabeth, Gqeberha, Potchefstroom, Harare, Bulawayo, Lusaka, Windhoek, Gaborone, Maputo, Lilongwe, Blantyre, Maseru',
-      spain: 'Bilbao, Zaragoza, Málaga, Murcia, Palma, Santiago de Compostela, Vigo, Oviedo, Valladolid, Alicante, Pamplona, San Sebastián, Donostia, Girona, Tarragona, Cádiz, Catalonia, Catalunya, Andalusia, Andalucía',
+      spain: 'Bilbao, Zaragoza, Málaga, Murcia, Palma, Santiago de Compostela, Vigo, Oviedo, Valladolid, Alicante, Pamplona, San Sebastián, Donostia, Girona, Tarragona, Cádiz',
       uganda: 'Entebbe, Gulu, Mbarara, Makerere, Mombasa, Kisumu, Eldoret, Dar es Salaam, Dodoma, Arusha, Kigali',
-      uk: 'U K, Cardiff, Belfast, Swansea, Liverpool, Sheffield, Nottingham, Newcastle, Southampton, Portsmouth, Brighton, Exeter, York, Durham, Warwick, Coventry, Leicester, Reading, Bath, Norwich, Aberdeen, Dundee, St Andrews, Stirling, Lancaster, Canterbury, Plymouth, Hull, Loughborough, Aberystwyth',
-      usa: 'U S A, U S, America, Philadelphia, Houston, Atlanta, Seattle, Austin, Dallas, Miami, Pittsburgh, Detroit, Minneapolis, Berkeley, Stanford, Princeton, New Haven, Ithaca, Ann Arbor, Phoenix, Baltimore, Cleveland, St Louis, New Orleans, Portland, Salt Lake City, Nashville, Cambridge, Birmingham, Hanover, Dartmouth, Alabama, Alaska, Arizona, Arkansas, California, Colorado, Connecticut, Delaware, Florida, Hawaii, Idaho, Illinois, Indiana, Iowa, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Montana, Nebraska, Nevada, New Hampshire, New Jersey, New Mexico, North Carolina, North Dakota, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, South Dakota, Tennessee, Texas, Utah, Vermont, Virginia, West Virginia, Wisconsin, Wyoming' };
+      uk: 'Cardiff, Belfast, Swansea, Liverpool, Sheffield, Nottingham, Newcastle, Southampton, Portsmouth, Brighton, Exeter, York, Durham, Warwick, Coventry, Leicester, Reading, Bath, Norwich, Aberdeen, Dundee, St Andrews, Stirling, Lancaster, Canterbury, Plymouth, Hull, Loughborough, Aberystwyth',
+      usa: 'Philadelphia, Houston, Atlanta, Seattle, Austin, Dallas, Miami, Pittsburgh, Detroit, Minneapolis, Berkeley, Stanford, Princeton, New Haven, Ithaca, Ann Arbor, Phoenix, Baltimore, Cleveland, St Louis, New Orleans, Portland, Salt Lake City, Nashville, Cambridge, Birmingham, Hanover, Dartmouth' };
+    // Regions, states and provinces. A region counts more than a town, so “Ontario, London” is in Canada
+    const regions = {
+      brussels: 'Flanders, Wallonia',
+      canada: 'Ontario, Quebec, British Columbia, Alberta, Manitoba, Saskatchewan, Nova Scotia, New Brunswick, Newfoundland, Labrador, Prince Edward Island, Yukon, Nunavut, Northwest Territories',
+      germany: 'Bavaria, Bayern, Saxony, Sachsen, Hesse, Hessen, Thuringia, Thüringen, Brandenburg, Baden-Württemberg, Nordrhein-Westfalen, Niedersachsen, Saarland, Rheinland-Pfalz, Schleswig-Holstein, Mecklenburg-Vorpommern',
+      india: 'Kerala, Goa, Tamil Nadu, Karnataka, Maharashtra, Punjab, West Bengal, Gujarat, Rajasthan, Uttar Pradesh, Bihar, Telangana, Haryana, Assam',
+      italy: 'Tuscany, Toscana, Sicily, Sicilia, Sardinia, Sardegna, Lombardy, Lombardia, Veneto, Piedmont, Piemonte',
+      pakistan: 'Sindh, Punjab, Balochistan, Khyber Pakhtunkhwa',
+      spain: 'Catalonia, Catalunya, Andalusia, Andalucía',
+      usa: 'Alabama, Alaska, Arizona, Arkansas, California, Colorado, Connecticut, Delaware, Florida, Hawaii, Idaho, Illinois, Indiana, Iowa, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Montana, Nebraska, Nevada, New Hampshire, New Jersey, New Mexico, North Carolina, North Dakota, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, South Dakota, Tennessee, Texas, Utah, Vermont, Virginia, West Virginia, Wisconsin, Wyoming, New England' };
+    // “London, ON” and “Cambridge, MA”: the two letters at the end stand for a state, a province or a country
+    const short = { usa: 'AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC', canada: 'AB BC MB NB NL NS NT NU ON PE QC SK YT' };
+    const alias = 'USA, U S A, US, U S, America, United States of America, UK, U K, Great Britain, Britain, England, Scotland, Wales, Northern Ireland, Holland, Nihon, Nippon, Bharat, Rossiya, East Africa, Southern Africa', aliases = { usa: 'U S A, U S, America', uk: 'U K' };
     // The browser knows the names of all countries in English and in the language of the visitor. First the countries of each group, then those without one
     const codes = { brussels: 'BE', canada: 'CA', croatia: 'HR', france: 'FR', germany: 'DE', india: 'IN', iran: 'IR', israel: 'IL', italy: 'IT', japan: 'JP', kazakhstan: 'KZ', netherlands: 'NL', nigeria: 'NG', pakistan: 'PK', russia: 'RU', safrica: 'ZA BW LS MW MZ NA SZ ZM ZW', spain: 'ES', uganda: 'UG KE RW TZ', uk: 'GB', usa: 'US' };
     const without = 'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BF BG BH BI BJ BN BO BR BS BT BY BZ CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DJ DK DM DO DZ EC EE EG ER ET FI FJ FM GA GD GH GM GN GQ GR GT GW GY HN HT HU ID IE IQ IS JM JO KG KH KI KM KN KP KR KW LA LB LC LI LK LR LT LU LV LY MA MC MD ME MG MH MK ML MM MN MR MT MU MV MX MY NE NI NO NP NR NZ OM PA PE PG PH PL PS PT PW PY QA RO RS SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY TD TG TH TJ TL TM TN TO TR TT TV TW UA UY UZ VA VC VE VN VU WS XK YE';
     const says = { brussels: 'A new group is starting in Brussels. ', safrica: 'A new group is starting for Southern Africa. ', uganda: 'ISYP lists a group for Uganda and East Africa. ' };
-    const names = [], add = (name, place) => { const w = words(name); if (w.trim()) names.push([w, place]); };
-    places.forEach(p => (p.dataset.near + ', ' + (towns[p.hash.slice(1)] || '')).split(',').forEach(n => add(n, p)));
-    'Korea, Congo, Czech Republic, Ivory Coast, Burma, Turkey, Türkiye, Emirates, UAE, Palestine, Vatican, Bosnia, South America, Latin America, Central America'.split(',').forEach(n => add(n, null));
-    if (window.Intl && Intl.DisplayNames) new Set(['en', ...(navigator.languages || [])]).forEach(l => {
-      try {
-        const d = new Intl.DisplayNames([l], { type: 'region' });
-        places.forEach(p => (codes[p.hash.slice(1)] || '').split(' ').forEach(c => c && add(d.of(c), p)));
-        without.split(' ').forEach(c => add(d.of(c), null));
-      } catch (e) {}
-    });
-    // The last name counts, so “Cambridge, USA” is in the United States. Of two names that end at the same place, the longer one counts, so “New Mexico” is not Mexico
-    function look(typed) {
-      const full = names.filter(([w]) => typed.includes(w)).map(([w, p]) => ({ end: typed.lastIndexOf(w) + w.length, long: w.length, p }));
-      if (full.length) { full.sort((a, b) => b.end - a.end || b.long - a.long); const top = full.filter(x => x.end === full[0].end && x.long === full[0].long).map(x => x.p); return [...new Set(top.some(Boolean) ? top.filter(Boolean) : top)]; }
+    // Each name has a level: a country (3) counts more than a region (2), and a region more than a town (1)
+    let names;
+    const load = () => {
+      names = [];
+      const lands = new Set(alias.split(',').map(words)), add = (name, place, level) => { const w = words(name); if (w.trim()) names.push([w, place, level === 1 && lands.has(w) ? 3 : level]); }, of = [];
+      if (window.Intl && Intl.DisplayNames) new Set(['en', ...(navigator.languages || []), ...'de fr es it nl pl pt ru uk ar fa he hi ur ja ko zh tr hr'.split(' ')]).forEach(l => {
+        try {
+          const d = new Intl.DisplayNames([l], { type: 'region' });
+          places.forEach(p => (codes[p.hash.slice(1)] || '').split(' ').forEach(c => { if (c) { of.push([d.of(c), p]); lands.add(words(d.of(c))); } }));
+          if (l === 'en' || (navigator.languages || []).includes(l)) without.split(' ').forEach(c => of.push([d.of(c), null]));
+        } catch (e) {}
+      });
+      places.forEach(p => { const k = p.hash.slice(1); (p.dataset.near + ', ' + (aliases[k] || '') + ', ' + (towns[k] || '')).split(',').forEach(n => add(n, p, 1)); (regions[k] || '').split(',').forEach(n => add(n, p, 2)); });
+      'Korea, Congo, Czech Republic, Ivory Coast, Burma, Turkey, Türkiye, Emirates, UAE, Palestine, Vatican, Bosnia, South America, Latin America, Central America'.split(',').forEach(n => add(n, null, 3));
+      of.forEach(([n, p]) => add(n, p, 3));
+    };
+    const at = p => p && p.hash.slice(1), both = (a, b) => a.filter(x => b.includes(x));
+    // The groups that two letters at the end can mean, and null if they are also the code of a country without a group: ID is Idaho and Indonesia
+    function letterCode(text) {
+      const m = text.match(/,\s*([a-z]{2})\.?\s*$/i) || text.match(/\S\s+([A-Z]{2})\.?\s*$/), c = m && m[1].toUpperCase();
+      return c ? [...places.filter(p => ((short[at(p)] || '') + ' ' + (codes[at(p)] || '')).split(' ').includes(c)), ...(without.split(' ').includes(c) ? [null] : [])] : [];
+    }
+    // At each level the last name counts. Of two names at the same place, the longer one counts, so “New Mexico” is not Mexico
+    function look(typed, text) {
+      if (!names) load();
+      const all = names.filter(([w]) => typed.includes(w)).map(([w, p, level]) => ({ from: typed.lastIndexOf(w), end: typed.lastIndexOf(w) + w.length, p, level })), full = all.filter(x => !all.some(y => y.from <= x.from && y.end >= x.end && y.end - y.from > x.end - x.from));
+      const best = n => { const x = full.filter(y => y.level === n).sort((a, b) => b.end - a.end || a.from - b.from), top = x.filter(y => y.end === x[0].end).map(y => y.p); return [...new Set(top.some(Boolean) ? top.filter(Boolean) : top)]; };
+      const code = letterCode(text), levels = [best(3), best(2), best(1)];
+      // A code decides between the towns of the same name. For an unknown town, it only counts if it has one meaning
+      if (code.length && !levels[0].length && !levels[1].length) { const x = both(levels[2], code); return x.length ? x : code.length === 1 || !code.includes(null) ? code : levels[2].length ? levels[2] : undefined; }
+      const first = levels.find(x => x.length);
+      if (first) return levels.reduce((a, b) => { const x = both(a, b); return x.length ? x : a; }, first);
       const begin = typed.trimEnd(), near = [...new Set(names.filter(([w]) => w.startsWith(begin)).map(x => x[1]))];
       return near.length === 1 && begin.length > 5 ? near : near.length ? [] : undefined;   // [] = the visitor is still typing, undefined = no such name
     }
     let later;
     country.addEventListener('input', () => {
       letters(); clearTimeout(later);
-      const typed = words(country.value), long = typed.trim().length, found = long < 2 ? [] : look(typed), groups = (found || []).filter(Boolean);
+      const typed = words(country.value), long = typed.trim().length, found = long < 2 ? [] : look(typed, country.value), groups = (found || []).filter(Boolean);
       const link = (text, href) => { const a = make('a', text); a.href = href; return a; };
       const show = (...parts) => { if (tell.textContent !== parts.map(p => p.textContent || p).join('')) tell.replaceChildren(...parts); };
       all('.world a').forEach(x => x.classList.toggle('here-is', groups.some(g => g.hash === x.hash)));
