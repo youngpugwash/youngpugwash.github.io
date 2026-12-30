@@ -115,16 +115,64 @@
   if (say && chosen) chosen.textContent = 'You chose ' + say + '. Your email to most groups already says so.';
   if (say) letters();
   if (country) {
-    const words = s => ' ' + s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}]+/gu, ' ').trim() + ' ';
+    // Accents, signs and capital letters do not count, and U.S.A. is the same as USA
+    const words = s => ' ' + s.toLowerCase().replace(/\b([a-z])\.(?=[a-z]\b)/g, '$1').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}]+/gu, ' ').trim() + ' ';
     const tell = $('.find .tell'), start = all('a[href^="mailto:"]').find(a => /start%20a%20group/.test(a.href)), places = all('.places [data-near]');
+    // Towns and regions that data-near does not mention. A town in two countries stands in both lines: then the visitor chooses
+    const towns = {
+      brussels: 'Antwerp, Antwerpen, Anvers, Ghent, Gent, Gand, Leuven, Louvain, Liège, Bruges, Brugge, Namur, Mons, Charleroi, Flanders, Wallonia',
+      canada: 'Calgary, Edmonton, Winnipeg, Quebec, Saskatoon, Regina, Ontario, Alberta, British Columbia, Manitoba, Saskatchewan, Nova Scotia, New Brunswick, Newfoundland, Pugwash',
+      croatia: 'Split, Rijeka, Osijek, Zadar, Dubrovnik, Pula',
+      france: 'Nantes, Nice, Rennes, Montpellier, Rouen, Reims, Dijon, Tours, Angers, Nancy, Metz, Clermont-Ferrand, Aix-en-Provence, Poitiers, Orléans, Caen, Brest, Besançon, Limoges, Saint-Étienne',
+      germany: 'Dresden, Stuttgart, Düsseldorf, Dortmund, Essen, Bremen, Hannover, Hanover, Nürnberg, Nuremberg, Göttingen, Freiburg, Tübingen, Münster, Aachen, Karlsruhe, Mannheim, Jena, Halle, Potsdam, Kiel, Mainz, Marburg, Konstanz, Passau, Bamberg, Bayreuth, Augsburg, Regensburg, Würzburg, Darmstadt, Kassel, Hagen, Bielefeld, Bochum, Rostock, Erfurt, Weimar, Trier, Saarbrücken, Ulm, Chemnitz, Magdeburg, Giessen, Gießen, Bavaria, Bayern, Saxony, Sachsen, Hesse, Hessen, Thuringia, Thüringen, Brandenburg, Baden-Württemberg, Nordrhein-Westfalen, Niedersachsen, Saarland, Rheinland-Pfalz, Schleswig-Holstein, Mecklenburg-Vorpommern',
+      india: 'Hyderabad, Pune, Ahmedabad, Jaipur, Lucknow, Kanpur, Kochi, Kerala, Goa, Varanasi, Bhopal, Chandigarh, Guwahati, Manipal, Sonipat, Tamil Nadu, Karnataka, Maharashtra, Punjab, West Bengal, Gujarat, Rajasthan',
+      iran: 'Isfahan, Esfahan, Shiraz, Tabriz, Mashhad, Qom, Karaj, Ahvaz',
+      israel: 'Beersheba, Beer Sheva, Rehovot, Herzliya',
+      italy: 'Venice, Venezia, Genoa, Genova, Palermo, Catania, Bari, Padua, Padova, Trieste, Siena, Perugia, Pavia, Trento, Verona, Parma, Modena, Ferrara, Cagliari, Salerno, Lecce, Ancona, Udine, Brescia, Bergamo, Urbino, Tuscany, Toscana, Sicily, Sicilia, Sardinia, Sardegna',
+      japan: 'Nagoya, Sapporo, Fukuoka, Sendai, Kobe, Yokohama, Tsukuba, Kanazawa, Okinawa, Niigata, Nara, 名古屋, 札幌, 福岡, 仙台, 神戸, 横浜, 沖縄',
+      kazakhstan: 'Shymkent, Karaganda, Semey, Nur-Sultan, Шымкент, Караганда, Семей',
+      netherlands: 'Groningen, Eindhoven, Maastricht, Nijmegen, Tilburg, Wageningen, Enschede, Twente, Breda, Arnhem, Haarlem, Middelburg',
+      nigeria: 'Ibadan, Kano, Kaduna, Port Harcourt, Enugu, Ilorin, Zaria, Abeokuta, Owerri, Calabar, Nsukka, Ile-Ife, Akure',
+      pakistan: 'Rawalpindi, Peshawar, Quetta, Faisalabad, Multan, Hyderabad, Sindh, Punjab',
+      russia: 'Saint Petersburg, Kazan, Novosibirsk, Yekaterinburg, Tomsk, Nizhny Novgorod, Samara, Vladivostok, Dubna, Петербург, Казань, Новосибирск, Екатеринбург, Томск, Владивосток, Дубна',
+      safrica: 'Durban, Stellenbosch, Bloemfontein, Port Elizabeth, Gqeberha, Potchefstroom, Harare, Bulawayo, Lusaka, Windhoek, Gaborone, Maputo, Lilongwe, Blantyre, Maseru',
+      spain: 'Bilbao, Zaragoza, Málaga, Murcia, Palma, Santiago de Compostela, Vigo, Oviedo, Valladolid, Alicante, Pamplona, San Sebastián, Donostia, Girona, Tarragona, Cádiz, Catalonia, Catalunya, Andalusia, Andalucía',
+      uganda: 'Entebbe, Gulu, Mbarara, Makerere, Mombasa, Kisumu, Eldoret, Dar es Salaam, Dodoma, Arusha, Kigali',
+      uk: 'U K, Cardiff, Belfast, Swansea, Liverpool, Sheffield, Nottingham, Newcastle, Southampton, Portsmouth, Brighton, Exeter, York, Durham, Warwick, Coventry, Leicester, Reading, Bath, Norwich, Aberdeen, Dundee, St Andrews, Stirling, Lancaster, Canterbury, Plymouth, Hull, Loughborough, Aberystwyth',
+      usa: 'U S A, U S, America, Philadelphia, Houston, Atlanta, Seattle, Austin, Dallas, Miami, Pittsburgh, Detroit, Minneapolis, Berkeley, Stanford, Princeton, New Haven, Ithaca, Ann Arbor, Phoenix, Baltimore, Cleveland, St Louis, New Orleans, Portland, Salt Lake City, Nashville, Cambridge, Birmingham, Hanover, Dartmouth, Alabama, Alaska, Arizona, Arkansas, California, Colorado, Connecticut, Delaware, Florida, Hawaii, Idaho, Illinois, Indiana, Iowa, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Montana, Nebraska, Nevada, New Hampshire, New Jersey, New Mexico, North Carolina, North Dakota, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, South Dakota, Tennessee, Texas, Utah, Vermont, Virginia, West Virginia, Wisconsin, Wyoming' };
+    // The browser knows the names of all countries in English and in the language of the visitor. First the countries of each group, then those without one
+    const codes = { brussels: 'BE', canada: 'CA', croatia: 'HR', france: 'FR', germany: 'DE', india: 'IN', iran: 'IR', israel: 'IL', italy: 'IT', japan: 'JP', kazakhstan: 'KZ', netherlands: 'NL', nigeria: 'NG', pakistan: 'PK', russia: 'RU', safrica: 'ZA BW LS MW MZ NA SZ ZM ZW', spain: 'ES', uganda: 'UG KE RW TZ', uk: 'GB', usa: 'US' };
+    const without = 'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BF BG BH BI BJ BN BO BR BS BT BY BZ CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DJ DK DM DO DZ EC EE EG ER ET FI FJ FM GA GD GH GM GN GQ GR GT GW GY HN HT HU ID IE IQ IS JM JO KG KH KI KM KN KP KR KW LA LB LC LI LK LR LT LU LV LY MA MC MD ME MG MH MK ML MM MN MR MT MU MV MX MY NE NI NO NP NR NZ OM PA PE PG PH PL PS PT PW PY QA RO RS SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY TD TG TH TJ TL TM TN TO TR TT TV TW UA UY UZ VA VC VE VN VU WS XK YE';
+    const says = { brussels: 'A new group is starting in Brussels. ', safrica: 'A new group is starting for Southern Africa. ', uganda: 'ISYP lists a group for Uganda and East Africa. ' };
+    const names = [], add = (name, place) => { const w = words(name); if (w.trim()) names.push([w, place]); };
+    places.forEach(p => (p.dataset.near + ', ' + (towns[p.hash.slice(1)] || '')).split(',').forEach(n => add(n, p)));
+    'Korea, Congo, Czech Republic, Ivory Coast, Burma, Turkey, Türkiye, Emirates, UAE, Palestine, Vatican, Bosnia, South America, Latin America, Central America'.split(',').forEach(n => add(n, null));
+    if (window.Intl && Intl.DisplayNames) new Set(['en', ...(navigator.languages || [])]).forEach(l => {
+      try {
+        const d = new Intl.DisplayNames([l], { type: 'region' });
+        places.forEach(p => (codes[p.hash.slice(1)] || '').split(' ').forEach(c => c && add(d.of(c), p)));
+        without.split(' ').forEach(c => add(d.of(c), null));
+      } catch (e) {}
+    });
+    // The last name counts, so “Cambridge, USA” is in the United States. Of two names that end at the same place, the longer one counts, so “New Mexico” is not Mexico
+    function look(typed) {
+      const full = names.filter(([w]) => typed.includes(w)).map(([w, p]) => ({ end: typed.lastIndexOf(w) + w.length, long: w.length, p }));
+      if (full.length) { full.sort((a, b) => b.end - a.end || b.long - a.long); const top = full.filter(x => x.end === full[0].end && x.long === full[0].long).map(x => x.p); return [...new Set(top.some(Boolean) ? top.filter(Boolean) : top)]; }
+      const begin = typed.trimEnd(), near = [...new Set(names.filter(([w]) => w.startsWith(begin)).map(x => x[1]))];
+      return near.length === 1 && begin.length > 5 ? near : near.length ? [] : undefined;   // [] = the visitor is still typing, undefined = no such name
+    }
+    let later;
     country.addEventListener('input', () => {
-      letters();
-      const typed = words(country.value), hit = typed !== ' niger ' && places.find(a => a.dataset.near.split(',').some(w => typed.includes(words(w)) || (typed.length > 5 && words(w).startsWith(typed.trimEnd()))));
-      all('.world a').forEach(x => x.classList.toggle('here-is', !!hit && x.hash === hit.hash));
-      if (typed.trim().length < (/[\u0400-\uffff]/.test(typed) ? 2 : 3)) { tell.replaceChildren(); return; }
-      const b = make('strong', hit ? /#(brussels|safrica)$/.test(hit.hash) ? 'A new group is starting. ' : 'There is a group. ' : 'There is no group yet. You can take part on your own or start the first group. '), a = make('a', hit ? 'Go to ' + hit.textContent : 'What you can do');
-      a.href = hit ? hit.getAttribute('href') : (start ? '' : 'groups.html') + '#missing';
-      if (tell.textContent !== b.textContent + a.textContent) tell.replaceChildren(b, a);
+      letters(); clearTimeout(later);
+      const typed = words(country.value), long = typed.trim().length, found = long < 2 ? [] : look(typed), groups = (found || []).filter(Boolean);
+      const link = (text, href) => { const a = make('a', text); a.href = href; return a; };
+      const show = (...parts) => { if (tell.textContent !== parts.map(p => p.textContent || p).join('')) tell.replaceChildren(...parts); };
+      all('.world a').forEach(x => x.classList.toggle('here-is', groups.some(g => g.hash === x.hash)));
+      if (groups.length === 1) show(make('strong', says[groups[0].hash.slice(1)] || 'There is a group. '), link('Go to ' + groups[0].textContent, groups[0].getAttribute('href')));
+      else if (groups.length) show(make('strong', 'Which country do you mean? '), ...groups.flatMap((g, i) => [i ? ' or ' : '', link(g.textContent, g.getAttribute('href'))]).filter(Boolean));
+      else if (found && found.length) show(make('strong', 'We know of no group there yet. You can take part on your own or start the first group. '), link('What you can do', (start ? '' : 'groups.html') + '#missing'));
+      else if (found || long < (/[\u0400-\uffff]/.test(typed) ? 2 : 3)) tell.replaceChildren();
+      else { tell.replaceChildren(); later = setTimeout(() => show(make('strong', 'We could not match this place. Choose a country from the list or ask ISYP for an introduction. '), link('Write to ISYP', 'mailto:office@isyp.org?subject=' + encodeURIComponent('Is there a group near me?') + '&body=' + encodeURIComponent('Hello,\r\n\r\nI live in ' + country.value.trim() + '. Is there a Student/Young Pugwash group near me?\r\n\r\nThank you'))), 600); }
     });
   }
 
