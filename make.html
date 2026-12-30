@@ -65,7 +65,7 @@
     </div>
     <div class="in">
       <h1>Make a poster</h1>
-      <p class="lead">For your next event. Below, you can also make a logo for your group. Both work in your browser. This page does not send or store what you write.</p>
+      <p class="lead">For your next event. The same words go into an invitation by email. Below, you can also make a logo for your group. Everything works in your browser. This page does not send or store what you write.</p>
     </div>
     </div>
   </header>
@@ -95,11 +95,11 @@
             <option>Do you show it to the others?</option>
             <option>Do you raise your hand for the rules?</option>
           </select></p>
-          <p><label for="day">Day and time</label><input id="day" maxlength="60" value="7 July, 19:00"></p>
+          <p><label for="day">Day and time, with the time zone if you meet online</label><input id="day" maxlength="60" value="7 July, 19:00"></p>
           <p><label for="where">Place</label><input id="where" maxlength="60" value="Your place, your town"></p>
           <p><label for="note">One more line</label><input id="note" maxlength="80" value="Open to everyone. No prior knowledge needed."></p>
           <p><label for="group">Name of your group</label><input id="group" maxlength="40" placeholder="For example: Toronto"></p>
-          <p class="acts"><button class="go" type="button" id="save-post">Save for a phone</button> <button class="go second" type="button" id="save-a4">Save for paper (A4)</button></p>
+          <p class="acts"><button class="go" type="button" id="save-post">Save for a phone</button> <button class="go second" type="button" id="save-a4">Save for paper (A4)</button> <a class="go second" id="mail" href="mailto:">Write the invitation</a></p>
         </form>
         <canvas id="post" width="1080" height="1527" role="img" aria-label="Your poster"></canvas>
       </div>
@@ -149,6 +149,6 @@
     </div>
   </footer>
   <script src="site.js?v=10" defer></script>
-  <script src="make.js?v=8" defer></script>
+  <script src="make.js?v=9" defer></script>
 </body>
 </html>

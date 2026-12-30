@@ -18,19 +18,23 @@
     const [sky, lodge] = await pics, H = Math.round(W * 1.41429), c = canvas.getContext('2d'), u = W / 1080, m = 84 * u, right = document.dir === 'rtl';
     canvas.width = W; canvas.height = H;
     const g = c.createLinearGradient(0, 0, 0, H * .66); g.addColorStop(0, '#070C22'); g.addColorStop(1, '#090F28'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    const top = H * .60, lh = W * 330 / 1440 * 1.32;
+    // date, place and the last line: each has as many lines as it needs. Then the house and the question move up
+    const lh = W * 330 / 1440 * 1.32; space(c, '-0.02em');
+    const day = fit(c, $('#day').value || ' ', W - 2 * m, 104 * u, s => '500 ' + s + 'px ' + SERIF, 74 * u, 34 * u, 1.1); space(c, '0px');
+    const where = fit(c, $('#where').value || ' ', W - 2 * m, 94 * u, s => '600 ' + s + 'px ' + SANS, 38 * u, 28 * u, 1.2), note = fit(c, $('#note').value || ' ', W - 2 * m, 76 * u, s => '400 ' + s + 'px ' + SANS, 30 * u, 24 * u, 1.25);
+    const more = (day.L.length - 1) * day.s * 1.1 + (where.L.length - 1) * where.s * 1.2 + (note.L.length - 1) * note.s * 1.25, up = Math.max(0, more - (74 * u - day.s) * .6), top = H * .60 - up;
     if (sky) { c.globalAlpha = .85; c.drawImage(sky, -W * .62, top + lh * .5 - W * 2 * .375, W * 2, W * 2 * .375); c.globalAlpha = 1; }
     if (lodge) c.drawImage(lodge, W - W * 1.32, top, W * 1.32, lh);
     flag(c, m, m, 104 * u, '#2344A8', '#FFF');
     c.textBaseline = 'alphabetic'; c.fillStyle = '#FFF'; c.font = '600 ' + 44 * u + 'px ' + SERIF; space(c, '-0.015em');
     c.fillText('Young', m + 128 * u, m + 43 * u); c.fillText('Pugwash', m + 128 * u, m + 92 * u);
     const place = $('#group').value.trim(); space(c, '0px'); if (place) { c.font = '600 ' + 30 * u + 'px ' + SANS; c.fillStyle = '#BAC7E8'; c.fillText(place, m + 128 * u, m + 134 * u); }
-    space(c, '-0.026em'); const ask = fit(c, $('#ask').value || ' ', W - 2 * m, H * .355, s => '500 ' + s + 'px ' + SERIF, 168 * u, 40 * u, 1.04);
+    space(c, '-0.026em'); const ask = fit(c, $('#ask').value || ' ', W - 2 * m, H * .355 - up, s => '500 ' + s + 'px ' + SERIF, 168 * u, 40 * u, 1.04);
     c.font = '500 ' + ask.s + 'px ' + SERIF; c.fillStyle = '#FFF'; let y = m + 250 * u + ask.s * .78; ask.L.forEach(l => { c.fillText(l, m - ask.s * .02, y); y += ask.s * 1.04; });
-    y = top + lh + 74 * u; space(c, '-0.02em'); const day = fit(c, $('#day').value || ' ', W - 2 * m, 90 * u, s => '500 ' + s + 'px ' + SERIF, 74 * u, 30 * u, 1.1);
-    c.font = '500 ' + day.s + 'px ' + SERIF; c.fillText(day.L.join(' '), m, y); y += 56 * u; space(c, '0px');
-    c.font = '600 ' + 38 * u + 'px ' + SANS; c.fillText($('#where').value, m, y, W - 2 * m); y += 50 * u;
-    c.font = '400 ' + 30 * u + 'px ' + SANS; c.fillStyle = '#BAC7E8'; c.fillText($('#note').value, m, y, W - 2 * m);
+    const lines = (t, font, lead) => { c.font = font; t.L.forEach((l, i) => { if (i) y += t.s * lead; c.fillText(l, m, y, W - 2 * m); }); };
+    y = top + lh + 29.6 * u + day.s * .6; space(c, '-0.02em'); lines(day, '500 ' + day.s + 'px ' + SERIF, 1.1); y += 56 * u; space(c, '0px');
+    lines(where, '600 ' + where.s + 'px ' + SANS, 1.2); y += 50 * u; c.fillStyle = '#BAC7E8';
+    lines(note, '400 ' + note.s + 'px ' + SANS, 1.25);
     c.font = '600 ' + 28 * u + 'px ' + SANS; c.fillStyle = '#FFF'; c.fillText('youngpugwash.org', m, H - m * .72);
     canvas.setAttribute('aria-label', 'Your poster: ' + [$('#ask'), $('#day'), $('#where'), $('#note')].map(e => e.value).join('. '));
   }
@@ -43,13 +47,26 @@
   }
   const logos = () => all('.logos canvas').forEach(k => logo(k, $('#name').value.trim() || $('#name').placeholder));
   function save(canvas, name) { canvas.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase() + '.png'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 9e3); }, 'image/png'); }
-  const draw = () => poster($('#post'), 1080);
+  // the invitation has the same question, time and place as the poster. It opens in the email program of the visitor
+  const EXAMPLE = $('#where').value, cases = [...$('#from').options].map(o => o.text).slice(1), JULY = Date.now() < Date.UTC(2027, 6, 11);
+  let july = false;
+  const letter = () => {
+    const ask = $('#ask').value.trim(), place = $('#where').value.trim(), known = cases.includes(ask), note = $('#note').value.trim();
+    const text = ['Hello,', (july ? 'On 7 July 1957, 22 scientists met in the village of Pugwash in Canada to talk about nuclear war. 70 years later, ' : '') + 'I would like to ' + (known ? 'discuss one true case with a few people. It takes 30 minutes. You do not need any prior knowledge.' : 'invite you to a discussion.' + (note ? ' ' + note : '')),
+      'The question: ' + ask + '\r\nWhen: ' + $('#day').value.trim() + '\r\nWhere: ' + (place === EXAMPLE ? '' : place), 'Would you like to come?', 'More: https://youngpugwash.org/' + (july ? 'events.html#seventy' : known ? 'nights.html' : '')];
+    $('#mail').href = 'mailto:?subject=' + encodeURIComponent(ask) + '&body=' + encodeURIComponent(text.join('\r\n\r\n'));
+  };
+  const draw = () => { poster($('#post'), 1080); letter(); };
+  // a link can bring the question of a case and the day of the anniversary: make.html?plan=july or make.html?ask=Do%20you%20fly%3F
+  const wish = new URLSearchParams(location.search), asked = wish.get('plan') === 'july' ? 'Do you report an attack?' : wish.get('ask');
+  if (cases.includes(asked)) { $('#ask').value = asked; $('#from').value = asked; }
+  if (wish.get('plan') === 'july' && JULY) { july = true; $('#day').value = 'Wednesday, 7 July 2027, 19:00'; } else if (!JULY) $('#day').value = 'Friday, 19:00';
   all('#poster input, #poster textarea').forEach(e => e.addEventListener('input', draw)); $('#name').addEventListener('input', logos);
   $('#from').addEventListener('change', e => { if (e.target.value) { $('#ask').value = e.target.value; draw(); } });
   $('#save-post').addEventListener('click', () => save($('#post'), 'poster ' + $('#ask').value.slice(0, 40)));
   $('#save-a4').addEventListener('click', async () => { const big = document.createElement('canvas'); await poster(big, 2480); save(big, 'poster a4 ' + $('#ask').value.slice(0, 40)); });
   all('.logos li').forEach(li => li.querySelector('button').addEventListener('click', () => save(li.querySelector('canvas'), 'young pugwash ' + ($('#name').value.trim() || 'your country') + ' ' + li.querySelector('canvas').dataset.look)));
-  const q = new URLSearchParams(location.search); if (q.has('logo')) $('#logo').scrollIntoView({ behavior: 'instant' });
+  if (wish.has('logo')) $('#logo').scrollIntoView({ behavior: 'instant' });
   const letters = ['500 80px Literata', '600 80px Literata', '400 30px Sofia', '600 30px Sofia'];
   Promise.all(letters.map(f => document.fonts.load(f, 'Young Pugwash 7 July: café Čapek'))).then(() => { draw(); logos(); });
   document.fonts.addEventListener('loadingdone', () => { draw(); logos(); });   // other alphabets load when somebody types them
