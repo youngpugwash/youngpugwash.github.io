@@ -160,6 +160,9 @@
       usa: 'Alabama, Alaska, Arizona, Arkansas, California, Colorado, Connecticut, Delaware, Florida, Hawaii, Idaho, Illinois, Indiana, Iowa, Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Montana, Nebraska, Nevada, New Hampshire, New Jersey, New Mexico, North Carolina, North Dakota, Ohio, Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, South Dakota, Tennessee, Texas, Utah, Vermont, Virginia, West Virginia, Wisconsin, Wyoming, New England' };
     // “London, ON” and “Cambridge, MA”: the two letters at the end stand for a state, a province or a country
     const short = { usa: 'AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC', canada: 'AB BC MB NB NL NS NT NU ON PE QC SK YT' };
+    const AU = 'NSW QLD VIC TAS ACT WA SA NT', australia = ['Sydney, Melbourne, Brisbane, Perth, Adelaide, Canberra, Hobart, Darwin', 'New South Wales, Queensland, Tasmania, South Australia, Western Australia, Northern Territory'];   // WA is also Washington
+    // Large cities in countries without a group
+    const elsewhere = 'Abidjan, Abu Dhabi, Accra, Addis Ababa, Algiers, Alger, Amman, Ankara, Antananarivo, Ashgabat, Asunción, Athens, Auckland, Baghdad, Baku, Bangkok, Basel, Beijing, Beirut, Belgrade, Bergen, Bern, Bishkek, Bogotá, Bratislava, Brasília, Bucharest, Budapest, Buenos Aires, Busan, Cairo, Caracas, Casablanca, Cebu, Chișinău, Colombo, Copenhagen, Dakar, Damascus, Dhaka, Dili, Doha, Douala, Dubai, Dublin, Dushanbe, Freetown, Geneva, Genève, Gdańsk, Guatemala City, Hanoi, Havana, Helsinki, Ho Chi Minh City, Hong Kong, Istanbul, Jakarta, Kabul, Kathmandu, Khartoum, Kingston Jamaica, Kinshasa, Kraków, Krakow, Kuala Lumpur, Kuwait City, Kyiv, Kiev, La Paz, Lausanne, Libreville, Lima, Lisbon, Lisboa, Ljubljana, Lomé, Luanda, Luxembourg City, Macau, Malmö, Managua, Manila, Medellín, Mexico City, Ciudad de México, Minsk, Mogadishu, Monrovia, Monterrey, Montevideo, Muscat, Odesa, Oslo, Panama City, Phnom Penh, Podgorica, Porto, Prague, Praha, Pristina, Pyongyang, Quito, Rabat, Reykjavik, Riga, Rio de Janeiro, Riyadh, San Salvador, Santiago, Santo Domingo, São Paulo, Sarajevo, Seoul, Shanghai, Shenzhen, Skopje, Sofia, Stockholm, Surabaya, Suva, Taipei, Tallinn, Tashkent, Tbilisi, Tegucigalpa, Thessaloniki, Tirana, Tripoli, Tunis, Ulaanbaatar, Uppsala, Vienna, Wien, Vientiane, Vilnius, Warsaw, Warszawa, Wellington, Wrocław, Yangon, Yaoundé, Yerevan, Yogyakarta, Zurich, Zürich';
     const alias = 'USA, U S A, US, U S, America, United States of America, UK, U K, Great Britain, Britain, England, Scotland, Wales, Northern Ireland, Holland, Nihon, Nippon, Bharat, Rossiya, East Africa, Southern Africa', aliases = { usa: 'U S A, U S, America', uk: 'U K' };
     // The browser knows the names of all countries in English and in the language of the visitor. First the countries of each group, then those without one
     const codes = { brussels: 'BE', canada: 'CA', croatia: 'HR', france: 'FR', germany: 'DE', india: 'IN', iran: 'IR', israel: 'IL', italy: 'IT', japan: 'JP', kazakhstan: 'KZ', netherlands: 'NL', nigeria: 'NG', pakistan: 'PK', russia: 'RU', safrica: 'ZA BW LS MW MZ NA SZ ZM ZW', spain: 'ES', uganda: 'UG KE RW TZ', uk: 'GB', usa: 'US' };
@@ -178,23 +181,27 @@
         } catch (e) {}
       });
       places.forEach(p => { const k = p.hash.slice(1); (p.dataset.near + ', ' + (aliases[k] || '') + ', ' + (towns[k] || '')).split(',').forEach(n => add(n, p, 1)); (regions[k] || '').split(',').forEach(n => add(n, p, 2)); });
+      [...australia, elsewhere].forEach((t, i) => t.split(',').forEach(n => add(n, null, i === 1 ? 2 : 1)));
       'Korea, Congo, Czech Republic, Ivory Coast, Burma, Turkey, Türkiye, Emirates, UAE, Palestine, Vatican, Bosnia, South America, Latin America, Central America'.split(',').forEach(n => add(n, null, 3));
       of.forEach(([n, p]) => add(n, p, 3));
     };
     const at = p => p && p.hash.slice(1), both = (a, b) => a.filter(x => b.includes(x));
-    // The groups that two letters at the end can mean, and null if they are also the code of a country without a group: ID is Idaho and Indonesia
-    function letterCode(text) {
-      const m = text.match(/,\s*([a-z]{2})\.?\s*$/i) || text.match(/\S\s+([A-Z]{2})\.?\s*$/), c = m && m[1].toUpperCase();
-      return c ? [...places.filter(p => ((short[at(p)] || '') + ' ' + (codes[at(p)] || '')).split(' ').includes(c)), ...(without.split(' ').includes(c) ? [null] : [])] : [];
-    }
+    // The groups that the letters at the end can mean, and null if they are also the code of a country without a group: ID is Idaho and Indonesia
+    const ending = text => { const m = text.match(/,\s*([a-z]{2,3})\.?\s*$/i) || text.match(/\S\s+([A-Z]{2,3})\.?\s*$/); return m ? m[1].toUpperCase() : ''; };
+    const letterCode = c => c ? [...places.filter(p => ((short[at(p)] || '') + ' ' + (codes[at(p)] || '')).split(' ').includes(c)), ...((without + ' ' + AU).split(' ').includes(c) ? [null] : [])] : [];
     // At each level the last name counts. Of two names at the same place, the longer one counts, so “New Mexico” is not Mexico
     function look(typed, text) {
       if (!names) load();
       const all = names.filter(([w]) => typed.includes(w)).map(([w, p, level]) => ({ from: typed.lastIndexOf(w), end: typed.lastIndexOf(w) + w.length, p, level })), full = all.filter(x => !all.some(y => y.from <= x.from && y.end >= x.end && y.end - y.from > x.end - x.from));
       const best = n => { const x = full.filter(y => y.level === n).sort((a, b) => b.end - a.end || a.from - b.from), top = x.filter(y => y.end === x[0].end).map(y => y.p); return [...new Set(top.some(Boolean) ? top.filter(Boolean) : top)]; };
-      const code = letterCode(text), levels = [best(3), best(2), best(1)];
-      // A code decides between the towns of the same name. For an unknown town, it only counts if it has one meaning
-      if (code.length && !levels[0].length && !levels[1].length) { const x = both(levels[2], code); return x.length ? x : code.length === 1 || !code.includes(null) ? code : levels[2].length ? levels[2] : undefined; }
+      const end = ending(text), code = letterCode(end), levels = [best(3), best(2), best(1)];
+      // The letters decide between towns of the same name. “Reading, PA” is in Pennsylvania, although most people know the other Reading
+      if (code.length && !levels[0].length && !levels[1].length) {
+        const x = both(levels[2], code), known = code.filter(Boolean), state = known.filter(p => (short[at(p)] || '').split(' ').includes(end));
+        if (x.some(Boolean) || (x.length && (!state.length || AU.split(' ').includes(end)))) return x;
+        if (x.length) return code;   // “Athens, GA” and “Tunis, TN” can mean two places, so the page asks
+        return !levels[2].length || known.length > 1 || !known.length ? code : state.length ? state : levels[2];
+      }
       const first = levels.find(x => x.length);
       if (first) return levels.reduce((a, b) => { const x = both(a, b); return x.length ? x : a; }, first);
       const begin = typed.trimEnd(), near = [...new Set(names.filter(([w]) => w.startsWith(begin)).map(x => x[1]))];
@@ -207,7 +214,8 @@
       const link = (text, href) => { const a = make('a', text); a.href = href; return a; };
       const show = (...parts) => { if (tell.textContent !== parts.map(p => p.textContent || p).join('')) tell.replaceChildren(...parts); };
       all('.world a').forEach(x => x.classList.toggle('here-is', groups.some(g => g.hash === x.hash)));
-      if (groups.length === 1) show(make('strong', says[groups[0].hash.slice(1)] || 'There is a group. '), link('Go to ' + groups[0].textContent, groups[0].getAttribute('href')));
+      if (groups.length === 1 && found.includes(null)) show(make('strong', 'Is this in ' + (at(groups[0]) === 'usa' ? 'the ' : '') + groups[0].textContent + '? '), link('Go to ' + groups[0].textContent, groups[0].getAttribute('href')), ' If not, we know of no group there yet. ', link('What you can do', '#missing'));   // “Tunis, TN”: Tennessee or Tunisia
+      else if (groups.length === 1) show(make('strong', says[groups[0].hash.slice(1)] || 'There is a group. '), link('Go to ' + groups[0].textContent, groups[0].getAttribute('href')));
       else if (groups.length) show(make('strong', 'Which country do you mean? '), ...groups.flatMap((g, i) => [i ? ' or ' : '', link(g.textContent, g.getAttribute('href'))]).filter(Boolean));
       else if (found && found.length) show(make('strong', 'We know of no group there yet. You can take part on your own or start the first group. '), link('What you can do', (start ? '' : 'groups.html') + '#missing'));
       else if (found || long < (/[\u0400-\uffff]/.test(typed) ? 2 : 3)) tell.replaceChildren();
