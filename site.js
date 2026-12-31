@@ -217,7 +217,7 @@
       const a = tell.querySelectorAll('a'); if (e.key !== 'Enter' || !a.length) return;
       e.preventDefault(); country.blur(); if (a.length === 1 && !/^(mailto|https):/.test(a[0].getAttribute('href'))) a[0].click(); else a[0].focus();
     });
-    const at = p => p && p.hash.slice(1), both = (a, b) => a.filter(x => b.includes(x));
+    const at = p => p && p.hash.slice(1), both = (a, b) => a.filter(x => b.includes(x)), land = p => (/^(?:uk|usa|netherlands)$/.test(at(p)) ? 'the ' : '') + p.textContent;
     // The groups that the letters at the end can mean, and null if they are also the code of a country without a group: ID is Idaho and Indonesia
     const ending = text => { const m = text.match(/,\s*([a-z]{2,3})\.?\s*$/i) || text.match(/\S\s+([A-Z]{2,3})\.?\s*$/); return m ? m[1].toUpperCase() : ''; };
     const letterCode = c => c ? [...places.filter(p => ((short[at(p)] || '') + ' ' + (codes[at(p)] || '')).split(' ').includes(c)), ...((without + ' ' + AU).split(' ').includes(c) ? [null] : [])] : [];
@@ -244,14 +244,16 @@
       clearTimeout(later); if (box) box.remove();
       const typed = words(country.value), long = typed.trim().length, found = long < 2 ? [] : look(typed, country.value), groups = (found || []).filter(Boolean);
       const link = (text, href) => { const a = make('a', text); a.href = href; return a; };
-      const show = (...parts) => { if (tell.textContent !== parts.map(p => p.textContent || p).join('')) { tell.replaceChildren(...parts); lift(); } };
+      // Two groups can have the same words but other addresses. So the links count, too
+      const key = list => list.map(p => (p.textContent || p) + (p.href || '')).join('|');
+      const show = (...parts) => { if (key([...tell.childNodes].map(n => n.nodeType === 3 ? n.data : n)) !== key(parts)) { tell.replaceChildren(...parts); lift(); } };
       all('.world a').forEach(x => x.classList.toggle('here-is', groups.some(g => g.hash === x.hash)));
-      if (groups.length === 1 && found.includes(null)) show(make('strong', 'Is this in ' + (at(groups[0]) === 'usa' ? 'the ' : '') + groups[0].textContent + '? '), link('Go to ' + groups[0].textContent, groups[0].getAttribute('href')), ' If not, we know of no group there yet. ', link('What you can do', '#missing'));   // “Tunis, TN”: Tennessee or Tunisia
+      if (groups.length === 1 && found.includes(null)) show(make('strong', 'Is this in ' + land(groups[0]) + '? '), link('See the group', groups[0].getAttribute('href')), ' If not, we know of no group there yet. ', link('What you can do', '#missing'));   // “Tunis, TN”: Tennessee or Tunisia
       else if (groups.length === 1) {
         // On the page of the groups, the message is one click away. An entry with the class "first" is read before writing
         const id = at(groups[0]), mail = $('#' + id + ':not(.first) ' + post), go = mail && link(mail.textContent, mail.getAttribute('href'));
         if (go) go.className = 'go';
-        show(...[make('strong', says[id] || 'There is a group. '), go, link(go ? 'About this group' : 'Go to ' + groups[0].textContent, groups[0].getAttribute('href'))].filter(Boolean));
+        show(...[make('strong', says[id] || 'There is a group in ' + land(groups[0]) + '. '), go, link('About this group', groups[0].getAttribute('href'))].filter(Boolean));
       }
       else if (groups.length) show(make('strong', 'Which country do you mean? '), ...groups.flatMap((g, i) => [i ? ' or ' : '', link(g.textContent, g.getAttribute('href'))]).filter(Boolean));
       else if (found && found.length) show(make('strong', 'We know of no group there yet. You can take part on your own or start the first group. '), link('What you can do', ($('#missing') ? '' : 'groups.html') + '#missing'));
