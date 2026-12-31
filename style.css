@@ -85,6 +85,7 @@ section { position: relative; padding: var(--gap) var(--side); }
 nav { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
 nav a, .tongue summary { padding: .5rem 0; font-weight: 600; text-decoration: none; }
 nav a:hover, .brand:hover span { text-decoration: underline; text-decoration-thickness: 2px; }
+.bar nav { align-items: center; }
 nav [aria-current] { text-decoration: underline; text-decoration-color: var(--lamp); text-decoration-thickness: 3px; text-underline-offset: .4em; }
 @media (max-width: 58rem) {
   .bar { gap: .2rem 1rem; padding-block: .9rem .4rem; }
@@ -112,6 +113,13 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 .again a { color: #FFF; padding: .4rem 0; font-weight: 600; text-decoration: none; } .again a:hover { text-decoration: underline; }
 @media (max-width: 58rem) { .again { gap: 0 .8rem; justify-content: space-between; } .again .home { margin: 0; } .again .home span { display: none; } .again { font-size: 1rem; } }
 @media (max-width: 34rem) { .again { gap: 0 clamp(.4rem, 2vw, .8rem); } .again a.less { display: none; } .again .home .sign { font-size: 1.6rem; } }
+
+/* The last entry of the menu says what to do */
+.bar .join, .again .join { padding: .36em .8em .42em; box-shadow: inset 0 0 0 2px var(--lamp); }
+.bar .join:hover, .again .join:hover, .bar .join[aria-current], .again .join[aria-current] { background: var(--lamp); color: #0B1230; text-decoration: none; }
+@media (max-width: 61.99rem) { .join span { display: none; } }
+/* On a phone, the page of the history shows its own name in the menu instead of “About” */
+@media (max-width: 34rem) { .bar nav:has(.less[aria-current]) [href="about.html"] { display: none; } }
 
 /* The first screen */
 .sky { position: relative; isolation: isolate; background:
@@ -281,6 +289,13 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 .find input:focus-visible { outline-color: var(--lamp); }
 .try { margin-top: 1.1rem; } .find .tell { min-height: 3.2em; margin-top: .9rem; } .find .tell a { display: inline-block; }
 @media (min-width: 62rem) { .find { grid-template-columns: 26rem minmax(0, 1fr); align-items: end; } .find .tell { margin: 0; } }
+/* The page of the groups: three steps, and the field is the first one */
+.way { margin-top: 1.4rem; } .way .find { display: block; margin-top: 0; } .way .find label { font: inherit; } .way .find input { max-width: none; } .way .find .tell { min-height: 0; margin-top: .9rem; } .way .find .tell:empty { display: none; }
+.find .tell .go { display: block; width: fit-content; margin: .8rem 0 .7rem; }
+/* After a click on an email link */
+.grid .tell + .copy { margin-top: 1.2rem; }
+.copy { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.1rem; margin-top: .9rem; font-size: 1rem; line-height: 1.5; } .copy b { overflow-wrap: anywhere; user-select: all; }
+.copy button { padding: 2px 0; border: 0; background: none; color: inherit; font: 600 1rem/1.5 var(--sans); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .22em; cursor: pointer; } .copy button:hover { text-decoration-thickness: 3px; }
 .places { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 2rem; padding-top: 1.3rem; border-top: 1px solid var(--line); } .places a { font-weight: 600; padding: 2px 0; }
 
 /* All groups */
@@ -316,6 +331,10 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 .finale { display: grid; place-items: center; min-height: min(100svh, 62rem); padding: clamp(2.2rem, 9vw, 9rem) var(--side); background: var(--flag); color: #0B1230; }
 .finale > div { width: min(100%, 41rem); padding: clamp(1.6rem, 5vw, 3.6rem); background: #FFF; }
 .finale h2 { font-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem); } .finale p { margin-top: 1.1rem; } .finale .go { background: var(--flag); color: #FFF; } .finale .go:hover { background: #18317D; }
+.finale .lead { margin-top: .7rem; }
+.ways { display: grid; margin-top: 1.6rem; } .ways li { padding: 1rem 0 1.3rem; border-top: 1px solid #0B12302E; } .ways p { margin-top: .4rem; } .ways .go { margin-top: .5rem; padding: .7rem 1.2rem .75rem; } .ways .links { margin-top: .5rem; }
+.news { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; padding-top: 1.1rem; border-top: 1px solid #0B12302E; } .finale .news { margin-top: 0; } .news a { font-weight: 600; }
+@media (min-width: 44rem) { .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.4rem; } }
 .finale .say { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; margin-top: 1.8rem; padding-top: 1.1rem; border-top: 1px solid #0B12302E; line-height: 1.7; } .finale .say a { font-weight: 600; text-decoration-color: #0B123055; }
 
 /* Who we are */

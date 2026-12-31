@@ -22,7 +22,7 @@
   <link rel="preload" href="assets/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/sofia-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.className = 'js'</script>
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
   <a class="skip" href="#all-groups">Go to the groups</a>
@@ -31,13 +31,13 @@
     <div class="bar">
       <a class="brand" href="index.html"><svg class="sign" viewBox="0 0 3 3" aria-hidden="true"><path class="f" d="M0 0h3v3H0z"/><path class="w" d="M1 1h1v1H1z"/></svg><span>Young Pugwash <small>since 1979</small></span></a>
       <nav aria-label="Main">
-        <a href="groups.html" aria-current="page">Groups</a>
         <a href="topics.html">Topics</a>
         <a href="nights.html">Cases</a>
         <a href="events.html">Events</a>
         <a href="library.html">Library</a>
         <a href="history.html" class="less">History</a>
         <a href="about.html">About</a>
+        <a class="join" href="groups.html" aria-current="page">Join<span> a group</span></a>
       </nav>
       <details class="tongue"><summary><span class="hide">Language: </span><span class="full">English</span><span class="short" aria-hidden="true">EN</span></summary>
         <ul>
@@ -72,10 +72,16 @@
   </header>
 
   <main>
-    <section class="night" aria-label="The world" style="padding-top:1.5rem">
-      <div class="find only-js"><p><label for="country">Where do you live?</label><input id="country" placeholder="Your country or city" maxlength="40" autocomplete="off" spellcheck="false"></p>
-        <p class="tell" aria-live="polite"></p></div>
-      <p class="try"><a href="events.html#seventy">Try a 30-minute discussion with three friends</a> You don’t need a group for it.</p>
+    <section class="night" aria-labelledby="how" style="padding-top:1.5rem">
+      <h2 class="hide" id="how">How to join</h2>
+      <ol class="grid three steps way">
+        <li class="find"><h3><label for="country">Choose your country</label></h3>
+          <p class="only-js"><input id="country" placeholder="Your country or city" maxlength="40" autocomplete="off" spellcheck="false"></p>
+          <p class="tell" aria-live="polite"></p><noscript><p>You find the list below the map.</p></noscript></li>
+        <li><h3>Send the prepared email</h3><p>You can change the text. You need no prior knowledge.</p><p class="links"><a href="#safe">Is it safe to write?</a></p></li>
+        <li><h3>Come to a discussion</h3><p>Ask if you can join in person or online. Volunteers run the groups, so an answer can take some days.</p></li>
+      </ol>
+      <p class="try">No group near you? <a href="events.html#seventy">Try a 30-minute discussion with three friends</a></p>
       <!-- MAP -->
       <div class="world" aria-hidden="true" dir="ltr"><img src="assets/world.svg" alt="" width="1395" height="740" loading="lazy"><a href="#brussels" tabindex="-1" data-name="Brussels" style="left:45.77%;top:18.3%"></a><a href="#canada" tabindex="-1" data-name="Canada" style="left:21.18%;top:21.63%"></a><a href="#croatia" tabindex="-1" data-name="Croatia" style="left:49.32%;top:21.31%"></a><a href="#france" tabindex="-1" data-name="France" style="left:43.98%;top:21.62%"></a><a href="#germany" tabindex="-1" data-name="Germany" style="left:48.85%;top:16.02%"></a><a href="#india" tabindex="-1" data-name="India" style="left:70.03%;top:46.35%"></a><a href="#iran" tabindex="-1" data-name="Iran" style="left:59.41%;top:28.1%"></a><a href="#israel" tabindex="-1" data-name="Israel" style="left:54.5%;top:31.1%"></a><a href="#italy" tabindex="-1" data-name="Italy" style="left:47.54%;top:24.49%"></a><a href="#japan" tabindex="-1" data-name="Japan" style="left:86.31%;top:28.1%"></a><a href="#kazakhstan" tabindex="-1" data-name="Kazakhstan" style="left:63.63%;top:17.07%"></a><a href="#netherlands" tabindex="-1" data-name="Netherlands" style="left:45.59%;top:14.59%"></a><a href="#nigeria" tabindex="-1" data-name="Nigeria" style="left:45.93%;top:49.73%"></a><a href="#pakistan" tabindex="-1" data-name="Pakistan" style="left:66.21%;top:29.63%"></a><a href="#russia" tabindex="-1" data-name="Russia" style="left:54.09%;top:14.19%"></a><a href="#safrica" tabindex="-1" data-name="Southern Africa" style="left:52.28%;top:78.9%"></a><a href="#spain" tabindex="-1" data-name="Spain" style="left:42.44%;top:25.18%"></a><a href="#uganda" tabindex="-1" data-name="Uganda" style="left:54.33%;top:57.16%"></a><a href="#uk" tabindex="-1" data-name="United Kingdom" style="left:42.71%;top:15.83%"></a><a href="#usa" tabindex="-1" data-name="United States" style="left:21.06%;top:26.49%"></a></div>
       <p class="places"><a href="#brussels" data-near="Brussels, Bruxelles, Brussel, Belgium, Belgique, België, Brüssel, Bruksela, Bruselas, Bruxelas, Брюссель, بروكسل, ブリュッセル, 브뤼셀, 布鲁塞尔, בריסל, ब्रसेल्स, برسلز, بروکسل, Brüksel">Brussels</a> <a href="#canada" data-near="Canada, Toronto, Ottawa, Montreal, Montréal, Vancouver, Halifax, Kanada, カナダ, 加拿大, Канада, Canadá, كندا, 캐나다, קנדה, कनाडा, کینیڈا, کانادا">Canada</a> <a href="#croatia" data-near="Croatia, Hrvatska, Kroatien, Zagreb, Croatie, Croazia, Kroatië, Chorwacja, Croacia, Croácia, Хорватия, كرواتيا, クロアチア, 크로아티아, 克罗地亚, קרואטיה, क्रोएशिया, کروشیا, کرواسی, Hırvatistan, Хорватія">Croatia</a> <a href="#france" data-near="France, Frankreich, Francia, Paris, Lyon, Marseille, Toulouse, Bordeaux, Lille, Strasbourg, Grenoble, Frankrijk, Francja, França, Франция, フランス, 法国, فرنسا, 프랑스, צרפת, फ़्रांस, فرانس, فرانسه, Fransa, Франція, Francuska">France</a> <a href="#germany" data-near="Germany, Deutschland, Allemagne, Alemania, Germania, Berlin, Hamburg, Munich, München, Cologne, Köln, Bonn, Frankfurt, Leipzig, Heidelberg, Duitsland, Niemcy, Alemanha, Германия, ドイツ, 德国, ألمانيا, 독일, גרמניה, जर्मनी, جرمنی, آلمان, Almanya, Німеччина, Njemačka">Germany</a> <a href="#india" data-near="India, Bharat, Delhi, Mumbai, Chennai, Bangalore, Bengaluru, Kolkata, भारत, दिल्ली, मुंबई, Indien, Inde, Индия, インド, 印度, Indie, Índia, الهند, 인도, הודו, بھارت, هند, Hindistan, Індія, Indija">India</a> <a href="#iran" data-near="Iran, Tehran, Teheran, ایران, تهران, Иран, Irán, Irã, إيران, イラン, 이란, 伊朗, איראן, ईरान, İran, Іран">Iran</a> <a href="#israel" data-near="Israel, Tel Aviv, Haifa, ישראל, תל אביב, חיפה, Израиль, Israël, Israele, Izrael, إسرائيل, イスラエル, 이스라엘, 以色列, इज़राइल, اسرائیل, İsrail, Ізраїль">Israel</a> <a href="#italy" data-near="Italy, Italia, Italien, Italie, Rome, Roma, Milan, Milano, Pisa, Florence, Firenze, Bologna, Turin, Torino, Naples, Napoli, Włochy, Itália, Италия, イタリア, 意大利, Italië, إيطاليا, 이탈리아, איטליה, इटली, اٹلی, ایتالیا, İtalya, Італія, Italija">Italy</a> <a href="#japan" data-near="Japan, Nihon, Nippon, Tokyo, Osaka, Kyoto, Hiroshima, Nagasaki, 日本, 東京, 大阪, 京都, 広島, 長崎, Japón, Japon, Giappone, Japão, Япония, Japonia, اليابان, 일본, יפן, जापान, جاپان, ژاپن, Japonya, Японія">Japan</a> <a href="#kazakhstan" data-near="Kazakhstan, Astana, Almaty, Казахстан, Қазақстан, Алматы, Астана, Kasachstan, Kazakistan, Kazachstan, Kazajistán, Cazaquistão, كازاخستان, カザフスタン, 카자흐스탄, 哈萨克斯坦, קזחסטן, कज़ाख़स्तान, قازقستان, قزاقستان, Kazahstan">Kazakhstan</a> <a href="#netherlands" data-near="Netherlands, Nederland, Holland, Niederlande, Amsterdam, Rotterdam, The Hague, Den Haag, Utrecht, Leiden, Delft, Pays-Bas, Países Bajos, Paesi Bassi, Holandia, Нидерланды, オランダ, 荷兰, Países Baixos, هولندا, 네덜란드, הולנד, नीदरलैंड, نیدرلینڈز, هلند, Hollanda, Нідерланди, Nizozemska">Netherlands</a> <a href="#nigeria" data-near="Nigeria, Lagos, Abuja, Nigéria, Нигерия, نيجيريا, ナイジェリア, 나이지리아, 尼日利亚, ניגריה, नाइजीरिया, نائجیریا, نیجریه, Nijerya, Нігерія, Nigerija">Nigeria</a> <a href="#pakistan" data-near="Pakistan, Islamabad, Karachi, Lahore, پاکستان, کراچی, لاہور, اسلام آباد, Пакистан, Pakistán, Paquistão, باكستان, パキスタン, 파키스탄, 巴基斯坦, פקיסטן, पाकिस्तान">Pakistan</a> <a href="#russia" data-near="Russia, Rossiya, Россия, Moscow, Moskva, Москва, St Petersburg, Санкт-Петербург, Russland, Russie, Rusia, Rusland, Rosja, ロシア, 俄罗斯, Rússia, روسيا, 러시아, רוסיה, रूस, روس, روسیه, Rusya, Росія, Rusija">Russia</a> <a href="#safrica" data-near="South Africa, Southern Africa, Botswana, Namibia, Zimbabwe, Zambia, Mozambique, Malawi, Lesotho, Johannesburg, Pretoria, Cape Town, Südafrika, Afrique du Sud, Sudáfrica, África do Sul, Sudafrica, Zuid-Afrika, Südliches Afrika, Afrique australe, Africa australe, Zuidelijk Afrika, Południe Afryki, África austral, Юг Африки, الجنوب الأفريقي, 南部アフリカ, 남부 아프리카, 南部非洲, אפריקה הדרומית, दक्षिणी अफ़्रीका, جنوبی افریقی خطہ, جنوب آفریقا, Afrika’nın güneyi, Південь Африки, Jug Afrike">Southern Africa</a> <a href="#spain" data-near="Spain, España, Spanien, Espagne, Spagna, Madrid, Barcelona, Valencia, Seville, Sevilla, Granada, Salamanca, Spanje, Hiszpania, Espanha, Испания, スペイン, 西班牙, إسبانيا, 스페인, ספרד, स्पेन, اسپین, اسپانیا, İspanya, Іспанія, Španjolska">Spain</a> <a href="#uganda" data-near="Uganda, East Africa, Kampala, Kenya, Tanzania, Rwanda, Nairobi, Ouganda, Уганда, أوغندا, ウガンダ, 우간다, 乌干达, אוגנדה, युगांडा, یوگنڈا, اوگاندا">Uganda</a> <a href="#uk" data-near="United Kingdom, UK, Great Britain, Britain, England, Scotland, Wales, Northern Ireland, London, Oxford, Cambridge, Edinburgh, Glasgow, Manchester, Bristol, Leeds, Birmingham, Vereinigtes Königreich, Großbritannien, Royaume-Uni, Reino Unido, Regno Unito, Великобритания, イギリス, 英国, 영국, Verenigd Koninkrijk, Wielka Brytania, المملكة المتحدة, בריטניה, ब्रिटेन, برطانیہ, بریتانیا, Birleşik Krallık, Велика Британія, Ujedinjena Kraljevina">United Kingdom</a> <a href="#usa" data-near="United States, USA, US, New York, Washington, Boston, San Diego, San Francisco, Los Angeles, Chicago, Denver, United States of America, Vereinigte Staaten, États-Unis, Estados Unidos, Stati Uniti, США, アメリカ, 美国, 미국, अमेरिका, امریکہ, ארצות הברית, Verenigde Staten, Stany Zjednoczone, الولايات المتحدة, ایالات متحده, Amerika Birleşik Devletleri, Сполучені Штати, Sjedinjene Države">United States</a> <a class="else" href="#missing">My place is not here</a></p>
@@ -83,8 +89,8 @@
 
     <section class="paper" id="all-groups" aria-labelledby="list">
       <h2 id="list">All groups</h2>
-      <p class="lead">Most of these groups are on the <a href="https://isyp.org/national-groups/">list of ISYP</a>. Every group makes its own plans. ISYP can tell you who meets near you now. Each email link opens a prepared text that you can change.</p>
-      <p class="care">Email is not private. In some countries, contact with foreign organisations is restricted. Please check the rules of your country before you write. You can read everything here without writing to us.</p>
+      <p class="lead">Most of these groups are on the <a href="https://isyp.org/national-groups/">list of ISYP</a>. Every group makes its own plans. If a group does not answer, <a href="mailto:office@isyp.org?subject=Is%20there%20a%20group%20near%20me%3F&amp;body=Hello%2C%0D%0A%0D%0AIs%20there%20a%20Student%2FYoung%20Pugwash%20group%20near%20me%20that%20meets%20now%3F%0D%0ACountry%20and%20city%3A%20%0D%0A%0D%0AThank%20you">write to ISYP</a>. ISYP can tell you who meets near you now.</p>
+      <p class="care" id="safe">Email is not private. In some countries, contact with foreign organisations is restricted. Please check the rules of your country before you write. You can read everything here without writing to us.</p>
       <ul class="directory">
         <!-- GROUP: START. To add a group, copy from here ... -->
         <li id="brussels">
@@ -129,7 +135,7 @@
         </li>
         <!-- ... to here. GROUP: END -->
         <!-- GROUP: START. To add a group, copy from here ... -->
-        <li id="iran">
+        <li id="iran" class="first">
           <h3><a href="#iran">Iran</a></h3>
           <p><strong>Student/Young Pugwash Iran</strong> is a new group.</p>
           <p class="links"><a href="mailto:office@isyp.org?subject=A%20message%20for%20the%20group%20in%20Iran&amp;body=Hello%2C%0D%0A%0D%0AMy%20question%3A%20%0D%0A%0D%0AThank%20you">Ask ISYP to introduce you</a></p>
@@ -185,7 +191,7 @@
         </li>
         <!-- ... to here. GROUP: END -->
         <!-- GROUP: START. To add a group, copy from here ... -->
-        <li id="russia">
+        <li id="russia" class="first">
           <h3><a href="#russia">Russia</a></h3>
           <p><strong>Russian Student/Young Pugwash</strong> has its own website. In 1990, students from many countries met in Leningrad, now St. Petersburg.</p>
           <p class="links"><a href="mailto:office@isyp.org?subject=A%20message%20for%20the%20group%20in%20Russia&amp;body=Hello%2C%0D%0A%0D%0AMy%20question%3A%20%0D%0A%0D%0AThank%20you">Ask ISYP to introduce you</a> <a href="http://www.pugwash.ru/pugwash_young">Website</a></p>
@@ -215,8 +221,8 @@
         <!-- GROUP: START. To add a group, copy from here ... -->
         <li id="uk">
           <h3><a href="#uk">United Kingdom</a></h3>
-          <p><strong>Student/Young Pugwash UK</strong> connects student societies around the country. It organises a conference every year and a training programme for people aged 18 to 35. <span data-until="2027-03-25">The next conference is on 24 and 25&nbsp;March 2027.</span></p>
-          <p class="links"><a href="mailto:syp@britishpugwash.org?subject=I%20would%20like%20to%20join&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20come%20to%20your%20next%20open%20discussion.%20Can%20I%20join%20it%20online%20or%20in%20person%3F%0D%0A%0D%0AThank%20you">Write to the group</a> <a href="https://britishpugwash.org/student-young-pugwash/">Website</a></p>
+          <p><strong>Student/Young Pugwash UK</strong> connects student societies around the country. It organises a conference every year and a training programme for people aged 18 to 35. Membership is free for students and people under 30. <span data-until="2027-03-25">The next conference is on 24 and 25&nbsp;March 2027.</span></p>
+          <p class="links"><a href="mailto:syp@britishpugwash.org?subject=I%20would%20like%20to%20join&amp;body=Hello%2C%0D%0A%0D%0AI%20would%20like%20to%20come%20to%20your%20next%20open%20discussion.%20Can%20I%20join%20it%20online%20or%20in%20person%3F%0D%0A%0D%0AThank%20you">Write to the group</a> <a href="https://britishpugwash.org/what-is-pugwash/join-british-pugwash/">Become a member</a> <a href="https://britishpugwash.org/student-young-pugwash/">Website</a></p>
         </li>
         <!-- ... to here. GROUP: END -->
         <!-- GROUP: START. To add a group, copy from here ... -->
@@ -287,6 +293,6 @@
       <p>This website uses no cookies and no trackers. GitHub hosts it and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">stores the IP address of every visitor for security</a>. Idea and website: <a href="https://joelchristoph.org/">Joel Naoki Christoph</a>, a member of European Student/Young Pugwash. Each group speaks for itself.</p>
     </div>
   </footer>
-  <script src="site.js?v=13" defer></script>
+  <script src="site.js?v=14" defer></script>
 </body>
 </html>

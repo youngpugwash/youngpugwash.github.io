@@ -22,7 +22,7 @@
   <link rel="preload" href="assets/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/sofia-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.className = 'js'</script>
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
   <link rel="alternate" hreflang="ar" href="https://youngpugwash.org/ar.html">
   <link rel="alternate" hreflang="de" href="https://youngpugwash.org/de.html">
   <link rel="alternate" hreflang="en" href="https://youngpugwash.org/">
@@ -54,13 +54,13 @@
     <div class="bar">
       <a class="brand" href="#"><svg class="sign" viewBox="0 0 3 3" aria-hidden="true"><path class="f" d="M0 0h3v3H0z"/><path class="w" d="M1 1h1v1H1z"/></svg><span>Young Pugwash <small>since 1979</small></span></a>
       <nav aria-label="Main">
-        <a href="groups.html">Groups</a>
         <a href="topics.html">Topics</a>
         <a href="nights.html">Cases</a>
         <a href="events.html">Events</a>
         <a href="library.html">Library</a>
         <a href="history.html" class="less">History</a>
         <a href="about.html">About</a>
+        <a class="join" href="groups.html">Join<span> a group</span></a>
       </nav>
       <details class="tongue"><summary><span class="hide">Language: </span><span class="full">English</span><span class="short" aria-hidden="true">EN</span></summary>
         <ul>
@@ -416,11 +416,17 @@
       <p class="acts"><a href="history.html">History</a> <a href="about.html">Who we are today</a></p>
       <div class="scene"><img src="assets/lodge.svg" alt="Drawing of Thinkers’ Lodge in Pugwash at night. " width="1440" height="330" loading="lazy"></div>
     </section>
-    <section class="finale" aria-labelledby="come">
+    <section class="finale" id="take-part" aria-labelledby="come">
       <div>
         <h2 id="come">Take part</h2>
-        <p>The groups are open to students and young professionals of every subject.</p>
-        <p><a class="go" href="groups.html">Find your group</a></p>
+        <p class="lead">How much time do you have?</p>
+        <ul class="ways">
+          <li><h3>5 minutes</h3><p>Read a true case and decide. Then see what happened.</p><p class="links"><a href="nights.html">Choose a case</a></p></li>
+          <li><h3>30 minutes</h3><p>Discuss a case with three friends. No group needed.</p><p class="links"><a href="events.html#seventy">See the plan</a></p></li>
+          <li><h3>An evening</h3><p>Ask a group about its next discussion. One email is enough.</p><p><a class="go" href="groups.html">Find your group</a></p></li>
+          <li><h3>A few weeks</h3><p>Write your first article with help from ISYP. <span data-until="2027-01-30">Or propose a talk for Glasgow.</span></p><p class="links"><a href="groups.html#do">What you can do</a></p></li>
+        </ul>
+        <p class="news">Not ready yet? Follow the news. <a href="https://isyp.us20.list-manage.com/subscribe?u=d5bfb462e36d864f430ac2cf4&amp;id=28a3168f47">ISYP newsletter</a> <a href="https://www.linkedin.com/company/international-student-young-pugwash/">LinkedIn</a></p>
         <p class="say"><a href="ar.html" lang="ar" hreflang="ar" dir="rtl">العربية</a> <a href="de.html" lang="de" hreflang="de">Deutsch</a> <a href="es.html" lang="es" hreflang="es">Español</a> <a href="fa.html" lang="fa" hreflang="fa" dir="rtl">فارسی</a> <a href="fr.html" lang="fr" hreflang="fr">Français</a> <a href="he.html" lang="he" hreflang="he" dir="rtl">עברית</a> <a href="hi.html" lang="hi" hreflang="hi">हिन्दी</a> <a href="hr.html" lang="hr" hreflang="hr">Hrvatski</a> <a href="it.html" lang="it" hreflang="it">Italiano</a> <a href="ja.html" lang="ja" hreflang="ja">日本語</a> <a href="ko.html" lang="ko" hreflang="ko">한국어</a> <a href="nl.html" lang="nl" hreflang="nl">Nederlands</a> <a href="pl.html" lang="pl" hreflang="pl">Polski</a> <a href="pt.html" lang="pt" hreflang="pt">Português</a> <a href="ru.html" lang="ru" hreflang="ru">Русский</a> <a href="tr.html" lang="tr" hreflang="tr">Türkçe</a> <a href="uk.html" lang="uk" hreflang="uk">Українська</a> <a href="ur.html" lang="ur" hreflang="ur" dir="rtl">اردو</a> <a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></p>
       </div>
     </section>
@@ -456,6 +462,6 @@
       <p>This website uses no cookies and no trackers. GitHub hosts it and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">stores the IP address of every visitor for security</a>. Idea and website: <a href="https://joelchristoph.org/">Joel Naoki Christoph</a>, a member of European Student/Young Pugwash. Each group speaks for itself.</p>
     </div>
   </footer>
-  <script src="site.js?v=13" defer></script>
+  <script src="site.js?v=14" defer></script>
 </body>
 </html>

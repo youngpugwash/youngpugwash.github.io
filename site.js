@@ -52,7 +52,7 @@
         if (need <= room) return;
         const size = px(s.fontSize) * room / need * .99;
         if (size >= 14 || words.length < 4) { bar.style.fontSize = size + 'px'; return; }
-        seen.pop().style.display = 'none';
+        seen.filter(e => !e.matches('.home, .join')).pop().style.display = 'none';
       }
     };
     let last = scrollY;
@@ -109,6 +109,25 @@
   lights.forEach(l => l.addEventListener('change', () => { follow(); if (shelf) begin(l); }));
   if (board) board.addEventListener('click', e => { if (e.target.matches('.back')) setTimeout(() => $('#all').focus({ preventScroll: true })); });
   if (/^[a-z]+$/.test(wish) && lights.length) { const l = pick(wish); if (l && board && !location.hash) board.scrollIntoView({ behavior: 'instant', block: 'center' }); }
+
+  // Many people read their email in the browser, so a click on an email link opens nothing. Then the address and the text can be copied
+  let box;
+  const help = { en: 'No email opened?|Copy address|Copy text|Copied', ar: 'لم يُفتح شيء؟|نسخ العنوان|نسخ النص|تم النسخ', de: 'Hat sich nichts geöffnet?|Adresse kopieren|Text kopieren|Kopiert', es: '¿No se abre nada?|Copiar la dirección|Copiar el texto|Copiado', fa: 'چیزی باز نشد؟|کپی نشانی|کپی متن|کپی شد', fr: 'Rien ne s’ouvre ?|Copier l’adresse|Copier le texte|Copié', he: 'לא נפתח כלום?|העתקת הכתובת|העתקת הטקסט|הועתק', hi: 'कुछ नहीं खुला?|पता कॉपी करें|टेक्स्ट कॉपी करें|कॉपी हो गया', hr: 'Ništa se ne otvara?|Kopiraj adresu|Kopiraj tekst|Kopirano', it: 'Non si apre nulla?|Copia l’indirizzo|Copia il testo|Copiato', ja: '何も開かない場合|アドレスをコピー|文面をコピー|コピーしました', ko: '아무것도 열리지 않나요?|주소 복사|내용 복사|복사됨', nl: 'Gaat er niets open?|Adres kopiëren|Tekst kopiëren|Gekopieerd', pl: 'Nic się nie otwiera?|Kopiuj adres|Kopiuj tekst|Skopiowano', pt: 'Não abriu nada?|Copiar o endereço|Copiar o texto|Copiado', ru: 'Ничего не открылось?|Скопировать адрес|Скопировать текст|Скопировано', tr: 'Hiçbir şey açılmıyor mu?|Adresi kopyala|Metni kopyala|Kopyalandı', uk: 'Нічого не відкрилося?|Скопіювати адресу|Скопіювати текст|Скопійовано', ur: 'کچھ نہیں کھلا؟|پتہ کاپی کریں|متن کاپی کریں|کاپی ہو گیا', zh: '没有打开？|复制地址|复制正文|已复制' };
+  const copy = async text => {
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) { const t = make('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+  };
+  addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="mailto:"]'); if (!a) return;
+    const [ask, address, words, done] = (help[document.documentElement.lang.slice(0, 2)] || help.en).split('|'), [to, more = ''] = a.getAttribute('href').slice(7).split('?'), body = more.split('&').find(x => x.startsWith('body=')) || '';
+    const button = (label, text) => { const b = make('button', label); b.type = 'button'; b.addEventListener('click', async () => { const had = document.activeElement; await copy(text); if (had === b) b.focus(); b.textContent = done; setTimeout(() => { b.textContent = label; }, 2500); }); return b; };
+    if (box) box.remove();
+    box = make('p', '', 'copy'); box.setAttribute('role', 'status');
+    const place = a.closest('.acts, .links, p') || a;
+    place.after(box);
+    const parts = [make('span', ask)]; if (to) { const b = make('b', to); b.dir = 'ltr'; parts.push(b, button(address, to)); } if (body) parts.push(button(words, decodeURIComponent(body.slice(5)).replace(/\r/g, '')));
+    setTimeout(() => box.append(...parts));
+  });
 
   // on the page of the groups: the email already says what keeps the visitor awake, and where
   const say = { nuclear: 'nuclear weapons', ai: 'AI', biology: 'biology', chemistry: 'chemistry', cyber: 'cyber security', quantum: 'quantum technology', space: 'space', climate: 'climate change' }[wish];
@@ -209,13 +228,18 @@
     }
     let later;
     country.addEventListener('input', () => {
-      letters(); clearTimeout(later);
+      letters(); clearTimeout(later); if (box) box.remove();
       const typed = words(country.value), long = typed.trim().length, found = long < 2 ? [] : look(typed, country.value), groups = (found || []).filter(Boolean);
       const link = (text, href) => { const a = make('a', text); a.href = href; return a; };
       const show = (...parts) => { if (tell.textContent !== parts.map(p => p.textContent || p).join('')) tell.replaceChildren(...parts); };
       all('.world a').forEach(x => x.classList.toggle('here-is', groups.some(g => g.hash === x.hash)));
       if (groups.length === 1 && found.includes(null)) show(make('strong', 'Is this in ' + (at(groups[0]) === 'usa' ? 'the ' : '') + groups[0].textContent + '? '), link('Go to ' + groups[0].textContent, groups[0].getAttribute('href')), ' If not, we know of no group there yet. ', link('What you can do', '#missing'));   // “Tunis, TN”: Tennessee or Tunisia
-      else if (groups.length === 1) show(make('strong', says[groups[0].hash.slice(1)] || 'There is a group. '), link('Go to ' + groups[0].textContent, groups[0].getAttribute('href')));
+      else if (groups.length === 1) {
+        // On the page of the groups, the email is one click away. An entry with the class "first" is read before writing
+        const id = at(groups[0]), mail = $('#' + id + ':not(.first) a[href^="mailto:"]'), go = mail && link(mail.textContent, mail.getAttribute('href'));
+        if (go) go.className = 'go';
+        show(...[make('strong', says[id] || 'There is a group. '), go, link(go ? 'About this group' : 'Go to ' + groups[0].textContent, groups[0].getAttribute('href'))].filter(Boolean));
+      }
       else if (groups.length) show(make('strong', 'Which country do you mean? '), ...groups.flatMap((g, i) => [i ? ' or ' : '', link(g.textContent, g.getAttribute('href'))]).filter(Boolean));
       else if (found && found.length) show(make('strong', 'We know of no group there yet. You can take part on your own or start the first group. '), link('What you can do', (start ? '' : 'groups.html') + '#missing'));
       else if (found || long < (/[\u0400-\uffff]/.test(typed) ? 2 : 3)) tell.replaceChildren();
