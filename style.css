@@ -56,7 +56,7 @@ main { overflow-x: clip; }
 section { position: relative; padding: var(--gap) var(--side); }
 .night, .foot, .head, .top { background: var(--night); color: #FFF; }
 .paper { background: var(--paper); color: var(--ink); }
-.paper + .paper { padding-top: 0; }
+.paper + .paper { padding-top: 0; scroll-margin-top: 4rem; }
 .lead { max-width: 37rem; margin-top: 1.3rem; font-size: clamp(1.25rem, 1.12rem + .55vw, 1.5rem); line-height: 1.45; }
 .night .lead, .head .lead { color: #E3E9FA; }
 .go { display: inline-block; padding: .95rem 1.6rem 1rem; border: 0; background: var(--lamp); color: #0B1230; font: 700 1.125rem/1.25 var(--sans); text-decoration: none; cursor: pointer; }
@@ -302,8 +302,8 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 .directory { display: grid; gap: 0 3rem; margin-top: clamp(2rem, 4vw, 3.4rem); }
 .directory li { padding: 1.4rem 0 1.7rem; border-top: 1px solid var(--rule); scroll-margin-top: 4.5rem; } .directory h3 { font-size: 1.6rem; } .directory h3 a { text-decoration: none; } .directory p { margin-top: .5rem; }
 .directory li:target { border-top: 6px solid var(--lamp); padding-top: calc(1.4rem - 5px); }
-/* A visitor who chose this country sees the email as a button */
-.directory li:target .links { align-items: center; } .directory li:target:not(.first) a[href^="mailto:"] { padding: .7rem 1.2rem .75rem; background: var(--flag); color: #FFF; text-decoration: none; } .directory li:target:not(.first) a[href^="mailto:"]:hover { background: #18317D; }
+/* A visitor who chose this country sees the message as a button */
+.directory li:target .links { align-items: center; } .directory li:target:not(.first) a:is([href^="mailto:"], [href*="?g473-message="]) { padding: .7rem 1.2rem .75rem; background: var(--flag); color: #FFF; text-decoration: none; } .directory li:target:not(.first) a:is([href^="mailto:"], [href*="?g473-message="]):hover { background: #18317D; }
 @media (min-width: 44rem) { .directory { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (min-width: 68rem) { .directory { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 

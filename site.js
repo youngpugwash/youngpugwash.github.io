@@ -112,39 +112,39 @@
 
   // Many people read their email in the browser, so a click on an email link opens nothing. Then the address and the text can be copied
   let box;
-  const help = { en: 'No email opened?|Copy address|Copy text|Copied', ar: 'لم يُفتح شيء؟|نسخ العنوان|نسخ النص|تم النسخ', de: 'Hat sich nichts geöffnet?|Adresse kopieren|Text kopieren|Kopiert', es: '¿No se abre nada?|Copiar la dirección|Copiar el texto|Copiado', fa: 'چیزی باز نشد؟|کپی نشانی|کپی متن|کپی شد', fr: 'Rien ne s’ouvre ?|Copier l’adresse|Copier le texte|Copié', he: 'לא נפתח כלום?|העתקת הכתובת|העתקת הטקסט|הועתק', hi: 'कुछ नहीं खुला?|पता कॉपी करें|टेक्स्ट कॉपी करें|कॉपी हो गया', hr: 'Ništa se ne otvara?|Kopiraj adresu|Kopiraj tekst|Kopirano', it: 'Non si apre nulla?|Copia l’indirizzo|Copia il testo|Copiato', ja: '何も開かない場合|アドレスをコピー|文面をコピー|コピーしました', ko: '아무것도 열리지 않나요?|주소 복사|내용 복사|복사됨', nl: 'Gaat er niets open?|Adres kopiëren|Tekst kopiëren|Gekopieerd', pl: 'Nic się nie otwiera?|Kopiuj adres|Kopiuj tekst|Skopiowano', pt: 'Não abriu nada?|Copiar o endereço|Copiar o texto|Copiado', ru: 'Ничего не открылось?|Скопировать адрес|Скопировать текст|Скопировано', tr: 'Hiçbir şey açılmıyor mu?|Adresi kopyala|Metni kopyala|Kopyalandı', uk: 'Нічого не відкрилося?|Скопіювати адресу|Скопіювати текст|Скопійовано', ur: 'کچھ نہیں کھلا؟|پتہ کاپی کریں|متن کاپی کریں|کاپی ہو گیا', zh: '没有打开？|复制地址|复制正文|已复制' };
   const copy = async text => {
     try { await navigator.clipboard.writeText(text); }
     catch (e) { const t = make('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
   };
   addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href^="mailto:"]'); if (!a) return;
-    const [ask, address, words, done] = (help[document.documentElement.lang.slice(0, 2)] || help.en).split('|'), [to, more = ''] = a.getAttribute('href').slice(7).split('?'), body = more.split('&').find(x => x.startsWith('body=')) || '';
-    const button = (label, text) => { const b = make('button', label); b.type = 'button'; b.addEventListener('click', async () => { const had = document.activeElement; await copy(text); if (had === b) b.focus(); b.textContent = done; setTimeout(() => { b.textContent = label; }, 2500); }); return b; };
+    const [to, more = ''] = a.getAttribute('href').slice(7).split('?'), body = more.split('&').find(x => x.startsWith('body=')) || '';
+    const button = (label, text) => { const b = make('button', label); b.type = 'button'; b.addEventListener('click', async () => { const had = document.activeElement; await copy(text); if (had === b) b.focus(); b.textContent = 'Copied'; setTimeout(() => { b.textContent = label; }, 2500); }); return b; };
     if (box) box.remove();
     box = make('p', '', 'copy'); box.setAttribute('role', 'status');
     const place = a.closest('.acts, .links, p') || a;
     place.after(box);
-    const parts = [make('span', ask)]; if (to) { const b = make('b', to); b.dir = 'ltr'; parts.push(b, button(address, to)); } if (body) parts.push(button(words, decodeURIComponent(body.slice(5)).replace(/\r/g, '')));
+    const parts = [make('span', 'No email opened?')]; if (to) { const b = make('b', to); b.dir = 'ltr'; parts.push(b, button('Copy address', to)); } if (body) parts.push(button('Copy text', decodeURIComponent(body.slice(5)).replace(/\r/g, '')));
     setTimeout(() => box.append(...parts));
   });
 
-  // on the page of the groups: the email already says what keeps the visitor awake, and where
+  // Some groups have an email address. For the others, the message opens in the contact form of ISYP: 473 is the number of this page on isyp.org
+  const form = text => 'https://isyp.org/get-involved/?g473-message=' + encodeURIComponent(text) + '#contact-form-473', post = 'a:is([href^="mailto:"], [href*="?g473-message="])';
+  // on the page of the groups: the message already says which topic interests the visitor
   const say = { nuclear: 'nuclear weapons', ai: 'AI', biology: 'biology', chemistry: 'chemistry', cyber: 'cyber security', quantum: 'quantum technology', space: 'space', climate: 'climate change' }[wish];
-  const country = $('#country'), mails = all('a[href^="mailto:"]').map(a => [a, a.getAttribute('href')]), chosen = $('#chosen');
+  const country = $('#country'), mails = all(post).map(a => [a, a.getAttribute('href')]), chosen = $('#chosen');
   function letters() {
     mails.forEach(([a, h]) => {
       if (say) h = h.replace('interest%20me%3A%20', '$&' + encodeURIComponent(say)).replace('online%20or%20in%20person%3F', '$&%20I%20am%20interested%20in%20' + encodeURIComponent(say) + '.');
-      if (country && country.value.trim()) h = h.replace('city%3A%20', 'city%3A%20' + encodeURIComponent(country.value.trim()));
       a.setAttribute('href', h);
     });
   }
-  if (say && chosen) chosen.textContent = 'You chose ' + say + '. Your email to most groups already says so.';
+  if (say && chosen) chosen.textContent = 'You chose ' + say + '. Your message to most groups already says so.';
   if (say) letters();
   if (country) {
     // Accents, signs and capital letters do not count, and U.S.A. is the same as USA
     const words = s => ' ' + s.toLowerCase().replace(/\b([a-z])\.(?=[a-z]\b)/g, '$1').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}]+/gu, ' ').trim() + ' ';
-    const tell = $('.find .tell'), start = all('a[href^="mailto:"]').find(a => /start%20a%20group/.test(a.href)), places = all('.places [data-near]');
+    const tell = $('.find .tell'), places = all('.places [data-near]');
     // Towns that data-near does not mention. A town in two countries stands in both lines: then the visitor chooses
     const towns = {
       brussels: 'Antwerp, Antwerpen, Anvers, Ghent, Gent, Gand, Leuven, Louvain, Liège, Bruges, Brugge, Namur, Mons, Charleroi',
@@ -210,10 +210,10 @@
       const by = Math.min(tell.getBoundingClientRect().bottom + 16 - v.offsetTop - v.height, country.getBoundingClientRect().top - v.offsetTop - 12);
       if (by > 0) scrollBy({ top: by, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     };
-    // Enter follows the only link. An email or a choice between two countries only gets the focus
+    // Enter follows the only link. A message or a choice between two countries only gets the focus
     country.addEventListener('keydown', e => {
       const a = tell.querySelectorAll('a'); if (e.key !== 'Enter' || !a.length) return;
-      e.preventDefault(); country.blur(); if (a.length === 1 && !/^mailto:/.test(a[0].getAttribute('href'))) a[0].click(); else a[0].focus();
+      e.preventDefault(); country.blur(); if (a.length === 1 && !/^(mailto|https):/.test(a[0].getAttribute('href'))) a[0].click(); else a[0].focus();
     });
     const at = p => p && p.hash.slice(1), both = (a, b) => a.filter(x => b.includes(x));
     // The groups that the letters at the end can mean, and null if they are also the code of a country without a group: ID is Idaho and Indonesia
@@ -239,22 +239,22 @@
     }
     let later;
     country.addEventListener('input', () => {
-      letters(); clearTimeout(later); if (box) box.remove();
+      clearTimeout(later); if (box) box.remove();
       const typed = words(country.value), long = typed.trim().length, found = long < 2 ? [] : look(typed, country.value), groups = (found || []).filter(Boolean);
       const link = (text, href) => { const a = make('a', text); a.href = href; return a; };
       const show = (...parts) => { if (tell.textContent !== parts.map(p => p.textContent || p).join('')) { tell.replaceChildren(...parts); lift(); } };
       all('.world a').forEach(x => x.classList.toggle('here-is', groups.some(g => g.hash === x.hash)));
       if (groups.length === 1 && found.includes(null)) show(make('strong', 'Is this in ' + (at(groups[0]) === 'usa' ? 'the ' : '') + groups[0].textContent + '? '), link('Go to ' + groups[0].textContent, groups[0].getAttribute('href')), ' If not, we know of no group there yet. ', link('What you can do', '#missing'));   // “Tunis, TN”: Tennessee or Tunisia
       else if (groups.length === 1) {
-        // On the page of the groups, the email is one click away. An entry with the class "first" is read before writing
-        const id = at(groups[0]), mail = $('#' + id + ':not(.first) a[href^="mailto:"]'), go = mail && link(mail.textContent, mail.getAttribute('href'));
+        // On the page of the groups, the message is one click away. An entry with the class "first" is read before writing
+        const id = at(groups[0]), mail = $('#' + id + ':not(.first) ' + post), go = mail && link(mail.textContent, mail.getAttribute('href'));
         if (go) go.className = 'go';
         show(...[make('strong', says[id] || 'There is a group. '), go, link(go ? 'About this group' : 'Go to ' + groups[0].textContent, groups[0].getAttribute('href'))].filter(Boolean));
       }
       else if (groups.length) show(make('strong', 'Which country do you mean? '), ...groups.flatMap((g, i) => [i ? ' or ' : '', link(g.textContent, g.getAttribute('href'))]).filter(Boolean));
-      else if (found && found.length) show(make('strong', 'We know of no group there yet. You can take part on your own or start the first group. '), link('What you can do', (start ? '' : 'groups.html') + '#missing'));
+      else if (found && found.length) show(make('strong', 'We know of no group there yet. You can take part on your own or start the first group. '), link('What you can do', ($('#missing') ? '' : 'groups.html') + '#missing'));
       else if (found || long < (/[\u0400-\uffff]/.test(typed) ? 2 : 3)) tell.replaceChildren();
-      else { tell.replaceChildren(); later = setTimeout(() => show(make('strong', 'We could not match this place. Choose a country from the list or ask ISYP for an introduction. '), link('Write to ISYP', 'mailto:office@isyp.org?subject=' + encodeURIComponent('Is there a group near me?') + '&body=' + encodeURIComponent('Hello,\r\n\r\nI live in ' + country.value.trim() + '. Is there a Student/Young Pugwash group near me?\r\n\r\nThank you'))), 600); }
+      else { tell.replaceChildren(); later = setTimeout(() => show(make('strong', 'We could not match this place. Choose a country from the list or ask ISYP for an introduction. '), link('Write to ISYP', form('Hello,\n\nIs there a Student/Young Pugwash group near me that meets now?\nCountry and city: \n\nThank you\n\nSent from youngpugwash.org'))), 600); }
     });
   }
 

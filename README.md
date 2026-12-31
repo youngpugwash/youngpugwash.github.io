@@ -34,7 +34,9 @@ For a new group, also copy one `<a ...></a>` after the comment "MAP". The two nu
 
 An event disappears after the date in `data-until`.
 
-For talks and posters, there is a short address that leads to the page of the groups: `youngpugwash.org/join`.
+For talks and posters, there are two short addresses: `youngpugwash.org/join` leads to the page of the groups, `youngpugwash.org/contact` to the ways to contact us.
+
+Messages to ISYP open the contact form on [isyp.org/get-involved](https://isyp.org/get-involved/). The links contain the number 473, which is the number of that page on isyp.org. If ISYP replaces the page, the links still open its website, but the form is empty. Then please replace `473` in all files.
 
 ## Credits
 
