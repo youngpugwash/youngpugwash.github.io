@@ -128,8 +128,10 @@
     setTimeout(() => box.append(...parts));
   });
 
-  // Some groups have an email address. For the others, the message opens in the contact form of ISYP: 473 is the number of this page on isyp.org
-  const form = text => 'https://isyp.org/get-involved/?g473-message=' + encodeURIComponent(text) + '#contact-form-473', post = 'a:is([href^="mailto:"], [href*="?g473-message="])';
+  // Some groups have an email address. For the others, the message opens in the contact form of ISYP: 473 is the number of this page on isyp.org.
+  // On a wide screen, the menu of ISYP covers the first field of the form. There, the link leads to a place above the form
+  const spot = matchMedia('(min-width: 782px)').matches ? '#content' : '#contact-form-473', form = text => 'https://isyp.org/get-involved/?g473-message=' + encodeURIComponent(text) + spot, post = 'a:is([href^="mailto:"], [href*="?g473-message="])';
+  all('a[href$="#contact-form-473"]').forEach(a => { a.hash = spot; });
   // on the page of the groups: the message already says which topic interests the visitor
   const say = { nuclear: 'nuclear weapons', ai: 'AI', biology: 'biology', chemistry: 'chemistry', cyber: 'cyber security', quantum: 'quantum technology', space: 'space', climate: 'climate change' }[wish];
   const country = $('#country'), mails = all(post).map(a => [a, a.getAttribute('href')]), chosen = $('#chosen');
