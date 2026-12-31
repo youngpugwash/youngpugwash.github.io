@@ -37,6 +37,7 @@ html:has(.nights):focus-within { scroll-behavior: auto; }
 .short { font: 500 clamp(1.9rem, 1.4rem + 2vw, 3.1rem)/1.1 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
 .pane div { max-width: 38rem; } .pane div p { margin-top: .9rem; } .pane .src { color: #0B1230; }
 .pane div .talk { margin-top: 1.2rem; font: 500 1.4rem/1.28 var(--serif); letter-spacing: -.012em; text-wrap: balance; } .pane .talk b { font-size: 1rem; }
+.pane .go { padding: .7rem 1.2rem .75rem; background: #0B1230; color: #FFF; } .pane .go:hover { background: var(--flag); } .pane .on + .src { margin-top: 1.3rem; }
 
 /* the drawing */
 .pic path, .pic rect, .pic circle, .pic ellipse { transition: fill .7s, opacity .9s; }
@@ -107,7 +108,7 @@ html:has(.nights):focus-within { scroll-behavior: auto; }
   .pane div p:first-child { margin-top: 0; }
 }
 @media print {
-  .hours, .decisions, .two, .turn, .pic, .tale summary { display: none !important; }
+  .hours, .decisions, .two, .turn, .pic, .tale summary, .pane .on { display: none !important; }
   .tale { break-inside: avoid; padding-top: .7cm; } .air, .ground { min-height: 0; padding: 0; background: none !important; color: #0B1230 !important; }
   .tale h2 time { display: inline; font-size: 24pt; } .tale h2 span { display: inline; margin-left: .2cm; font-size: 15pt; } .when { margin-top: 0; }
   .known, .when, .pane div p { max-width: none; font-size: 10.5pt; line-height: 1.4; } .known { margin-top: .15cm; }

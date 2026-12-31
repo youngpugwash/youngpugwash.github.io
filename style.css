@@ -302,6 +302,8 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 .directory { display: grid; gap: 0 3rem; margin-top: clamp(2rem, 4vw, 3.4rem); }
 .directory li { padding: 1.4rem 0 1.7rem; border-top: 1px solid var(--rule); scroll-margin-top: 4.5rem; } .directory h3 { font-size: 1.6rem; } .directory h3 a { text-decoration: none; } .directory p { margin-top: .5rem; }
 .directory li:target { border-top: 6px solid var(--lamp); padding-top: calc(1.4rem - 5px); }
+/* A visitor who chose this country sees the email as a button */
+.directory li:target .links { align-items: center; } .directory li:target:not(.first) a[href^="mailto:"] { padding: .7rem 1.2rem .75rem; background: var(--flag); color: #FFF; text-decoration: none; } .directory li:target:not(.first) a[href^="mailto:"]:hover { background: #18317D; }
 @media (min-width: 44rem) { .directory { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (min-width: 68rem) { .directory { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 
@@ -360,7 +362,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 .small { display: grid; gap: .8rem 3rem; margin-top: 2.6rem; padding-top: 1.3rem; border-top: 1px solid var(--line); color: var(--mist); font-size: 1rem; line-height: 1.5; } @media (min-width: 62rem) { .small { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); } }
 
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-@media (forced-colors: active) { .sign, .world a, .house { forced-color-adjust: none; } .tile, .mid, .panel, .two > *, .chips label, .go { border: 1px solid; } .chips :checked + label { outline: 3px solid Highlight; } }
+@media (forced-colors: active) { .sign, .world a, .house { forced-color-adjust: none; } .tile, .mid, .panel, .two > *, .chips label, .go, .join { border: 1px solid; } .chips :checked + label { outline: 3px solid Highlight; } }
 
 /* The talks in Pisa */
 .split.half { gap: 3rem 5rem; } @media (min-width: 62rem) { .split.half { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -401,7 +403,7 @@ body:has(#cyber:checked) .entry:not(.cyber, .ours), body:has(#quantum:checked) .
 @media (min-width: 46rem) { .facts div { grid-template-columns: 13rem minmax(0, 1fr); } }
 
 
-.care { max-width: 46rem; margin-top: 1.6rem; padding-inline-start: 1.1rem; border-inline-start: 3px solid #5470CB; font-size: 1.0625rem; line-height: 1.5; } .night .care { color: #E3E9FA; }
+.care { scroll-margin-top: 4.5rem; max-width: 46rem; margin-top: 1.6rem; padding-inline-start: 1.1rem; border-inline-start: 3px solid #5470CB; font-size: 1.0625rem; line-height: 1.5; } .night .care { color: #E3E9FA; }
 :lang(ur) .care { line-height: 2; }
 
 /* Topics */

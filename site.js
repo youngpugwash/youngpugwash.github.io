@@ -204,6 +204,17 @@
       'Korea, Congo, Czech Republic, Ivory Coast, Burma, Turkey, Türkiye, Emirates, UAE, Palestine, Vatican, Bosnia, South America, Latin America, Central America'.split(',').forEach(n => add(n, null, 3));
       of.forEach(([n, p]) => add(n, p, 3));
     };
+    // On a phone, the keyboard covers the lower part of the screen. Then the answer moves above it
+    const lift = () => {
+      const v = window.visualViewport; if (!v || document.activeElement !== country || v.height > innerHeight - 120) return;
+      const by = Math.min(tell.getBoundingClientRect().bottom + 16 - v.offsetTop - v.height, country.getBoundingClientRect().top - v.offsetTop - 12);
+      if (by > 0) scrollBy({ top: by, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    };
+    // Enter follows the only link. An email or a choice between two countries only gets the focus
+    country.addEventListener('keydown', e => {
+      const a = tell.querySelectorAll('a'); if (e.key !== 'Enter' || !a.length) return;
+      e.preventDefault(); country.blur(); if (a.length === 1 && !/^mailto:/.test(a[0].getAttribute('href'))) a[0].click(); else a[0].focus();
+    });
     const at = p => p && p.hash.slice(1), both = (a, b) => a.filter(x => b.includes(x));
     // The groups that the letters at the end can mean, and null if they are also the code of a country without a group: ID is Idaho and Indonesia
     const ending = text => { const m = text.match(/,\s*([a-z]{2,3})\.?\s*$/i) || text.match(/\S\s+([A-Z]{2,3})\.?\s*$/); return m ? m[1].toUpperCase() : ''; };
@@ -231,7 +242,7 @@
       letters(); clearTimeout(later); if (box) box.remove();
       const typed = words(country.value), long = typed.trim().length, found = long < 2 ? [] : look(typed, country.value), groups = (found || []).filter(Boolean);
       const link = (text, href) => { const a = make('a', text); a.href = href; return a; };
-      const show = (...parts) => { if (tell.textContent !== parts.map(p => p.textContent || p).join('')) tell.replaceChildren(...parts); };
+      const show = (...parts) => { if (tell.textContent !== parts.map(p => p.textContent || p).join('')) { tell.replaceChildren(...parts); lift(); } };
       all('.world a').forEach(x => x.classList.toggle('here-is', groups.some(g => g.hash === x.hash)));
       if (groups.length === 1 && found.includes(null)) show(make('strong', 'Is this in ' + (at(groups[0]) === 'usa' ? 'the ' : '') + groups[0].textContent + '? '), link('Go to ' + groups[0].textContent, groups[0].getAttribute('href')), ' If not, we know of no group there yet. ', link('What you can do', '#missing'));   // “Tunis, TN”: Tennessee or Tunisia
       else if (groups.length === 1) {

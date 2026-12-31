@@ -34,6 +34,8 @@ For a new group, also copy one `<a ...></a>` after the comment "MAP". The two nu
 
 An event disappears after the date in `data-until`.
 
+For talks and posters, there is a short address that leads to the page of the groups: `youngpugwash.org/join`.
+
 ## Credits
 
 Website: [Joel Naoki Christoph](https://www.linkedin.com/in/joelchristoph). Typefaces: Literata, Sofia Sans and Noto (SIL Open Font License). Towns on the map: GeoNames (CC BY 4.0). Stars: Hipparcos catalogue.
