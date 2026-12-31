@@ -4,6 +4,10 @@ https://youngpugwash.org
 
 Plain HTML and CSS, hosted with GitHub Pages. There is no build step.
 
+## The line at the top
+
+Every page starts with "Draft for feedback. This website isn’t official yet.", each in its own language. Please keep this line in all later versions until Joel Naoki Christoph says that it can go. A new page needs it too.
+
 ## Edit a page
 
 Open the file on GitHub, click the pencil, change the text and click "Commit changes". The website is updated after two minutes. Older versions are under "History".
