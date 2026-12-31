@@ -106,7 +106,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 .tongue ul { position: absolute; inset-inline-end: 0; top: calc(100% + .4rem); display: grid; grid-template-columns: repeat(2, minmax(min(8.6rem, 43vw), 1fr)); gap: 1px; padding: 1px; background: #3A55A8; box-shadow: 0 1.5rem 4rem #000B; }
 .tongue li a { display: flex; align-items: center; min-height: 2.9rem; padding: .3rem .95rem; background: var(--deep); color: #FFF; font-weight: 600; text-decoration: none; }
 .tongue li a:hover, .tongue li a:focus-visible { background: var(--flag); } .tongue [aria-current] { background: var(--flag); }
-.tongue .short { display: none; }
+.tongue .short { display: none; font: inherit; letter-spacing: inherit; }
 /* the open list lies above the sea and above the next section, so that every language can be reached */
 .sky:has(.tongue[open]) { z-index: 9; } .top:has(.tongue[open]) { overflow-y: visible; }
 @media (max-width: 58rem) { .tongue .short { display: inline; } .tongue .full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
@@ -446,7 +446,7 @@ body:has(#cyber:checked) .entry:not(.cyber, .ours), body:has(#quantum:checked) .
   .night, .paper, .foot, .head, .head .sky { background: none; color: #0B1230; } .night .lead, .head .lead { color: #0B1230; }
   .bar nav, .tongue, .skip, .foot .cols ul, .find, .head .acts { display: none; } .draft { padding: 0 0 .35cm; font-size: 10pt; } .head .sky { padding-bottom: 1rem; }
   .brand, .brand small { color: #0B1230; }
-  .top, .card { --mist: #BAC7E8; color: #FFF; } .top .brand, .top .lead { color: #FFF; }
+  .top, .card { --mist: #BAC7E8; color: #FFF; } .top .brand, .top .lead { color: #FFF; } .top { background: none; } .top .brand small { color: var(--mist); } .night .care { color: #0B1230; }
   .top, .tile, .family li, .card, .finale, .chips, .go, .hours a, .sign, .figure, .houses svg, .sides > div + div::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .topics .head, .topics .after, .topics .foot { display: none; }
   .topics .topic { break-after: page; padding: 0; } .topics .topic:nth-last-child(2) { break-after: auto; }
