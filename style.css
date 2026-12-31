@@ -176,7 +176,10 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 
 
 .head .sky { padding-bottom: clamp(3rem, 6vw, 5rem); }
+/* No star stands between the words of a page head, where it can look like a comma */
+.head .sky::before { -webkit-mask: linear-gradient(90deg, #0000 calc(var(--side) + 38rem), #000 calc(var(--side) + 54rem)); mask: linear-gradient(90deg, #0000 calc(var(--side) + 38rem), #000 calc(var(--side) + 54rem)); }
 @media (max-width: 61.99rem) {
+  .head .sky::before { -webkit-mask: linear-gradient(#000 4.5rem, #0000 11rem); mask: linear-gradient(#000 4.5rem, #0000 11rem); }
   .head .sky { padding-bottom: 4.6rem; background: radial-gradient(34rem 4.4rem at 70% 100%, #F6CF93B3, #E9BE8A52 45%, #0000 92%), linear-gradient(to top, #405A98, #2A4180 2.4rem, #16275C 6.5rem, #0B1434 13rem, #070C22); }
 }
 .head .in { padding: clamp(2.2rem, 5vw, 4.5rem) var(--side) 0; }
