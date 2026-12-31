@@ -1,5 +1,5 @@
 
-.intro .hours { margin-top: 2.6rem; }
+.intro .hours { margin-top: 2.6rem; } .clock { max-width: 44rem; margin-top: 1rem; color: #E3E9FA; }
 /* The hours */
 .hours { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; padding: 1px; background: #5470CB; }
 .hours a { display: block; height: 100%; padding: .8rem .9rem .95rem; background: var(--flag); color: #FFF; text-decoration: none; transition: background-color .3s, color .3s; }
@@ -108,7 +108,7 @@ html:has(.nights):focus-within { scroll-behavior: auto; }
   .pane div p:first-child { margin-top: 0; }
 }
 @media print {
-  .hours, .decisions, .two, .turn, .pic, .tale summary, .pane .on { display: none !important; }
+  .hours, .clock, .decisions, .two, .turn, .pic, .tale summary, .pane .on { display: none !important; }
   .tale { break-inside: avoid; padding-top: .7cm; } .air, .ground { min-height: 0; padding: 0; background: none !important; color: #0B1230 !important; }
   .tale h2 time { display: inline; font-size: 24pt; } .tale h2 span { display: inline; margin-left: .2cm; font-size: 15pt; } .when { margin-top: 0; }
   .known, .when, .pane div p { max-width: none; font-size: 10.5pt; line-height: 1.4; } .known { margin-top: .15cm; }
