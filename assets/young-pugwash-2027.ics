@@ -19,12 +19,14 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:glasgow-2027@youngpugwash
-DTSTAMP:20261226T200000Z
+DTSTAMP:20270101T193000Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270324
 DTEND;VALUE=DATE:20270326
 SUMMARY:SYP UK’s 10th annual conference
 LOCATION:Glasgow and online
-DESCRIPTION:University of Glasgow\, Advanced Research Centre
+DESCRIPTION:University of Glasgow\, Advanced Research Centre. Theme: Scot
+ land and the UK’s contribution to international peace and security
 URL:https://youngpugwash.org/events.html#glasgow
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -62,6 +64,18 @@ LOCATION:Everywhere
 DESCRIPTION:An idea for every group. On 7 July 1957\, 22 scientists met in
   the village of Pugwash. Meet on the same day and discuss a case.
 URL:https://youngpugwash.org/events.html#seventy
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:halifax-2027@youngpugwash
+DTSTAMP:20270101T193000Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270813
+SUMMARY:64th Pugwash Conference
+LOCATION:Halifax\, Canada
+DESCRIPTION:Organised by the Pugwash Conferences on Science and World Aff
+ airs
+URL:https://youngpugwash.org/events.html#halifax
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
