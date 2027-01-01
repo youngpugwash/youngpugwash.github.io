@@ -4,15 +4,9 @@ https://youngpugwash.org
 
 Plain HTML and CSS, hosted with GitHub Pages. There is no build step.
 
-## The line at the top
+## Search engines
 
-Every page starts with "Draft for feedback. This website isn’t official yet.", each in its own language. Please keep this line in all later versions until Joel Naoki Christoph says that it can go. A new page needs it too.
-
-Until then, every page also asks search engines not to list it: `<meta name="robots" content="noindex">`. When the line goes, delete this tag on every page except `404.html`, `join.html` and `contact.html`. Then add `Sitemap: https://youngpugwash.org/sitemap.xml` to `robots.txt` again.
-
-The preview of a shared link (`og:description`) also starts with the line, because a preview does not show the top of the page.
-
-The two PDF files in `assets` also start with the line. Their last versions without it are in commit `0b8757b`.
+Every page asks search engines not to list it for now: `<meta name="robots" content="noindex">`. To open the website to them, delete this tag on every page except `404.html`, `join.html` and `contact.html`. Then add `Sitemap: https://youngpugwash.org/sitemap.xml` to `robots.txt` again.
 
 ## Edit a page
 

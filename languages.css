@@ -52,10 +52,10 @@
 :lang(ur) .top { --big: clamp(1.65rem, .9rem + 4.1vw, 4.3rem); --lh: 1.9; --rest: 30rem; --small: 1.55rem; }
 @media (max-width: 61.99rem) { :lang(ur) .sea .lead { font-size: 1.0625rem; line-height: 1.95; } } :lang(ur) :is(h2, blockquote) { font-size: clamp(1.7rem, 1.2rem + 2vw, 3rem); line-height: 1.95; } :lang(ur) :is(h3, h4, summary, .q, .tile b) { line-height: 2; } :lang(ur) body { line-height: 2.15; } :lang(ur) :is(.lead, .panel .q) { line-height: 2.1; } :lang(ur) .tile span span { line-height: 1.9; } :lang(ur) .rows summary { padding-block: .3rem .5rem; } :lang(ur) .go { padding-block: .55rem .75rem; line-height: 1.9; }
 /* Many phones show Urdu in the Nastaliq script: its letters hang far below the line, so small lines need more space too */
-:lang(ur) .draft { line-height: 1.95; } .brand small:lang(ur) { margin-top: .3rem; line-height: 1.9; } :lang(ur) .roots a { line-height: 1.9; } :lang(ur) .roots b { margin-bottom: .65rem; } :lang(ur) .years b { margin-bottom: .8rem; }
+.brand small:lang(ur) { margin-top: .3rem; line-height: 1.9; } :lang(ur) .roots a { line-height: 1.9; } :lang(ur) .roots b { margin-bottom: .65rem; } :lang(ur) .years b { margin-bottom: .8rem; }
 :lang(ur) :is(.day, .day time) { line-height: 1.9; } @media (min-width: 62rem) { :lang(ur).js .pick .rows details p:first-child { line-height: 1.95; } } :lang(ur) .houses b small { display: inline-block; line-height: 2; }
 :lang(ur) :is(.houses p, .houses .src, .want .other, .foot .small p) { line-height: 2; }
-@media (max-width: 61.99rem) { :lang(ur) .draft { padding-block: .35rem .2rem; line-height: 1.85; } :lang(ur) .bar { padding-top: .4rem; } :lang(ur) .sea { padding-top: 2.1rem; } }
+@media (max-width: 61.99rem) { :lang(ur) .bar { padding-top: .4rem; } :lang(ur) .sea { padding-top: 2.1rem; } }
 .short bdi { unicode-bidi: isolate; }
 [dir="rtl"] .sky { --sun: 25%; }
 [dir="rtl"] .sky::before { background-image: url("assets/sky-1957-north.svg"); background-position-x: var(--stars, calc(50% - 7.75rem)); -webkit-mask: linear-gradient(-100deg, #0004 38%, #000 66%); mask: linear-gradient(-100deg, #0004 38%, #000 66%); }

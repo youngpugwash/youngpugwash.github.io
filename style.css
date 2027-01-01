@@ -77,8 +77,6 @@ section { position: relative; padding: var(--gap) var(--side); }
 /* The sign */
 .sign { flex: none; width: 1em; height: 1em; } .sign .f { fill: var(--flag); } .sign .w { fill: #FFF; }
 
-/* The line at the top of every page. Please keep it, see README.md */
-.draft { position: relative; z-index: 7; margin: 0; padding: .55rem var(--side) .65rem; background: #FFF; color: #0B1230; font: 700 clamp(.9375rem, 4vw, 1.125rem)/1.35 var(--sans); } .draft span { display: inline-block; }
 body:has(> .alone) { display: flex; flex-direction: column; min-height: 100svh; } .alone + main { display: grid; flex: 1; } .alone + main .finale { min-height: 0; }
 
 /* The top of every page */
@@ -134,8 +132,8 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 .top { --here: clamp(15rem, 30vw, 31rem); display: flex; flex-direction: column; min-height: 100svh; overflow: clip; }
 .top .sky { display: flex; flex: 1; flex-direction: column; }
 
-.top { --big: clamp(2.3rem, 1.05rem + 6.1vw, 6.4rem); --lh: 1.03; --lines: 3; --rest: 24.8rem; --note: 2.7rem; --small: 2.2rem; }
-.top h1 { margin: auto 0 0; padding: 1.2rem var(--side) clamp(4.4rem, 26svh - 6.4rem, 11rem); font-size: max(var(--small), min(var(--big), (100svh - var(--rest) - var(--note)) / (var(--lines) * var(--lh)))); line-height: var(--lh); text-shadow: 0 0 2.5rem #0A1230; }
+.top { --big: clamp(2.3rem, 1.05rem + 6.1vw, 6.4rem); --lh: 1.03; --lines: 3; --rest: 24.8rem; --small: 2.2rem; }
+.top h1 { margin: auto 0 0; padding: 1.2rem var(--side) clamp(4.4rem, 26svh - 6.4rem, 11rem); font-size: max(var(--small), min(var(--big), (100svh - var(--rest)) / (var(--lines) * var(--lh)))); line-height: var(--lh); text-shadow: 0 0 2.5rem #0A1230; }
 .top h1 span { display: block; max-width: 11.6em; }
 .there, .here { position: absolute; z-index: 0; overflow: visible; pointer-events: none; }
 .there { inset-inline-start: 0; bottom: -1px; width: 57%; height: 14px; fill: #0A1130; }
@@ -158,13 +156,13 @@ nav [aria-current] { text-decoration: underline; text-decoration-color: var(--la
 @media (min-width: 62rem) and (max-width: 74.99rem) { .sea:has(.mother) .roots { width: calc(35vw - var(--side)); gap: 0 .9rem; } }
 @media (max-width: 61.99rem) {
   .top { --here: 13.5rem; --sun: 70%; --stars: 38%; }
-  .top { --lines: 4; --rest: 29rem; } .short .top { --note: 3.8rem; } .top h1 { padding-bottom: clamp(5.2rem, 40svh - 11rem, 7.4rem); } .far, .shine.a { left: 12vw; }
+  .top { --lines: 4; --rest: 29rem; } .top h1 { padding-bottom: clamp(5.2rem, 40svh - 11rem, 7.4rem); } .far, .shine.a { left: 12vw; }
   .shine { clip-path: inset(0 -6rem -2.1rem); } .sea { padding-top: 3rem; }
   .sea .lead { font-size: clamp(1.125rem, .8rem + 1.4vw, 1.35rem); line-height: 1.42; } .sea .acts { margin-top: 1.3rem; }
 }
 @media (max-width: 61.99rem) and (max-height: 45rem) { .top h1 { padding-top: .5rem; } .sea { padding-top: 2.5rem; } }
 @media (max-width: 61.99rem) and (max-height: 37rem) {
-  .draft { padding-block: .35rem .45rem; } .bar { padding-block: .55rem .1rem; }
+  .bar { padding-block: .55rem .1rem; }
   .top h1 { padding: .1rem var(--side) 3.1rem; } .sea .acts { margin-top: 1rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -447,7 +445,7 @@ body:has(#cyber:checked) .entry:not(.cyber, .ours), body:has(#quantum:checked) .
   :root { --paper: #FFF; --ink: #0B1230; --soft: #465178; --mist: #465178; --line: #0B12302E; --rule: #0B12302E; --side: 0rem; --gap: 1cm; }
   body { background: #FFF; font-size: 11pt; }
   .night, .paper, .foot, .head, .head .sky { background: none; color: #0B1230; } .night .lead, .head .lead { color: #0B1230; }
-  .bar nav, .tongue, .skip, .foot .cols ul, .find, .head .acts { display: none; } .draft { padding: 0 0 .35cm; font-size: 10pt; } .head .sky { padding-bottom: 1rem; }
+  .bar nav, .tongue, .skip, .foot .cols ul, .find, .head .acts { display: none; } .head .sky { padding-bottom: 1rem; }
   .brand, .brand small { color: #0B1230; }
   .top, .card { --mist: #BAC7E8; color: #FFF; } .top .brand, .top .lead { color: #FFF; } .top { background: none; } .top .brand small { color: var(--mist); } .night .care { color: #0B1230; }
   .top, .tile, .family li, .card, .finale, .chips, .go, .hours a, .sign, .figure, .houses svg, .sides > div + div::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
