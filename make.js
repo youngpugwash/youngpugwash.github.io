@@ -15,7 +15,7 @@
     }
   }
   // what the visitor wrote. The day, the time and the place have no example text, so nobody prints an example by mistake
-  const val = id => $('#' + id).value.trim(), LINK = /https?:\/\/[^\s<>"]+/i, SIGNUP = 'Online. You get the link when you sign up', NEED = { ask: 'question', day: 'day', time: 'time', where: 'place' }, missing = () => Object.keys(NEED).filter(id => !val(id));
+  const val = id => $('#' + id).value.trim(), LINK = /https?:\/\/[^\s<>"“”«»]+/i, SIGNUP = 'Online. You get the link when you sign up', NEED = { ask: 'question', day: 'day', time: 'time', where: 'place' }, missing = () => Object.keys(NEED).filter(id => !val(id));
   const when = () => [val('day') || 'Day', val('time') || 'time'].join(', ');
   async function poster(canvas, W) {
     const [sky, lodge] = await pics, H = Math.round(W * 1.41429), c = canvas.getContext('2d'), u = W / 1080, m = 84 * u, right = document.dir === 'rtl';
@@ -74,19 +74,34 @@
   if (cases.some(o => o.text === asked)) { $('#ask').value = asked; $('#from').value = asked; }
   if (wish.get('plan') === 'july' && JULY) { plan = true; $('#day').value = 'Wednesday, 7 July 2027'; }
   // a whole link moves from the field for the place to the field for the link, because a field on the poster has room for 90 letters only
-  const move = (text, e) => { const m = text.match(LINK); if (!m) return false; $('#link').value = m[0]; const rest = text.replace(m[0], '').trim(); e.value = e.id === 'link' ? m[0] : rest && rest.length <= 90 ? rest : 'Online'; if (!val('where')) $('#where').value = 'Online'; draw(); return true; };
+  // the full stop after a link and a bracket that was open before it belong to the sentence. A bracket inside the link stays
+  const whole = t => { const n = r => (t.match(r) || []).length, open = n(/[([{]/g); let shut = n(/[)\]}]/g), end = t.length; for (; end; end--) { const c = t[end - 1]; if (/[)\]}]/.test(c) && shut > open) shut--; else if (!/[.,;:!?'’*]/.test(c)) break; } return t.slice(0, end); };
+  // what stays in the field for the place: no empty brackets, no “see” or “at” in front of the link, no second link
+  const around = (text, at, link) => (text.slice(0, at).replace(/\b(?:at|on|via|see|here|link|under|through|using|by|with|and)[\s:]*$/i, '') + text.slice(at + link.length).replace(new RegExp(LINK, 'gi'), ''))
+    .replace(/([([{<“"«])\s*([)\]}>”"»])/g, ' ').replace(/^\s*\[([^\]]*)\]/, '$1').replace(/\s+([.,;:!?])/g, '$1').replace(/\s+/g, ' ').trim().replace(/^(?:[.,;:!?–—-]|and\b)+\s*/, '').replace(/[\s.,;:!?–—-]+$/, m => (/p\.?m$|a\.?m$/i.test(text.slice(0, text.lastIndexOf(m.trim()))) ? m.trim() : ''));
+  const move = (text, e) => {
+    const m = text.match(LINK); if (!m) return false;
+    const link = whole(m[0]), rest = e.id === 'link' ? '' : around(text, m.index, link); $('#link').value = link;
+    if (e.id !== 'link') e.value = rest && rest.length <= 90 ? rest : 'Online';
+    if (!val('where')) $('#where').value = 'Online';
+    // the page cannot know if the other words are a place, so it asks
+    if (rest && !/^online$/i.test(rest)) { const p = document.createElement('span'); p.className = 'note cut'; p.setAttribute('role', 'alert'); p.textContent = 'The link is in the next field now. Is “' + e.value + '” the place?'; e.after(p); }
+    if (e.id !== 'link' && text.match(new RegExp(LINK, 'gi')).length > 1) { const p = document.createElement('span'); p.className = 'note cut'; p.setAttribute('role', 'alert'); p.textContent = 'The text had more than one link. The next field has the first one.'; e.after(p); }
+    draw(); return true;
+  };
   // a field that is full cuts a longer text. The visitor has to know this
   all('#poster input[maxlength], #poster textarea').forEach(e => e.addEventListener('paste', ev => {
-    const text = (ev.clipboardData?.getData('text') || '').trim(), old = e.parentNode.querySelector('.cut'); old?.remove();
+    const text = (ev.clipboardData?.getData('text') || '').trim(), old = e.parentNode.querySelectorAll('.cut'); old.forEach(x => x.remove());
     if (['where', 'link'].includes(e.id) && move(text, e)) return ev.preventDefault();
     const more = e.value.length - (e.selectionEnd - e.selectionStart) + text.length - e.maxLength;
     if (more > 0) { const p = document.createElement('span'); p.className = 'note cut'; p.setAttribute('role', 'alert'); p.textContent = 'This field has room for ' + e.maxLength + ' letters. The last ' + more + ' are missing.'; e.after(p); }
   }));
-  $('#link').addEventListener('change', () => { if (val('link') && !val('where')) { $('#where').value = 'Online'; draw(); } });
+  $('#link').addEventListener('change', () => { const m = val('link').match(LINK); if (m && m[0] === val('link')) $('#link').value = whole(m[0]); if (val('link') && !val('where')) $('#where').value = 'Online'; draw(); });
+  $('#where').addEventListener('change', e => { e.target.parentNode.querySelectorAll('.cut').forEach(x => x.remove()); move(val('where'), e.target); });
   $('#signup').addEventListener('click', () => { $('#where').value = SIGNUP; $('#link').value = ''; draw(); });
   $('#anniv').addEventListener('click', () => { chosen = true; });
   $('#copy').addEventListener('click', async () => { if (!ready(true)) return; try { await navigator.clipboard.writeText($('#text').textContent); $('#copied').textContent = 'Copied.'; } catch { const r = document.createRange(); r.selectNodeContents($('#text')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('#copied').textContent = 'The text is selected. Press Ctrl and C, or Cmd and C on a Mac.'; } setTimeout(() => { $('#copied').textContent = ''; }, 6e3); });
-  all('#poster input, #poster textarea').forEach(e => e.addEventListener('input', ev => { if (ev.inputType !== 'insertFromPaste') e.parentNode.querySelector('.cut')?.remove(); draw(); })); $('#name').addEventListener('input', logos);
+  all('#poster input, #poster textarea').forEach(e => e.addEventListener('input', ev => { if (ev.inputType !== 'insertFromPaste') e.parentNode.querySelectorAll('.cut').forEach(x => x.remove()); draw(); })); $('#name').addEventListener('input', logos);
   $('#from').addEventListener('change', e => { if (e.target.value) { $('#ask').value = e.target.value; draw(); } });
   $('#later').addEventListener('click', () => { $('#where').value = 'Venue to follow'; draw(); $('#where').focus(); });
   $('#mail').addEventListener('click', e => { if (!ready(true)) e.preventDefault(); });
