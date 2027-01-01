@@ -15,7 +15,7 @@
     }
   }
   // what the visitor wrote. The day, the time and the place have no example text, so nobody prints an example by mistake
-  const val = id => $('#' + id).value.trim(), NEED = { ask: 'question', day: 'day', time: 'time', where: 'place' }, missing = () => Object.keys(NEED).filter(id => !val(id));
+  const val = id => $('#' + id).value.trim(), LINK = /https?:\/\/[^\s<>"]+/i, SIGNUP = 'Online. You get the link when you sign up', NEED = { ask: 'question', day: 'day', time: 'time', where: 'place' }, missing = () => Object.keys(NEED).filter(id => !val(id));
   const when = () => [val('day') || 'Day', val('time') || 'time'].join(', ');
   async function poster(canvas, W) {
     const [sky, lodge] = await pics, H = Math.round(W * 1.41429), c = canvas.getContext('2d'), u = W / 1080, m = 84 * u, right = document.dir === 'rtl';
@@ -52,27 +52,44 @@
   function save(canvas, name) { canvas.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase() + '.png'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 9e3); }, 'image/png'); }
   // the invitation has the same words as the poster and a link to the case. It opens in the email program of the visitor
   const SITE = 'https://youngpugwash.org/', cases = [...$('#from').options].filter(o => o.dataset.page), JULY = new Date() < new Date('2027-07-08T00:00:00');
-  let july = false;
+  let plan = false, chosen = false; // the link in the calendar asks for 7 July. Another day gets the normal invitation, unless the visitor wants the anniversary
+  const anniversary = () => { const day = val('day'), seventh = /\b7(?:th)?\.?(?: of)? ?july\b|\bjuly 7\b/i.test(day); if (!chosen) $('#anniv').checked = plan && seventh; $('#seventy').hidden = !JULY || !(plan || /\bjul/i.test(day)); if ($('#seventy').hidden) $('#anniv').checked = false; return $('#anniv').checked; };
   const letter = () => {
-    const ask = val('ask'), one = cases.find(o => o.text === ask), any = ask === $('#ask').defaultValue, group = val('group');
+    const july = anniversary(), link = val('link'), ask = val('ask'), one = cases.find(o => o.text === ask), any = ask === $('#ask').defaultValue, group = val('group');
     const text = ['Hello,', (july ? 'On 7 July 1957, 22 scientists met in the village of Pugwash in Canada to talk about nuclear war. 70 years later, ' : '') + 'I would like to ' + (one ? 'discuss one true case with a few people. It takes 30 minutes.' : any ? 'discuss a few true cases with you and others.' : 'invite you to a discussion.'),
-      'The question: ' + ask + '\r\nWhen: ' + when() + '\r\nWhere: ' + val('where') + (group ? '\r\nGroup: ' + group : ''), val('note'),
+      'The question: ' + ask + '\r\nWhen: ' + when() + '\r\nWhere: ' + val('where') + (link ? '\r\nLink: ' + link : '') + (group ? '\r\nGroup: ' + group : ''), val('note'),
       one ? 'The case: ' + SITE + one.dataset.page + '\r\nThis page asks for your decision first. Then it shows what happened.' : 'More: ' + SITE + (any ? 'nights.html' : ''),
-      july ? 'About 7 July: ' + SITE + 'events.html#seventy' : '', 'Would you like to come?'].filter(Boolean);
+      july ? 'About 7 July: ' + SITE + 'events.html#seventy' : '', val('where') === SIGNUP && !link ? 'Would you like to come? Please reply. Then I will send you the link.' : 'Would you like to come?'].filter(Boolean);
+    $('#text').textContent = text.join('\n\n').replace(/\r/g, '');
     $('#mail').href = 'mailto:?subject=' + encodeURIComponent(ask) + '&body=' + encodeURIComponent(text.join('\r\n\r\n'));
   };
-  const left = () => { const m = missing().map(id => NEED[id]); $('#left').textContent = m.length ? 'Still missing: ' + m.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' : ''; if (!m.length) $('#left').classList.remove('now'); };
+  // a link that does not work is worse than no link
+  const broken = () => val('link') && val('link').replace(LINK, '') !== '' ? 'The link should begin with https:// and have no spaces.' : '';
+  const left = () => { const m = missing().map(id => NEED[id]); $('#left').textContent = [broken(), m.length ? 'Still missing: ' + m.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' : ''].filter(Boolean).join(' '); if (!$('#left').textContent) $('#left').classList.remove('now'); };
   // an unfinished poster cannot be saved or sent. The page goes to the first empty field
-  const ready = () => { const m = missing(); if (!m.length) return true; $('#left').classList.add('now'); $('#' + m[0]).focus(); return false; };
+  const ready = mail => { const m = missing(); if (mail && !m.length && broken()) m.push('link'); if (!m.length) return true; $('#left').classList.add('now'); $('#' + m[0]).focus(); return false; };
   const draw = () => { poster($('#post'), 1080); letter(); left(); };
   // a link can bring the question of a case and the day of the anniversary: make.html?plan=july or make.html?ask=Do%20you%20fly%3F
   const wish = new URLSearchParams(location.search), asked = wish.get('plan') === 'july' ? 'Do you report an attack?' : wish.get('ask');
   if (cases.some(o => o.text === asked)) { $('#ask').value = asked; $('#from').value = asked; }
-  if (wish.get('plan') === 'july' && JULY) { july = true; $('#day').value = 'Wednesday, 7 July 2027'; }
-  all('#poster input, #poster textarea').forEach(e => e.addEventListener('input', draw)); $('#name').addEventListener('input', logos);
+  if (wish.get('plan') === 'july' && JULY) { plan = true; $('#day').value = 'Wednesday, 7 July 2027'; }
+  // a whole link moves from the field for the place to the field for the link, because a field on the poster has room for 90 letters only
+  const move = (text, e) => { const m = text.match(LINK); if (!m) return false; $('#link').value = m[0]; const rest = text.replace(m[0], '').trim(); e.value = e.id === 'link' ? m[0] : rest && rest.length <= 90 ? rest : 'Online'; if (!val('where')) $('#where').value = 'Online'; draw(); return true; };
+  // a field that is full cuts a longer text. The visitor has to know this
+  all('#poster input[maxlength], #poster textarea').forEach(e => e.addEventListener('paste', ev => {
+    const text = (ev.clipboardData?.getData('text') || '').trim(), old = e.parentNode.querySelector('.cut'); old?.remove();
+    if (['where', 'link'].includes(e.id) && move(text, e)) return ev.preventDefault();
+    const more = e.value.length - (e.selectionEnd - e.selectionStart) + text.length - e.maxLength;
+    if (more > 0) { const p = document.createElement('span'); p.className = 'note cut'; p.setAttribute('role', 'alert'); p.textContent = 'This field has room for ' + e.maxLength + ' letters. The last ' + more + ' are missing.'; e.after(p); }
+  }));
+  $('#link').addEventListener('change', () => { if (val('link') && !val('where')) { $('#where').value = 'Online'; draw(); } });
+  $('#signup').addEventListener('click', () => { $('#where').value = SIGNUP; $('#link').value = ''; draw(); });
+  $('#anniv').addEventListener('click', () => { chosen = true; });
+  $('#copy').addEventListener('click', async () => { if (!ready(true)) return; try { await navigator.clipboard.writeText($('#text').textContent); $('#copied').textContent = 'Copied.'; } catch { const r = document.createRange(); r.selectNodeContents($('#text')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('#copied').textContent = 'The text is selected. Press Ctrl and C, or Cmd and C on a Mac.'; } setTimeout(() => { $('#copied').textContent = ''; }, 6e3); });
+  all('#poster input, #poster textarea').forEach(e => e.addEventListener('input', ev => { if (ev.inputType !== 'insertFromPaste') e.parentNode.querySelector('.cut')?.remove(); draw(); })); $('#name').addEventListener('input', logos);
   $('#from').addEventListener('change', e => { if (e.target.value) { $('#ask').value = e.target.value; draw(); } });
   $('#later').addEventListener('click', () => { $('#where').value = 'Venue to follow'; draw(); $('#where').focus(); });
-  $('#mail').addEventListener('click', e => { if (!ready()) e.preventDefault(); });
+  $('#mail').addEventListener('click', e => { if (!ready(true)) e.preventDefault(); });
   $('#save-post').addEventListener('click', () => ready() && save($('#post'), 'poster ' + $('#ask').value.slice(0, 40)));
   $('#save-a4').addEventListener('click', async () => { if (!ready()) return; const big = document.createElement('canvas'); await poster(big, 2480); save(big, 'poster a4 ' + $('#ask').value.slice(0, 40)); });
   all('.logos li').forEach(li => li.querySelector('button').addEventListener('click', () => save(li.querySelector('canvas'), 'young pugwash ' + ($('#name').value.trim() || 'your country') + ' ' + li.querySelector('canvas').dataset.look)));

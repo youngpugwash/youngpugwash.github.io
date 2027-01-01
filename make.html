@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://youngpugwash.org/make.html">
   <meta property="og:site_name" content="Young Pugwash">
   <meta property="og:title" content="Make a logo or a poster">
-  <meta property="og:description" content="Type the name of your group and save a logo. Or make a poster for your next event. It works in your browser and stores nothing.">
+  <meta property="og:description" content="Draft for feedback. This website isn’t official yet. Type the name of your group and save a logo. Or make a poster for your next event. It works in your browser and stores nothing.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://youngpugwash.org/make.html">
   <meta property="og:image" content="https://youngpugwash.org/assets/share.png">
@@ -23,7 +23,7 @@
   <link rel="preload" href="assets/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/sofia-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.className = 'js'</script>
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=21">
 </head>
 <body class="make">
   <a class="skip" href="#poster">Go to the tool</a>
@@ -100,12 +100,15 @@
             <option data-page="older.html#biology">Do you raise your hand for the rules?</option>
           </select></p>
           <p><label for="day">Day</label><input id="day" maxlength="40" placeholder="Weekday and date"></p>
+          <p class="tick" id="seventy" hidden><input type="checkbox" id="anniv"> <label for="anniv">Begin the email with the first meeting in 1957. On 7 July 2027, it is 70 years ago.</label></p>
           <p><label for="time">Time, with the time zone if you meet online</label><input id="time" maxlength="60" placeholder="For example: 19:00"></p>
-          <p><label for="where">Place or link</label><input id="where" maxlength="90" placeholder="Room, street and town"> <button type="button" class="fill" id="later">No place yet? Write “Venue to follow”</button></p>
+          <p><label for="where">Place</label><input id="where" maxlength="90" placeholder="Room, street and town, or: Online"> <button type="button" class="fill" id="later">No place yet? Write “Venue to follow”</button></p>
+          <p><label for="link">Link, if you meet online or if people can sign up</label><input id="link" type="url" inputmode="url" maxlength="2000" placeholder="https://" aria-describedby="link-note"> <span class="note" id="link-note">The email has the whole link, the poster does not show it. Is the meeting only for people who sign up?</span> <button type="button" class="fill" id="signup">Write “Online. You get the link when you sign up”</button></p>
           <p><label for="note">One more line</label><input id="note" maxlength="80" value="Open to everyone. No prior knowledge needed."></p>
           <p><label for="group">Name of your group</label><input id="group" maxlength="40" placeholder="For example: Toronto"></p>
           <p class="acts"><button class="go" type="button" id="save-post">Save for a phone</button> <button class="go second" type="button" id="save-a4">Save for paper (A4)</button> <a class="go second" id="mail" href="mailto:">Write the invitation</a></p>
           <p class="left" id="left" role="status"></p>
+          <details class="words"><summary>Read the text of the invitation</summary><p id="text"></p><p><button type="button" class="fill" id="copy">Copy the text</button> <span id="copied" role="status"></span></p></details>
         </form>
         <canvas id="post" width="1080" height="1527" role="img" aria-label="Your poster"></canvas>
       </div>
@@ -155,6 +158,6 @@
     </div>
   </footer>
   <script src="site.js?v=19" defer></script>
-  <script src="make.js?v=11" defer></script>
+  <script src="make.js?v=12" defer></script>
 </body>
 </html>
