@@ -102,6 +102,7 @@
           <p><label for="time">Time, with the time zone if you meet online</label><input id="time" maxlength="60" placeholder="For example: 19:00"></p>
           <p><label for="where">Place</label><input id="where" maxlength="90" placeholder="Room, street and town, or: Online"> <button type="button" class="fill" id="later">No place yet? Write “Venue to follow”</button></p>
           <p><label for="link">Link, if you meet online or if people can sign up</label><input id="link" type="url" inputmode="url" maxlength="2000" placeholder="https://" aria-describedby="link-note"> <span class="note" id="link-note">The email has the whole link, the poster does not show it. Is the meeting only for people who sign up?</span> <button type="button" class="fill" id="signup">Write “Online. You get the link when you sign up”</button></p>
+          <p><label for="code">Meeting ID, password or phone number, if your meeting has them</label><textarea id="code" rows="2" maxlength="600" aria-describedby="code-note"></textarea> <span class="note" id="code-note">They are in the email only. Everyone can read a poster, so it never shows them.</span></p>
           <p><label for="note">One more line</label><input id="note" maxlength="80" value="Open to everyone. No prior knowledge needed."></p>
           <p><label for="group">Name of your group</label><input id="group" maxlength="40" placeholder="For example: Toronto"></p>
           <p class="acts"><button class="go" type="button" id="save-post">Save for a phone</button> <button class="go second" type="button" id="save-a4">Save for paper (A4)</button> <a class="go second" id="mail" href="mailto:">Write the invitation</a></p>
@@ -156,6 +157,6 @@
     </div>
   </footer>
   <script src="site.js?v=19" defer></script>
-  <script src="make.js?v=13" defer></script>
+  <script src="make.js?v=14" defer></script>
 </body>
 </html>
