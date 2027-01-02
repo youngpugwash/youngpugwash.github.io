@@ -26,9 +26,10 @@
     'معر[\\u0651]?ف الاجتماع', 'رمز (?:المرور|الدخول|الوصول)', 'كلمة (?:المرور|السر)', 'شناسه[\\u0654]? (?:جلسه|نشست)', 'رمز (?:عبور|ورود)', 'گذرواژه', 'کد (?:عبور|دسترسی|ورود)', 'מזהה ה?פגישה', 'קוד (?:סיסמה|גישה)', 'मीटिंग (?:आईडी|id)', 'पासकोड', 'पासवर्ड', 'میٹنگ (?:آئی ڈی|id)', 'پاس ?کوڈ', 'پاس ?ورڈ'].join('|'),
     // these words can also belong to a place or a question. They count only with a colon or a number behind them
     PERHAPS = ['id', 'pin', 'clave', 'parola', '[şs]ifre', '[šs]ifra', 'has[łl]o', 'пароль', 'идентификатор', 'ідентифікатор', 'סיסמה'].join('|'), EAST = '(?:ミーティング|会議|会议|會議|회의) ?(?:ID|号|號)|パスコード|パスワード|暗証番号|암호|비밀번호|패스코드|密码|密碼|口令',
-    NEXT = '\\s*(?:[:：#=]\\s*\\S|\\s\\S*\\d)', ROOM = /https?:\/\/[^\s/]*(?:zoom\.(?:us|com)|teams\.(?:microsoft|live)\.com|meet\.google\.com|webex\.com|whereby\.com|jit\.si|gotomeet(?:ing)?\.com)\//i,
-    OPENS = { where: new RegExp('(?<!\\p{L})(?:' + SURE + ')(?!\\p{L})|(?<!\\p{L})(?:' + PERHAPS + '|phone|tel|dial|sip)(?!\\p{L})' + NEXT + '|' + EAST + '|\\+\\d[\\d\\s().-]{7,}\\d|(?<![\\d+.,/-])[1-9]\\d{2}[\\s-]\\d{3,4}[\\s-]\\d{3,4}(?!\\d)|(?<!\\d)\\d{9,13}(?!\\d)', 'iu'),
-      other: new RegExp('(?<!\\p{L})(?:' + SURE + '|' + PERHAPS + ')(?!\\p{L})' + NEXT + '|(?:' + EAST + ')' + NEXT, 'iu') };
+    // a meeting in Google Meet has a code such as abc-defg-hij. Whoever has it can open the meeting
+    MEET = '(?<![\\p{L}\\d-])[a-z]{3}-[a-z]{4}-[a-z]{3}(?![\\p{L}\\d-])', NEXT = '\\s*(?:[:：#=]\\s*\\S|\\s\\S*\\d)', ROOM = /https?:\/\/[^\s/]*(?:zoom\.(?:us|com)|teams\.(?:microsoft|live)\.com|meet\.google\.com|webex\.com|whereby\.com|jit\.si|gotomeet(?:ing)?\.com)\//i,
+    OPENS = { where: new RegExp('(?<!\\p{L})(?:' + SURE + ')(?!\\p{L})|(?<!\\p{L})(?:' + PERHAPS + '|phone|tel|dial|sip)(?!\\p{L})' + NEXT + '|' + EAST + '|' + MEET + '|\\+\\d[\\d\\s().-]{7,}\\d|(?<![\\d+.,/-])[1-9]\\d{2}[\\s-]\\d{3,4}[\\s-]\\d{3,4}(?!\\d)|(?<!\\d)\\d{9,13}(?!\\d)', 'iu'),
+      other: new RegExp('(?<!\\p{L})(?:' + SURE + '|' + PERHAPS + ')(?!\\p{L})' + NEXT + '|(?:' + EAST + ')' + NEXT + '|' + MEET, 'iu') };
   // a text in two parts: what the poster may show and what only the email has. The letters of a link do not count as a password
   const part = (text, id) => {
     const first = (text.match(LINK) || [''])[0], link = first && whole(first), code = [];
@@ -41,6 +42,11 @@
     let all = ''; for (const c of code.filter(Boolean)) if ((all + '\n' + c).length <= 600) all += (all ? '\n' : '') + c;
     return { link, code: all, rest };
   };
+  // A phone number or an email address can be right on a poster. But the visitor has to choose this, so at first they are in the invitation only
+  const MAIL = /[\p{L}\d._%+-]+@[\p{L}\d-]+(?:\.[\p{L}\d-]+)+/u, DIGITS = /(?<![\d.,:/-])(?:\+|00 ?)?\(?\d(?:[\s().\/-]{0,2}\d){6,14}(?![\d:])/g, ASKS = /(?<!\p{L})(?:tel|telephone|phone|call|mobile|cell|text|sms|whatsapp|signal|telegram|fax|handy|telefon|tél|móvil|número)(?!\p{L})/iu;
+  // dates, times, years and the postcodes of the United States have many digits, too
+  const phone = text => { const t = text.replace(/\d{1,4}([./-])\d{1,2}\1\d{1,4}|\d{1,2}[.:]\d{2}\s?[-–]\s?\d{1,2}[.:]\d{2}|\b\d{4}\s?[-–/]\s?\d{4}\b|\b\d{5}-\d{4}\b/g, x => '_'.repeat(x.length)); return (t.match(DIGITS) || []).find(x => /^(?:\+|0|\(0)/.test(x) || ASKS.test(t) || x.replace(/\D/g, '').length > 8) || ''; };
+  const contact = text => [(text.match(MAIL) || [''])[0], phone(text.replace(MAIL, ' '))].filter(Boolean);
   async function poster(canvas, W) {
     const [sky, lodge] = await pics, H = Math.round(W * 1.41429), c = canvas.getContext('2d'), u = W / 1080, m = 84 * u, right = document.dir === 'rtl';
     canvas.width = W; canvas.height = H;
@@ -79,19 +85,23 @@
   let plan = false, chosen = false; // the link in the calendar asks for 7 July. Another day gets the normal invitation, unless the visitor wants the anniversary
   const anniversary = () => { const day = val('day'), seventh = /\b7(?:th)?\.?(?: of)? ?july\b|\bjuly 7\b/i.test(day); if (!chosen) $('#anniv').checked = plan && seventh; $('#seventy').hidden = !JULY || !(plan || /\bjul/i.test(day)); if ($('#seventy').hidden) $('#anniv').checked = false; return $('#anniv').checked; };
   const letter = () => {
-    const july = anniversary(), link = val('link'), code = val('code'), ask = val('ask'), one = cases.find(o => o.text === ask), any = ask === $('#ask').defaultValue, group = val('group');
+    const july = anniversary(), link = val('link'), code = val('code'), call = val('call'), ask = val('ask'), one = cases.find(o => o.text === ask), any = ask === $('#ask').defaultValue, group = val('group');
     const text = ['Hello,', (july ? 'On 7 July 1957, 22 scientists met in the village of Pugwash in Canada to talk about nuclear war. 70 years later, ' : '') + 'I would like to ' + (one ? 'discuss one true case with a few people. It takes 30 minutes.' : any ? 'discuss a few true cases with you and others.' : 'invite you to a discussion.'),
-      'The question: ' + ask + '\r\nWhen: ' + when() + '\r\nWhere: ' + val('where') + (link ? '\r\nLink: ' + link : '') + (code ? '\r\n' + (/\p{L}/u.test(code) ? '' : 'Meeting ID: ') + code.replace(/\r?\n/g, '\r\n') : '') + (group ? '\r\nGroup: ' + group : ''), val('note'),
+      'The question: ' + ask + '\r\nWhen: ' + when() + '\r\nWhere: ' + val('where') + (link ? '\r\nLink: ' + link : '') + (code ? '\r\n' + (new RegExp('^' + MEET + '$', 'iu').test(code) ? 'Meeting code: ' : /\p{L}/u.test(code) ? '' : 'Meeting ID: ') + code.replace(/\r?\n/g, '\r\n') : '') + (group ? '\r\nGroup: ' + group : ''), val('note'),
       one ? 'The case: ' + SITE + one.dataset.page + '\r\nThis page asks for your decision first. Then it shows what happened.' : 'More: ' + SITE + (any ? 'nights.html' : ''),
+      call ? (/\p{L}{3}/u.test(call.replace(MAIL, '')) ? '' : 'Questions? ') + call : '',
       july ? 'About 7 July: ' + SITE + 'events.html#seventy' : '', val('where') === SIGNUP && !link && !code ? 'Would you like to come? Please reply. Then I will send you the link.' : 'Would you like to come?'].filter(Boolean);
     $('#text').textContent = text.join('\n\n').replace(/\r/g, '');
     $('#mail').href = 'mailto:?subject=' + encodeURIComponent(ask) + '&body=' + encodeURIComponent(text.join('\r\n\r\n'));
   };
   // a link that does not work is worse than no link
   const broken = () => val('link') && val('link').replace(LINK, '') !== '' ? 'The link should begin with https:// and have no spaces.' : '';
-  const left = () => { const m = missing().map(id => NEED[id]); $('#left').textContent = [broken(), m.length ? 'Still missing: ' + m.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' : ''].filter(Boolean).join(' '); if (!$('#left').textContent) $('#left').classList.remove('now'); };
+  const left = () => {
+    const m = missing().map(id => NEED[id]), text = m.length ? 'Still missing: ' + m.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' : '';
+    $('#left').textContent = text; $('#left-mail').textContent = [broken(), text && text + ' The fields are above, next to the poster.'].filter(Boolean).join(' '); all('.left').forEach(x => { if (!x.textContent) x.classList.remove('now'); });
+  };
   // an unfinished poster cannot be saved or sent. The page goes to the first empty field
-  const ready = mail => { ['where', 'ask', 'day', 'time', 'note', 'group'].forEach(id => clear($('#' + id))); const m = missing(); if (mail && !m.length && broken()) m.push('link'); if (!m.length) return true; $('#left').classList.add('now'); $('#' + m[0]).focus(); return false; };
+  const ready = mail => { ['where', 'link', 'code', 'ask', 'day', 'time', 'note', 'group'].forEach(id => settle($('#' + id))); const m = missing(); if (mail && !m.length && broken()) m.push('link'); if (!m.length) return true; $(mail ? '#left-mail' : '#left').classList.add('now'); $('#' + m[0]).focus(); return false; };
   let painting; const draw = () => { painting = poster($('#post'), 1080); letter(); left(); };
   // a link can bring the question of a case and the day of the anniversary: make.html?plan=july or make.html?ask=Do%20you%20fly%3F
   const wish = new URLSearchParams(location.search), asked = wish.get('plan') === 'july' ? 'Do you report an attack?' : wish.get('ask');
@@ -100,50 +110,99 @@
   // a whole link moves from the field for the place to the field for the link, because a field on the poster has room for 90 letters only
   // the full stop after a link and a bracket that was open before it belong to the sentence. A bracket inside the link stays
   const whole = t => { const n = r => (t.match(r) || []).length, open = n(/[([{]/g); let shut = n(/[)\]}]/g), end = t.length; for (; end; end--) { const c = t[end - 1]; if (/[)\]}]/.test(c) && shut > open) shut--; else if (!/[.,;:!?'’*]/.test(c)) break; } return t.slice(0, end); };
+  // an ID or a password never goes on the poster. A phone number or a code with letters can, if the visitor wants it
+  const KEYS = new RegExp('(?<!\\p{L})(?:' + SURE + '|' + PERHAPS + ')(?!\\p{L})|' + EAST, 'iu'), secret = t => KEYS.test(t) || ROOM.test(t);
   // what stays in the field for the place: no empty brackets, no “see” or “at” in front of the link, no second link. “Zoom Meeting” alone is no place
   const around = (text, at, link) => (text.slice(0, at).replace(/\b(?:at|on|via|see|here|link|under|through|using|by|with|and)[\s:]*$/i, '') + text.slice(at + link.length).replace(new RegExp(LINK, 'gi'), ''))
     .replace(/([([{<“"«])\s*([)\]}>”"»])/g, ' ').replace(/^\s*\[([^\]]*)\]/, '$1').replace(/\s+([.,;:!?])/g, '$1').replace(/\s+/g, ' ').trim().replace(/^(?:[.,;:!?–—-]|(?:and|or)\b)+\s*/i, '').replace(/[\s,;]+(?:and|or|with|by)$/i, '').replace(/[\s.,;:!?–—-]+$/, m => (/p\.?m$|a\.?m$/i.test(text.slice(0, text.lastIndexOf(m.trim()))) ? m.trim() : ''));
   const SERVICE = new Set('zoom microsoft ms teams google meet webex cisco jitsi skype whereby meeting meetings webinar conference call video join joining online now here click open the a our this to on via by with using at link invitation phone and or'.split(' ')), service = t => t.toLowerCase().split(/[^\p{L}]+/u).filter(Boolean).every(w => SERVICE.has(w));
-  const tip = (e, text) => { const p = document.createElement('span'); p.className = 'note cut'; p.setAttribute('role', 'alert'); p.textContent = text; e.after(p); };
+  const untip = e => e.parentNode.querySelectorAll('.cut').forEach(x => x.remove());
+  const tip = (e, text, label, back) => {
+    const p = document.createElement('span'); p.className = 'note cut'; p.setAttribute('role', 'alert'); p.textContent = text + (label ? ' ' : ''); e.after(p); if (!label) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'fill'; b.textContent = label; b.addEventListener('click', () => { p.remove(); back(); draw(); e.focus(); }); p.append(b);
+  };
+  // the visitor decides that everybody may read it. Then the page leaves this text alone
+  const chose = new Set(), PUBLIC = 'Show it on the poster, too';
+  // The link, the ID and the password of a meeting belong together. Another place or another link never keeps those of the old one, unless the visitor wants it
+  const seen = new WeakMap(); let place = '', mate = null; // the place before the last change, and the link that belongs to the ID and the password
+  const online = t => !t || /online|zoom|teams|meet|webex|jitsi|skype/i.test(t);
+  const drop = (e, text, only) => {
+    const old = { link: val('link'), code: val('code') }, was = mate; if (!(old.link && !only) && !old.code) return false;
+    if (!only) $('#link').value = ''; $('#code').value = ''; mate = null;
+    untip(e); tip(e, text, 'Put them back', () => { if (!only) $('#link').value = old.link; $('#code').value = old.code; mate = was; }); return true;
+  };
+  const OLD = 'The link and the details of the earlier meeting are no longer in the invitation.';
+  // does the ID of a meeting belong to this link? The links of Zoom have the ID in them
+  const other = (link, code) => { const a = (link.match(/\/j\/(\d{9,11})/) || [])[1], b = (code.replace(/[^\d\n]+(?=\d{2})/g, m => (/^[ -]$/.test(m) ? '' : '\n')).match(/^\d{9,11}$/m) || [])[0]; return Boolean(a && b && a !== b); };
   // the link and the details for joining go to their own fields. The page cannot know if the other words are a place, so it asks
   const move = (text, e) => {
+    if (chose.has(text)) return false;
     const { link, code, rest } = part(text, e.id); if (!link && !code) return false;
-    const at = link ? rest.indexOf(link) : rest.length, left = e.id === 'link' ? '' : around(rest, at < 0 ? rest.length : at, at < 0 ? '' : link), place = left && left.length <= 90 && !service(left) ? left : 'Online';
-    if (link) $('#link').value = link;
-    if (code) $('#code').value = code;
-    if (e.id !== 'link') e.value = place;
+    const at = link ? rest.indexOf(link) : rest.length, left = e.id === 'link' ? '' : around(rest, at < 0 ? rest.length : at, at < 0 ? '' : link), town = left && left.length <= 90 && !service(left) ? left : 'Online';
+    // a new invitation replaces the old one. A new link without a password does not get the old password
+    const before = { link: val('link'), code: val('code') }, old = link && before.link && link !== before.link || code && before.link && !link && other(before.link, code);
+    if (link) $('#link').value = link; else if (old) $('#link').value = '';
+    if (code) $('#code').value = code; else if (old) $('#code').value = '';
+    if (code) mate = val('link');
+    if (e.id !== 'link') e.value = town;
     if (!val('where')) $('#where').value = 'Online';
-    const asks = e.id !== 'link' && !/^online$/i.test(place) ? ' Is “' + place + '” the place?' : '';
-    if (code) tip(e, (link ? 'The link and the details for joining are in the two fields below' : 'The details for joining are in the field “Meeting ID, password or phone number”') + ', because a poster is public.' + asks);
-    else if (asks) tip(e, 'The link is in the next field now.' + asks);
-    if (e.id !== 'link' && link && text.match(new RegExp(LINK, 'gi')).length > 1 && !code) tip(e, 'The text had more than one link. The next field has the first one.');
+    place = val('where'); seen.set($('#where'), $('#where').value); seen.set($('#link'), $('#link').value); seen.set($('#code'), $('#code').value);
+    const asks = e.id !== 'link' && !/^online$/i.test(town) ? ' Is “' + town + '” the place?' : '', open = code && !link && !secret(code);
+    if (e.id === 'link') { if (code) tip(e, 'The details for joining are in the next field.'); }
+    else if (code) tip(e, 'A poster is public, so ' + (link ? 'the link and the details for joining are' : open ? 'this number or code is' : 'the details for joining are') + ' in the invitation only.' + asks, open && PUBLIC, () => { $('#code').value = before.code; chose.add(text); e.value = place = text; seen.set(e, text); });
+    else tip(e, 'A poster is public, so the link is in the invitation only.' + (text.match(new RegExp(LINK, 'gi')).length > 1 ? ' The text had more than one link. The invitation has the first one.' : '') + asks);
     draw(); return true;
   };
   // the other fields of the poster: a password or the link of an online meeting goes, every other link can stay, for example to sign up
   const clear = e => {
-    if (e.id === 'where') return val('where') !== SIGNUP && move(val('where'), e);
-    const text = e.value, { link, code, rest } = part(text, e.id), room = ROOM.test(link + '/'); if (!code && !room) return false;
-    if (room && !val('link')) $('#link').value = link; if (code) $('#code').value = [val('code'), code].filter((x, i, a) => x && a.indexOf(x) === i).join('\n').slice(0, 600);
-    e.value = around(rest, room ? Math.max(0, rest.indexOf(link)) : rest.length, room ? link : ''); e.parentNode.querySelectorAll('.cut').forEach(x => x.remove());
-    tip(e, 'A poster is public. ' + (code ? 'The details for joining are' : 'The link is') + ' in the email only.'); draw(); return true;
+    if (e.id === 'where' && val('where') !== SIGNUP && move(val('where'), e)) return true;
+    const text = e.value; if (chose.has(text.trim())) return false;
+    const { link, code, rest } = e.id === 'where' ? {} : part(text, e.id), room = !!link && ROOM.test(link + '/');
+    if (!code && !room) {
+      const found = contact(text.replace(new RegExp(LINK, 'gi'), ' ')); if (!found.length) return false;
+      // the whole last line goes, because “Questions? Call” makes no sense without the number. In the other fields, only the number or the address goes
+      const line = e.id === 'note', had = val('call'); $('#call').value = (line ? text.trim() : found.join(', ')).slice(0, 160);
+      e.value = line ? '' : found.reduce((t, x) => t.replace(x, ' '), text).replace(/\s+/g, ' ').replace(/[\s,;:(–—-]+\)?$/, '').replace(/[\s,;:–—-]+(?:tel|telephone|phone|call|mobile|e-?mail|mail|write to|contact)\.?$/i, '').trim();
+      untip(e); tip(e, 'Everyone can read a poster, so ' + (line ? 'this line is' : MAIL.test(found[0]) ? 'the email address is' : 'the phone number is') + ' in the invitation only.', PUBLIC, () => { chose.add(text.trim()); e.value = text; seen.set(e, text); $('#call').value = had; }); draw(); return true;
+    }
+    const had = val('code'); if (room && !val('link')) $('#link').value = link; if (code) mate = val('link'); if (code) $('#code').value = [val('code'), code].filter((x, i, a) => x && a.indexOf(x) === i).join('\n').slice(0, 600);
+    e.value = around(rest, room ? Math.max(0, rest.indexOf(link)) : rest.length, room ? link : ''); untip(e);
+    tip(e, 'A poster is public, so ' + (code ? 'the details for joining are' : 'the link is') + ' in the invitation only.', !room && !secret(code) && PUBLIC, () => { chose.add(text.trim()); e.value = text; seen.set(e, text); $('#code').value = had; }); draw(); return true;
   };
   // a field that is full cuts a longer text. The visitor has to know this
-  all('#poster input[maxlength], #poster textarea').forEach(e => e.addEventListener('paste', ev => {
+  all('#poster input[maxlength], #poster textarea, #invitation input[maxlength], #invitation textarea').forEach(e => e.addEventListener('paste', ev => {
     const text = (ev.clipboardData?.getData('text') || '').trim(), old = e.parentNode.querySelectorAll('.cut'); old.forEach(x => x.remove());
     if (['where', 'link'].includes(e.id) && move(text, e)) return ev.preventDefault();
-    if (e.id === 'code') { const all = part(text, 'where'); if (all.link || all.code) { if (all.link && !val('link')) $('#link').value = all.link; e.value = all.code || text.replace(all.link, '').trim().slice(0, 600); if (!val('where')) $('#where').value = 'Online'; draw(); return ev.preventDefault(); } }
+    if (e.id === 'code') { const all = part(text, 'where'); if (all.link || all.code) { if (all.link || other(val('link'), all.code)) $('#link').value = all.link; mate = val('link'); seen.set($('#link'), val('link')); e.value = all.code || text.replace(all.link, '').trim().slice(0, 600); if (!val('where')) $('#where').value = place = 'Online'; seen.set(e, e.value); draw(); return ev.preventDefault(); } }
     const more = e.value.length - (e.selectionEnd - e.selectionStart) + text.length - e.maxLength;
     if (more > 0) { const p = document.createElement('span'); p.className = 'note cut'; p.setAttribute('role', 'alert'); p.textContent = 'This field has room for ' + e.maxLength + ' letters. The last ' + more + ' are missing.'; e.after(p); }
   }));
-  $('#link').addEventListener('change', () => { const m = val('link').match(LINK); if (m && m[0] === val('link')) $('#link').value = whole(m[0]); if (val('link') && !val('where')) $('#where').value = 'Online'; draw(); });
-  $('#where').addEventListener('change', e => { e.target.parentNode.querySelectorAll('.cut').forEach(x => x.remove()); move(val('where'), e.target); });
-  $('#signup').addEventListener('click', () => { $('#where').value = SIGNUP; $('#link').value = ''; $('#code').value = ''; draw(); });
-  all('#ask, #day, #time, #note, #group').forEach(e => e.addEventListener('change', () => clear(e)));
+  // the page looks at a field when the visitor leaves it or presses a button. “seen” has the text that it has looked at already
+  const settle = e => {
+    if (seen.get(e) === e.value) return; untip(e);
+    if (e.id === 'where') {
+      const was = place; if (!clear(e) && was !== val('where') && online(was) && val('where') && !online(val('where')) && (val('code') || ROOM.test(val('link') + '/'))) drop(e, OLD);
+      place = val('where');
+    } else if (e.id === 'link') {
+      const m = val('link').match(LINK); if (m && m[0] === val('link')) e.value = whole(m[0]); if (val('link') && !val('where')) { $('#where').value = place = 'Online'; }
+      if (val('link') && val('code') && mate === '') mate = val('link'); // the ID was there first
+      else if (val('link') && val('code') && mate !== null && mate !== val('link')) drop(e, 'The ID and the password of the earlier link are no longer in the invitation.', true);
+    } else if (e.id === 'code') mate = val('code') ? val('link') : null;
+    else clear(e);
+    seen.set(e, e.value); draw();
+  };
+  // A new note moves the buttons below it. So the page waits until the mouse button or the finger is up again, or the click would miss
+  let down = false; const up = () => { down = false; };
+  addEventListener('pointerdown', () => { down = true; }, true); addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true);
+  const calm = f => { if (!down) return f(); const go = () => { removeEventListener('pointerup', go, true); removeEventListener('pointercancel', go, true); setTimeout(f, 0); }; addEventListener('pointerup', go, true); addEventListener('pointercancel', go, true); };
+  all('#where, #link, #code, #ask, #day, #time, #note, #group').forEach(e => e.addEventListener('change', () => calm(() => settle(e))));
+  const fill = text => { const e = $('#where'); untip(e); e.value = place = text; seen.set(e, text); drop(e, OLD); draw(); };
+  $('#signup').addEventListener('click', () => fill(SIGNUP));
   $('#anniv').addEventListener('click', () => { chosen = true; });
   $('#copy').addEventListener('click', async () => { if (!ready(true)) return; try { await navigator.clipboard.writeText($('#text').textContent); $('#copied').textContent = 'Copied.'; } catch { const r = document.createRange(); r.selectNodeContents($('#text')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('#copied').textContent = 'The text is selected. Press Ctrl and C, or Cmd and C on a Mac.'; } setTimeout(() => { $('#copied').textContent = ''; }, 6e3); });
-  all('#poster input, #poster textarea').forEach(e => e.addEventListener('input', ev => { if (ev.inputType !== 'insertFromPaste') e.parentNode.querySelectorAll('.cut').forEach(x => x.remove()); draw(); })); $('#name').addEventListener('input', logos);
+  all('#poster input, #poster textarea, #invitation input, #invitation textarea').forEach(e => e.addEventListener('input', ev => { if (ev.inputType !== 'insertFromPaste') untip(e); draw(); })); $('#name').addEventListener('input', logos);
   $('#from').addEventListener('change', e => { if (e.target.value) { $('#ask').value = e.target.value; draw(); } });
-  $('#later').addEventListener('click', () => { $('#where').value = 'Venue to follow'; draw(); $('#where').focus(); });
+  $('#later').addEventListener('click', () => { fill('Venue to follow'); $('#where').focus(); });
   $('#mail').addEventListener('click', e => { if (!ready(true)) e.preventDefault(); });
   $('#save-post').addEventListener('click', async () => { if (!ready()) return; await painting; save($('#post'), 'poster ' + $('#ask').value.slice(0, 40)); });
   $('#save-a4').addEventListener('click', async () => { if (!ready()) return; const big = document.createElement('canvas'); await poster(big, 2480); save(big, 'poster a4 ' + $('#ask').value.slice(0, 40)); });

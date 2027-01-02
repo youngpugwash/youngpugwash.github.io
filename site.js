@@ -29,6 +29,9 @@
     if (wanted && past.contains(wanted)) wanted.scrollIntoView();
   }
   all('.soon').forEach(box => { if (!box.querySelector('li')) box.remove(); });
+  // the next event in one line, for the first screen of a phone
+  const slot = $('.next1'), one = $('.soon li');
+  if (slot && one) { const a = document.createElement('a'), b = document.createElement('b'), say = q => (one.querySelector(q) ? one.querySelector(q).textContent.trim() : ''); b.textContent = say('.day time') + ':'; a.href = one.querySelector('a').getAttribute('href'); a.append(b, ' ' + say('h2')); slot.append(a); slot.hidden = false; }
   all('.dates').filter(list => !list.querySelector('li')).forEach(list => {
     const part = list.closest('section'), none = part.querySelector('.none');
     if (none) { none.hidden = false; list.remove(); part.querySelectorAll('[href$=".ics"]').forEach(a => a.remove()); }
@@ -252,7 +255,7 @@
         // On the page of the groups, the message is one click away. An entry with the class "first" is read before writing
         const id = at(groups[0]), mail = $('#' + id + ':not(.first) ' + post), go = mail && link(mail.textContent, mail.getAttribute('href'));
         if (go) go.className = 'go';
-        show(...[make('strong', says[id] || 'There is a group in ' + land(groups[0]) + '. '), go, link('About this group', groups[0].getAttribute('href'))].filter(Boolean));
+        show(...[make('strong', says[id] || 'There is a group in ' + land(groups[0]) + '. ' + ($('#' + id) ? ($('#' + id + ' .fresh:not([hidden])') ? $('#' + id + ' .fresh:not([hidden])').textContent.trim() + '. ' : 'We know of no recent meeting, so please ask. ') : '')), go, link('About this group', groups[0].getAttribute('href'))].filter(Boolean));
       }
       else if (groups.length) show(make('strong', 'Which country do you mean? '), ...groups.flatMap((g, i) => [i ? ' or ' : '', link(g.textContent, g.getAttribute('href'))]).filter(Boolean));
       else if (found && found.length) show(make('strong', 'This page has no entry for this place yet. You can take part on your own or start a group. '), link('What you can do', ($('#missing') ? '' : 'groups.html') + '#missing'));

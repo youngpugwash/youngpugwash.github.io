@@ -23,7 +23,7 @@
   <link rel="preload" href="assets/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/sofia-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.className = 'js'</script>
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body class="make">
   <a class="skip" href="#poster">Go to the tool</a>
@@ -76,6 +76,7 @@
     <section class="paper" id="poster" aria-labelledby="p">
       <h2 id="p">Poster</h2>
       <noscript><p class="lead">This tool needs JavaScript. Without it, you can print <a href="assets/young-pugwash-poster.pdf">our poster</a> or use <a href="assets/young-pugwash-logo.zip">the logo files</a>.</p></noscript>
+      <p class="lead">Everyone can read a poster. If you write the link of a meeting, a password or a phone number here, the page puts it into the invitation. Please read the poster before you save it.</p>
       <div class="tool">
         <form autocomplete="off">
           <p><label for="ask">Question</label><textarea id="ask" rows="2" maxlength="90">What would you do?</textarea></p>
@@ -98,18 +99,30 @@
             <option data-page="older.html#biology">Do you raise your hand for the rules?</option>
           </select></p>
           <p><label for="day">Day</label><input id="day" maxlength="40" placeholder="Weekday and date"></p>
-          <p class="tick" id="seventy" hidden><input type="checkbox" id="anniv"> <label for="anniv">Begin the email with the first meeting in 1957. On 7 July 2027, it is 70 years ago.</label></p>
           <p><label for="time">Time, with the time zone if you meet online</label><input id="time" maxlength="60" placeholder="For example: 19:00"></p>
-          <p><label for="where">Place</label><input id="where" maxlength="90" placeholder="Room, street and town, or: Online"> <button type="button" class="fill" id="later">No place yet? Write “Venue to follow”</button></p>
-          <p><label for="link">Link, if you meet online or if people can sign up</label><input id="link" type="url" inputmode="url" maxlength="2000" placeholder="https://" aria-describedby="link-note"> <span class="note" id="link-note">The email has the whole link, the poster does not show it. Is the meeting only for people who sign up?</span> <button type="button" class="fill" id="signup">Write “Online. You get the link when you sign up”</button></p>
-          <p><label for="code">Meeting ID, password or phone number, if your meeting has them</label><textarea id="code" rows="2" maxlength="600" aria-describedby="code-note"></textarea> <span class="note" id="code-note">They are in the email only. Everyone can read a poster, so it never shows them.</span></p>
+          <p><label for="where">Place</label><input id="where" maxlength="90" placeholder="Room, street and town, or: Online"> <button type="button" class="fill" id="later">No place yet? Write “Venue to follow”</button> <button type="button" class="fill" id="signup">Online, and people sign up first? Write “Online. You get the link when you sign up”</button></p>
           <p><label for="note">One more line</label><input id="note" maxlength="80" value="Open to everyone. No prior knowledge needed."></p>
           <p><label for="group">Name of your group</label><input id="group" maxlength="40" placeholder="For example: Toronto"></p>
-          <p class="acts"><button class="go" type="button" id="save-post">Save for a phone</button> <button class="go second" type="button" id="save-a4">Save for paper (A4)</button> <a class="go second" id="mail" href="mailto:">Write the invitation</a></p>
+          <p class="acts"><button class="go" type="button" id="save-post">Save for a phone</button> <button class="go second" type="button" id="save-a4">Save for paper (A4)</button></p>
           <p class="left" id="left" role="status"></p>
-          <details class="words"><summary>Read the text of the invitation</summary><p id="text"></p><p><button type="button" class="fill" id="copy">Copy the text</button> <span id="copied" role="status"></span></p></details>
         </form>
-        <canvas id="post" width="1080" height="1527" role="img" aria-label="Your poster"></canvas>
+        <figure class="look"><figcaption>Poster, public</figcaption><canvas id="post" width="1080" height="1527" role="img" aria-label="Your poster"></canvas></figure>
+      </div>
+    </section>
+
+    <section class="paper" id="invitation" aria-labelledby="i">
+      <h2 id="i">Invitation</h2>
+      <p class="lead">Only the people you write to can read it. The question, the day and the place are the same as on the poster.</p>
+      <div class="tool">
+        <form autocomplete="off">
+          <p><label for="link">Link, if you meet online or if people can sign up</label><input id="link" type="url" inputmode="url" maxlength="2000" placeholder="https://"></p>
+          <p><label for="code">Meeting ID, password or number to dial in, if your meeting has them</label><textarea id="code" rows="2" maxlength="600"></textarea></p>
+          <p><label for="call">Phone number or email address for questions</label><input id="call" maxlength="160"></p>
+          <p class="tick" id="seventy" hidden><input type="checkbox" id="anniv"> <label for="anniv">Begin the email with the first meeting in 1957. On 7 July 2027, it is 70 years ago.</label></p>
+          <p class="acts"><a class="go" id="mail" href="mailto:">Write the email</a> <button type="button" class="go second" id="copy">Copy the text</button></p>
+          <p class="left" id="left-mail" role="status"></p><p id="copied" role="status"></p>
+        </form>
+        <figure class="look"><figcaption>Invitation, private</figcaption><p id="text"></p></figure>
       </div>
     </section>
 
@@ -156,7 +169,7 @@
       <p>This website uses no cookies and no trackers. GitHub hosts it and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">stores the IP address of every visitor for security</a>. Idea and website: <a href="https://joelchristoph.org/">Joel Naoki Christoph</a>, a member of International and European Student/Young Pugwash. Each group speaks for itself.</p>
     </div>
   </footer>
-  <script src="site.js?v=19" defer></script>
-  <script src="make.js?v=14" defer></script>
+  <script src="site.js?v=20" defer></script>
+  <script src="make.js?v=15" defer></script>
 </body>
 </html>
